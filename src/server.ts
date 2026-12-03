@@ -1,22 +1,26 @@
 import { execFile, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createConnection } from 'node:net';
 import { promisify } from 'node:util';
 import { Client } from 'pg';
+import { nixLdLibraryPath, resolvePersistentDataRoot, shouldReexecForNixLd } from './nixld-sandbox';
 import { parserApiFetch } from './parser-transport';
+import { socketIsAlive, socketRelay } from './socket-relay';
 
 // Package layout is preserved by backend.files.
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const runtimeRoot = join(packageRoot, 'runtime');
 const dataRoot = process.env.ACDE_APP_DATA;
+const initialXdgCacheHome = process.env.XDG_CACHE_HOME;
 const socketsRoot = process.env.ACDE_APP_SOCKETS;
 const children = new Set<ReturnType<typeof spawn>>();
 const stopSignals = new Map<ReturnType<typeof spawn>, NodeJS.Signals>();
 let stopping = false;
+let dataLock: ReturnType<typeof spawn> | undefined;
 
 function launch(program: string, args: string[], extraEnvironment: Record<string, string> = {}) {
   const child = spawn(program, args, { stdio: 'inherit', env: { ...process.env, ...extraEnvironment } });
@@ -57,7 +61,13 @@ async function command(program: string, args: string[]) {
 function shutdown() {
   if (stopping) return;
   stopping = true;
-  for (const child of children) child.kill(stopSignals.get(child) || 'SIGTERM');
+  // Hold the directory lock until the native services have flushed and exited.
+  const services = [...children].filter(child => child !== dataLock);
+  for (const child of services) child.kill(stopSignals.get(child) || 'SIGTERM');
+  void Promise.all(services.map(child => new Promise<void>(resolveDone => {
+    if (child.exitCode !== null || child.signalCode !== null) resolveDone();
+    else child.once('exit', () => resolveDone());
+  }))).then(() => dataLock?.kill('SIGTERM'));
   setTimeout(() => process.exit(process.exitCode || 0), 2500).unref();
 }
 process.once('SIGTERM', shutdown);
@@ -117,7 +127,64 @@ async function waitForLoopback(port: number) {
   throw new Error('网页读取服务未能在 30 秒内就绪');
 }
 
-async function startImportServices() {
+async function tryAcquireDataLock(python: string, lockRoot: string): Promise<boolean> {
+  const lockFile = join(lockRoot, 'instance.lock');
+  const script = [
+    'import fcntl, sys, time',
+    'f = open(sys.argv[1], "a+")',
+    'try:',
+    '  fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)',
+    'except BlockingIOError:',
+    '  sys.stdout.write("BUSY\\n")',
+    '  sys.stdout.flush()',
+    '  sys.exit(0)',
+    'sys.stdout.write("LOCKED\\n")',
+    'sys.stdout.flush()',
+    'while True: time.sleep(3600)',
+  ].join('\n');
+  const child = spawn(python, ['-B', '-c', script, lockFile], {
+    stdio: ['ignore', 'pipe', 'inherit'],
+    env: { ...process.env, PYTHONHOME: join(runtimeRoot, 'python'), PYTHONDONTWRITEBYTECODE: '1', PYTHONNOUSERSITE: '1' },
+  });
+  children.add(child);
+  stopSignals.set(child, 'SIGTERM');
+  return new Promise<boolean>((resolveLock, rejectLock) => {
+    let settled = false;
+    let acquired = false;
+    let out = '';
+    child.stdout?.on('data', chunk => {
+      out += chunk.toString('utf8');
+      if (!settled && out.includes('LOCKED')) {
+        settled = true;
+        acquired = true;
+        dataLock = child;
+        resolveLock(true);
+      } else if (!settled && out.includes('BUSY')) {
+        settled = true;
+        resolveLock(false);
+      }
+    });
+    child.on('error', error => {
+      children.delete(child);
+      stopSignals.delete(child);
+      if (!settled) { settled = true; rejectLock(error); }
+    });
+    child.on('exit', code => {
+      children.delete(child);
+      stopSignals.delete(child);
+      if (!settled) {
+        settled = true;
+        rejectLock(new Error('无法获取数据目录锁（退出码 ' + code + '）'));
+      } else if (acquired && !stopping) {
+        console.error('数据目录锁进程意外退出', code);
+        process.exitCode = 1;
+        shutdown();
+      }
+    });
+  });
+}
+
+async function startImportServices(activeDataRoot: string) {
   const pythonRoot = join(runtimeRoot, 'python');
   const python = join(pythonRoot, 'bin/python3.15');
   const parserApp = join(runtimeRoot, 'norish/apps/parser-api');
@@ -125,10 +192,10 @@ async function startImportServices() {
   for (const path of [python, join(parserApp, 'app/main.py'), obscura, join(runtimeRoot, 'obscura/obscura-worker')]) {
     if (!existsSync(path)) throw new Error('安装包缺少导入服务文件：' + path);
   }
-  const home = join(dataRoot!, 'import-services');
+  const home = join(activeDataRoot, 'import-services');
   const directories = { HOME: home, XDG_CACHE_HOME: join(home, 'cache'), XDG_CONFIG_HOME: join(home, 'config'), TMPDIR: join(home, 'tmp') };
   for (const directory of Object.values(directories)) await mkdir(directory, { recursive: true });
-  const tools = join(dataRoot!, 'bin');
+  const tools = join(activeDataRoot, 'bin');
   await mkdir(tools, { recursive: true });
   const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
   // The version-locked module is bundled with Python. Its launcher lives in application data,
@@ -170,6 +237,50 @@ async function startImportServices() {
 async function start() {
   if (process.platform !== 'linux') throw new Error('随包 PostgreSQL 和 Valkey 需要 Linux x86_64 验证环境');
   if (!dataRoot || !socketsRoot) throw new Error('缺少运行时应用数据和套接字目录');
+  const effectiveDataRoot = resolvePersistentDataRoot(dataRoot, initialXdgCacheHome);
+  await mkdir(effectiveDataRoot, { recursive: true, mode: 0o700 });
+  if (effectiveDataRoot === dataRoot) return startPrimary(effectiveDataRoot, socketsRoot);
+
+  // acdes 0.2.1 isolates /run and the network for each window, but binds this
+  // app's cache into every window. Pathname Unix sockets work across netns.
+  const sharedSocket = join(effectiveDataRoot, 'http.sock');
+  const serviceSockets = join(effectiveDataRoot, 'ipc');
+  if (Buffer.byteLength(join(serviceSockets, '.s.PGSQL.5432')) > 103) throw new Error('应用共享套接字路径过长');
+  await mkdir(serviceSockets, { recursive: true, mode: 0o700 });
+  const python = join(runtimeRoot, 'python/bin/python3.15');
+  const ownBackend = async () => {
+    // Do not overlap PostgreSQL/Valkey with the previous window's shutdown,
+    // even if its lock helper was terminated before its native children.
+    const deadline = Date.now() + 30_000;
+    while (await socketIsAlive(join(serviceSockets, '.s.PGSQL.5432')) || await socketIsAlive(join(serviceSockets, 'v.sock'))) {
+      if (stopping || Date.now() > deadline) throw new Error('前一窗口的数据库仍在关闭，请稍后重试');
+      await new Promise(resolveDone => setTimeout(resolveDone, 100));
+    }
+    await unlink(sharedSocket).catch(error => { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; });
+    await startPrimary(effectiveDataRoot, serviceSockets);
+    const privateHttp = join(socketsRoot, '80.sock');
+    const readyDeadline = Date.now() + 60_000;
+    while (!await socketIsAlive(privateHttp)) {
+      if (stopping || Date.now() > readyDeadline) throw new Error('共享网页服务未就绪');
+      await new Promise(resolveDone => setTimeout(resolveDone, 100));
+    }
+    await socketRelay(sharedSocket, privateHttp);
+    console.log('Norish: shared backend ready');
+  };
+  if (await tryAcquireDataLock(python, effectiveDataRoot)) return ownBackend();
+
+  const relay = await socketRelay(80, sharedSocket);
+  console.log('Norish: window connected to shared backend');
+  while (!stopping) {
+    await new Promise(resolveDone => setTimeout(resolveDone, 500));
+    if (await socketIsAlive(sharedSocket)) continue;
+    if (!await tryAcquireDataLock(python, effectiveDataRoot)) continue;
+    await relay.close();
+    return ownBackend();
+  }
+}
+
+async function startPrimary(effectiveDataRoot: string, databaseSockets: string) {
   const postgresBin = join(runtimeRoot, 'postgres/bin');
   const valkeyBin = join(runtimeRoot, 'valkey/bin/valkey-server');
   const norishRoot = join(runtimeRoot, 'norish');
@@ -180,29 +291,28 @@ async function start() {
   }
   process.env.PATH = [mediaBin, process.env.PATH].filter(Boolean).join(':');
   process.env.FFMPEG_BIN = join(mediaBin, 'ffmpeg');
-  await mkdir(dataRoot, { recursive: true });
-  const databaseRoot = join(dataRoot, 'postgres');
+  const databaseRoot = join(effectiveDataRoot, 'postgres');
   const firstBoot = !existsSync(join(databaseRoot, 'PG_VERSION'));
   if (firstBoot) {
     await command(join(postgresBin, 'initdb'), ['-D', databaseRoot, '-U', 'norish', '--auth=trust', '--encoding=UTF8', '--no-locale']);
   }
-  launch(join(postgresBin, 'postgres'), ['-D', databaseRoot, '-k', socketsRoot, '-c', 'listen_addresses=', '-c', 'unix_socket_permissions=0700']);
-  await waitForFile(join(socketsRoot, '.s.PGSQL.5432'));
-  const setupClient = await connectPostgres(socketsRoot);
+  launch(join(postgresBin, 'postgres'), ['-D', databaseRoot, '-k', databaseSockets, '-c', 'listen_addresses=', '-c', 'unix_socket_permissions=0700']);
+  await waitForFile(join(databaseSockets, '.s.PGSQL.5432'));
+  const setupClient = await connectPostgres(databaseSockets);
   try {
     const result = await setupClient.query("SELECT 1 FROM pg_database WHERE datname = 'norish'");
     if (result.rowCount === 0) await setupClient.query('CREATE DATABASE norish');
   } finally {
     await setupClient.end();
   }
-  const valkeySocket = join(socketsRoot, 'v.sock');
-  const valkeyData = join(dataRoot, 'valkey');
+  const valkeySocket = join(databaseSockets, 'v.sock');
+  const valkeyData = join(effectiveDataRoot, 'valkey');
   await mkdir(valkeyData, { recursive: true });
   launch(valkeyBin, ['--port', '0', '--unixsocket', valkeySocket, '--unixsocketperm', '700', '--dir', valkeyData, '--appendonly', 'yes', '--daemonize', 'no'], {
     LD_LIBRARY_PATH: [join(runtimeRoot, 'valkey/lib'), process.env.LD_LIBRARY_PATH].filter(Boolean).join(':'),
   });
   await waitForFile(valkeySocket);
-  const keyPath = join(dataRoot, 'master-key');
+  const keyPath = join(effectiveDataRoot, 'master-key');
   try {
     await writeFile(keyPath, randomBytes(32).toString('base64'), { flag: 'wx', mode: 0o600 });
   } catch (error) {
@@ -212,19 +322,19 @@ async function start() {
     NODE_ENV: 'production',
     AUTH_URL: 'http://acde.local',
     TRUSTED_ORIGINS: 'http://acde.local,http://localhost',
-    DATABASE_URL: 'postgresql://norish@localhost/norish?host=' + encodeURIComponent(socketsRoot),
+    DATABASE_URL: 'postgresql://norish@localhost/norish?host=' + encodeURIComponent(databaseSockets),
     VALKEY_URL: 'valkey+unix://' + valkeySocket,
     MASTER_KEY: (await readFile(keyPath, 'utf8')).trim(),
-    UPLOADS_DIR: join(dataRoot, 'uploads'),
+    UPLOADS_DIR: join(effectiveDataRoot, 'uploads'),
     ENABLE_REGISTRATION: 'true',
     INGREDIENT_CATALOGUE_URL: '',
-    XDG_CACHE_HOME: join(dataRoot, 'cache'),
-    XDG_CONFIG_HOME: join(dataRoot, 'config'),
-    TMPDIR: join(dataRoot, 'tmp'),
+    XDG_CACHE_HOME: join(effectiveDataRoot, 'cache'),
+    XDG_CONFIG_HOME: join(effectiveDataRoot, 'config'),
+    TMPDIR: join(effectiveDataRoot, 'tmp'),
   });
   await mkdir(process.env.UPLOADS_DIR!, { recursive: true });
   for (const key of ['XDG_CACHE_HOME', 'XDG_CONFIG_HOME', 'TMPDIR']) await mkdir(process.env[key]!, { recursive: true });
-  await startImportServices();
+  await startImportServices(effectiveDataRoot);
   process.chdir(norishRoot);
   if (!process.versions.bun) {
     await import(pathToFileURL(join(norishRoot, 'compiled-workspace-hooks.mjs')).href);
@@ -232,8 +342,17 @@ async function start() {
   await import(pathToFileURL(entry).href);
 }
 
-start().catch(error => {
-  console.error('Norish 启动失败', error);
-  process.exitCode = 1;
-  shutdown();
-});
+if (shouldReexecForNixLd(existsSync)) {
+  const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+    stdio: 'inherit',
+    env: { ...process.env, LD_LIBRARY_PATH: nixLdLibraryPath(process.env.LD_LIBRARY_PATH), NORISH_NIXLD_REEXEC: '1' },
+  });
+  for (const sig of ['SIGINT', 'SIGTERM'] as const) process.once(sig, () => child.kill(sig));
+  child.on('exit', (code, sig) => process.exit(sig ? 1 : (code ?? 0)));
+} else {
+  start().catch(error => {
+    console.error('Norish 启动失败', error);
+    process.exitCode = 1;
+    shutdown();
+  });
+}

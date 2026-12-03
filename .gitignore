@@ -7,3 +7,17 @@ runtime/
 # Private diagnostic traces can contain generated test credentials.
 docs/gemini/evidence/failure-*/
 evidence/
+
+# Reviewed 1.2.3 acceptance evidence only; other traces remain private.
+!docs/gemini/evidence/
+docs/gemini/evidence/*
+!docs/gemini/evidence/build-1.2.3.json
+!docs/gemini/evidence/installed-core-1.2.3.json
+!docs/gemini/evidence/offline-core-1.2.3.json
+!docs/gemini/evidence/installed-actions-1.2.3.json
+!docs/gemini/evidence/native-action-sync-1.2.3.json
+!docs/gemini/evidence/installed-kitchen-tools-1.2.3.json
+!docs/gemini/evidence/media-decode-1.2.3.json
+!docs/gemini/evidence/ui-audit-1.2.3.json
+!docs/gemini/evidence/ui-1.2.3/
+!docs/gemini/evidence/ui-1.2.3/*.png

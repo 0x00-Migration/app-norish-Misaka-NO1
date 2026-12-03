@@ -76,6 +76,49 @@ try {
       const name = script === 'accept-actions.mjs' ? 'codex-actions.json' : 'codex-kitchen-tools.json';
       copyFileSync(join(harness, 'evidence', name), join(evidence, `installed-${name}`));
     }
+    const actions = JSON.parse(readFileSync(join(evidence, 'installed-codex-actions.json'), 'utf8'));
+    const groceryId = actions.calls.find(call => call.name === 'set_grocery_done' && call.args.isDone === true).args.groceryId;
+    const firstId = (await acde.windows()).find(row => row.app === 'norish').id;
+    const first = acde.window({ id: firstId });
+    const openWindow = first.getByRole('button', { name: 'Open another window', exact: true });
+    if (!(await openWindow.isVisible())) await first.getByRole('button', { name: 'Norish tools', exact: true }).click();
+    await openWindow.click();
+    const deadline = Date.now() + 10000;
+    let windows;
+    while ((windows = (await acde.windows()).filter(row => row.app === 'norish')).length < 2) {
+      if (Date.now() > deadline) throw Error('Second action synchronization window did not open');
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    const second = acde.window({ id: windows.find(row => row.id !== firstId).id });
+    await second.getByRole('link', { name: 'Groceries', exact: true }).waitFor({ timeout: 20000 });
+    await second.fill();
+    await second.getByRole('link', { name: 'Groceries', exact: true }).click();
+    await expect(second.getByRole('checkbox', { name: '胡萝卜', exact: true })).toBeVisible({ timeout: 15000 });
+    const states = [];
+    for (const isDone of [true, false]) {
+      await first.focus();
+      const start = Date.now();
+      const answer = await acde.action('norish', 'set_grocery_done', { groceryId, isDone });
+      if (!answer.ok) throw Error('Native synchronization action failed');
+      if (isDone) {
+        const completed = second.getByRole('button', { name: /^\d+ done$/, expanded: false });
+        await completed.waitFor({ timeout: 10000 });
+        await second.focus();
+        await completed.click();
+        await expect(second.getByRole('checkbox', { name: '胡萝卜', exact: true })).toBeChecked();
+      } else {
+        await expect(second.getByRole('checkbox', { name: '胡萝卜', checked: false, exact: true })).toBeVisible({ timeout: 10000 });
+      }
+      states.push({ isDone, elapsedMs: Date.now() - start });
+    }
+    writeFileSync(join(evidence, 'codex-native-action-sync.json'), JSON.stringify({ time: new Date().toISOString(), passed: true, actualBossAcceptance: false, manualReload: false, states }, null, 2));
+    await second.close();
+  }
+  if (process.env.NORISH_INSTALLED_UI === '1') {
+    const result = await promisify(execFile)(process.execPath, [resolve(import.meta.dirname, 'accept-ui.mjs')], {
+      cwd: harness, env: { ...process.env, NORISH_PROJECT: harness, ACDEV_DRIVER: driver }, timeout: 240000,
+    });
+    console.log(result.stdout.trim());
   }
   console.log(JSON.stringify({ installedCorePassed: true, timerAudioDecoded: true, evidence }));
 } catch (error) {
@@ -84,5 +127,5 @@ try {
   writeFileSync(join(evidence, 'installed-failure.log'), lines.map(row => row.text).join('\n'));
   process.exitCode = 1;
 } finally {
-  await acde.close();
+  if (process.env.NORISH_INSTALLED_KEEP_OPEN !== '1') await acde.close();
 }

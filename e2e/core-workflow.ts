@@ -95,6 +95,9 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   await expect(app.getByRole('button', { name: '1 清洗番茄并切片。', exact: true })).toBeVisible();
   await expect(app.getByRole('button', { name: '2 加入鸡蛋炒熟。', exact: true })).toBeVisible();
   await openGroceries(app);
+  if (!(await app.getByRole('button', { name: /Open another window|打开另一个窗口/ }).isVisible())) {
+    await app.getByRole('button', { name: /Norish tools|Norish 工具/ }).click();
+  }
   await app.getByRole('button', { name: /Open another window|打开另一个窗口/ }).click();
   await windowCount(2);
   const rows = (await acde.windows()).filter(row => row.app === 'norish');

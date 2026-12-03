@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-03T05:50:36.891Z",
+  "time": "2026-12-03T12:26:43.858Z",
   "isolatedTestHome": true,
   "semanticUiOnly": true,
   "registered": true,
@@ -8,12 +8,12 @@
   "plannedDate": "2026-12-02",
   "slot": "Dinner",
   "groceriesGenerated": true,
-  "recipeName": "离线菜谱验收 1796276995384",
+  "recipeName": "番茄炒蛋（离线验收）1796300769930",
   "reopenedWithSavedLoginRecipeCalendarAndGroceries": true,
   "secondWindowSharedLogin": true,
   "bidirectionalSync": true,
-  "forwardMs": 1537,
-  "reverseMs": 756,
+  "forwardMs": 1549,
+  "reverseMs": 760,
   "manualReload": false,
   "debugInjection": false,
   "externalNetworkBlockedByRunner": true

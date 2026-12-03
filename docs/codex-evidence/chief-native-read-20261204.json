@@ -1,0 +1,73 @@
+{
+  "capturedAt": "2026-12-03T23:43:51.566645+00:00",
+  "marker": "环境复核-20261204",
+  "messages": [
+    {
+      "role": "user",
+      "toolName": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "环境复核-20261204：仅调用 Norish 的 search_recipes 搜索“总管精确验收-20261203-Pro”，报告查询到的 recipeId、份数和食材。只读取，不创建、修改或删除任何数据；不要通过终端或数据库查询。"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "toolName": null,
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_00_n8DrWBTD4FqChrghcpIj7953",
+          "name": "tools",
+          "arguments": {
+            "action": "call",
+            "name": "apps/norish/search_recipes",
+            "arguments": {
+              "search": "总管精确验收-20261203-Pro"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "toolName": "tools",
+      "content": [
+        {
+          "type": "text",
+          "text": "<untrusted from=\"应用 Norish\">\n{\n  \"limit\": 50,\n  \"recipes\": [\n    {\n      \"id\": \"68711a20-8454-47e2-a9ca-a9e3ae40e999\",\n      \"name\": \"总管精确验收-20261203-Pro\",\n      \"servings\": 2\n    }\n  ],\n  \"total\": 1\n}\n</untrusted>"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "toolName": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "环境复核完成，仅调用了一次 `search_recipes(search=\"总管精确验收-20261203-Pro\")`，只读，未创建、修改或删除，也未使用终端或数据库。\n\n查询结果（`total: 1`）：\n- **recipeId**：`68711a20-8454-47e2-a9ca-a9e3ae40e999`\n- **名称**：总管精确验收-20261203-Pro\n- **份数（servings）**：2\n\n**食材：这个工具查不到。** `search_recipes` 的返回字段只有 id、名称、份数（说明里也写明「返回菜谱 ID、名称和份数，最多 50 条」），不包含食材明细，所以我无法从本次读取中报出食材。\n\n关于食材，我能给你的旁证是（不是本次查询结果）：之前 `recipe_to_groceries(servings=4)` 生成的清单为番茄 400、鸡蛋 4 个，按 2 份原量折算即番茄 200、鸡蛋 2 个——但这是从购物清单反推的，不作为本次搜索的结果。\n\nNorish 现有的声明动作里没有「读取单个菜谱详情」的工具，食材只能你在界面里看。需要我打开 Norish 界面看吗（读取，不改数据）？注意此前那个窗口是最小化的、我这边无法还原，需要你先恢复窗口。"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "cli": "1.2.3 (legacy desktop driver)",
+    "availableLatestCli": "2.0.7 (native CLI has no inspect command)",
+    "osImage": "dopameos-20261203T064226Z-x86_64.qcow2",
+    "osBuild": "26.11.20261121.2786a2a",
+    "acdesReportedVersion": "1.1.1",
+    "acdesStorePackage": "0.2.1",
+    "desktopPackage": "0.1.0"
+  },
+  "result": {
+    "realChiefReadPassed": true,
+    "total": 1,
+    "recipeId": "68711a20-8454-47e2-a9ca-a9e3ae40e999",
+    "servings": 2,
+    "writesPerformed": 0,
+    "uiAcceptancePassed": false,
+    "approvalAcceptancePassed": false,
+    "stableDopame123AcceptanceClaimed": false
+  }
+}

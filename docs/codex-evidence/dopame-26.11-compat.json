@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-03T12:44:08.849Z",
+  "environment": "Dopame 26.11 zokor (acdev 2.0.7 / acdes 0.2.1 NixOS bwrap)",
+  "image": "dopameos-20261203T064226Z-x86_64.qcow2",
+  "releaseTarballTestedUnmodified": true,
+  "coldStartPassed": true,
+  "signupSignOutSignInPassed": true,
+  "kitchenPlanningBurnersPassed": true,
+  "timerAudioDecoded": {
+    "channels": 1,
+    "duration": 1.2539166666666666,
+    "sampleRate": 48000,
+    "status": 200
+  },
+  "nativeActionsAll6Passed": true,
+  "liveUiGrocerySync": {
+    "syncTrueMs": 368,
+    "syncFalseMs": 390,
+    "manualReload": false
+  },
+  "persistenceAcrossFinalWindowClose": true,
+  "persistentDataPathInsideGuest": "/home/tester/.cache/acde/apps/norish/app-data",
+  "secondWindowFlockProtection": {
+    "protectedPrimaryInstance": true,
+    "secondWindowText": "",
+    "limitationNote": "acdes 0.2.1 runs each window in an isolated bwrap sandbox (--unshare-pid --unshare-ipc --unshare-net --tmpfs /run), so simultaneous 2-window backend sharing is architecturally blocked; flock prevents PGDATA corruption."
+  },
+  "actualBossAcceptance": false,
+  "bossBlockerNote": "VM2 Settings -> 总管和 Agent -> 模型服务 has 0 configured OpenAI-compatible model providers (returned 总管这一轮出错了，请再试一次。).",
+  "allrecipesExternalUrlImportObservedEarlier": true
+}

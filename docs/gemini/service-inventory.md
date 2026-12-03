@@ -1,10 +1,13 @@
-> 历史阶段记录（2026-12-03 更新）：当前结果以 [验证记录](codex-validation-report.md)、[构建状态](codex-build-status.md) 和 codex-linux-artifact.json 为准；旧包摘要及未完成清单不代表当前状态。
+> 历史阶段记录（2026-12-03 晚更新）：当前结果以 [验证记录](../codex-validation-report.md)、[构建状态](../codex-build-status.md) 和 [codex-linux-artifact.json](../codex-linux-artifact.json) 为准；下方早期“Parser API 未随包”的静态清单条目已由实际打包结果替代。
 
 # 随包服务来源、通信方式与数据路径清单
 
-## 2026-12-03 实际包更新
+## 2026-12-03 实际包与 NixOS 沙箱适配更新
 
-以下早期清单中的“Parser API 未随包”已过时。实际 Linux 包已包含 Python 3.15.0、固定 uv.lock 对应的解析依赖及 Obscura 0.2.7-norish.1，已完成公开菜谱网址导入；构建校验值见 `runtime/import-services.json`。Python 使用应用私有 `p.sock`，Obscura 使用启动时分配的 `127.0.0.1` 端口及临时 token。所有服务在构建阶段准备，首次启动不安装依赖。`prepare-services.mjs` 已改为固定来源下载并校验 PostgreSQL COPYRIGHT，早期条件复制缺口已在代码中关闭。许可现状见根目录 THIRD_PARTY_NOTICES.md 的本日更新。
+实际 Linux 候选包已包含 Python 3.15.0、固定 `uv.lock` 对应的解析依赖、Obscura 0.2.7-norish.1 及 FFmpeg 7.0.2-static，并已完成 `1.2.3`（BBC Good Food）与 `26.11`（Allrecipes 经 `acdes-proxy` -> `Obscura` -> `Python 3.15`）公开菜谱网址导入；构建校验值见 `runtime/import-services.json`。针对 `Dopame 26.11` (`acdes 0.2.1` NixOS `bwrap`) 的 `finalize-linux-runtime.mjs` / `src/nixld-sandbox.ts` / `src/server.ts` 兼容机制：
+- 6 个动态 ELF 二进制（`postgres`、`initdb`、`valkey-server`、`python3.15`、`obscura`、`obscura-worker`）包装为 `<bin>.bin` + `#!/bin/sh`，在缺失 `/lib64/ld-linux-x86-64.so.2` 时通过 `/run/current-system/sw/share/nix-ld/lib` 动态加载器与 `LD_LIBRARY_PATH` 运行。
+- 若 `$ACDE_APP_DATA` 落在 `tmpfs` 且宿主持久目录 `$HOME/.cache/acde/apps/<appId>` 已挂载为持久文件系统，数据根自动迁往 `$HOME/.cache/acde/apps/<appId>/app-data`，配合 `instance.lock`（`fcntl.flock`）避免隔离沙箱并发损坏 `PGDATA`。
+许可现状见根目录 `THIRD_PARTY_NOTICES.md`。
 
 > 交付路径：`docs/gemini/service-inventory.md`  
 > 本文档核对自 [scripts/prepare-services.mjs](../../scripts/prepare-services.mjs)、[scripts/package-upstream.mjs](../../scripts/package-upstream.mjs)、[scripts/finalize-linux-runtime.mjs](../../scripts/finalize-linux-runtime.mjs)、[src/server.ts](../../src/server.ts)、[acde.config.jsonc](../../acde.config.jsonc)、[runtime/target.json](../../runtime/target.json) 及 `.tools/native-downloads/` 元数据。

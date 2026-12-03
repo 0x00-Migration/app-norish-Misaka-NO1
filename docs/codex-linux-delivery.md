@@ -1,13 +1,15 @@
-> 历史阶段记录（2026-12-03 更新）：当前结果以 [验证记录](codex-validation-report.md)、[构建状态](codex-build-status.md) 和 codex-linux-artifact.json 为准；旧包摘要及未完成清单不代表当前状态。
-
 # Linux 本地候选包交付
 
-2026-12-03。完整包的四条核心流程已在 Dopame OS / acdev-runtime 1.2.3 的隔离断网 UI 整例通过，含真实服务退出与重开、数据保留及双向同步；报告见 [codex-validation-report.md](codex-validation-report.md)。没有推送或发布。
+> 用户于 2026-12-04 澄清：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前把 acdev / SDK / runtime 全部固定为 1.2.3 属于理解错误。已经完成的 1.2.3 构建和回归仍是有效的版本实测记录；系统镜像、原生 acdes 与工具版本须分别记录。
 
-- 宿主文件：`.work/releases/norish-dopame-linux-x64.tar.gz`，同时附有 `.sha256` 校验文件。
-- 文件大小、SHA256、固定上游提交与前端 BUILD_ID：见 [codex-linux-artifact.json](codex-linux-artifact.json)。已核对宿主机副本哈希与 Linux 端一致。
-- 归档包含成品 `package.json`、`backend`、`web`、许可说明、验证报告及 `offline-core.json`。已核对 README 哈希与当前源码一致，符号链接目标未被归档前缀改写，不包含顶层 test/test-results/sessions。
-- 使用 Linux 的 tar 解压，保留权限和链接；将得到的 `norish-dopame-linux-x64` 放入目标用户 `$XDG_DATA_HOME/acde/packages/`（默认 `~/.local/share/acde/packages/`），由 Dopame 发现。不要在 Windows 解压后重新打包。安装到全新目标账户的单独验收尚未执行。
-- 当前正常 VM 开发会话已恢复 Misaka，原有番茄炒蛋、排餐与购物数据保留。验收注册使用独立临时 HOME，临时 nft 规则已移除。
+当前已验证构建：Linux x86_64，acdev / SDK / runtime **1.2.3**。
 
-该包仍是本地候选。未完成项目包括总管自然语言审批、音视频兼容、干净云端 CI、全仓 lint/test/i18n 和全部传递依赖通知核对；已有证据不能替代这些检查或比赛官方验收。
+最新源码已在 1.2.3 完成 Linux 构建与独立账号断网成品回归，含 15 项回归、严格后端类型检查、四条核心流程、双窗口同步、动作、规划工具、音频和 30 场景 UI。见 [验收记录](codex-validation-report.md) 与 [独立报告](gemini/validation-report-1.2.3-20261203.md)。
+
+发行包路径：`.work/releases/norish-dopame-linux-x64.tar.gz`；大小、SHA256、上游提交和前端 BUILD_ID 见 [产物元数据](codex-linux-artifact.json)。本轮归档已重新导出并完成宿主 SHA256 校验：526707502 bytes，`adc8f80eb3595eca7b4ec4b163ef18668d39a68cff469a0b6aea578b92832e0e`。从该 tar.gz 重新安装后，独立 1.2.3 断网核心、12 次动作、5 个规划用例和音频复验通过，见 [归档后复验](codex-evidence/exported-1.2.3-acceptance.json)。
+
+归档通过 Linux `tar` 生成，包含 package.json/backend/web、许可证、第三方通知、验证记录及明确列出的 1.2.3 验收 JSON 和 UI 截图。不会打包模型密钥、用户数据库、失败跟踪或整个开发目录。需在 Linux 解压并保留执行位与符号链接；将目录放入目标用户 `$XDG_DATA_HOME/acde/packages/`，默认 `~/.local/share/acde/packages/`。不要在 Windows 解压后重新打包。
+
+尚未完成：1.2.3 原系统桌面的真实总管业务、纯界面操作和系统审批。隔离 stdio 桌面诊断已打通模型回复，但本地主机会话缺少 apps.list/inspect.snapshot 等接口，不能宣称总管加分通过。26.11 仅作兼容参考。
+
+本阶段已授权提交推送；尚未发布；用户已授权阶段推送，最终仍需云端 CI 与下载包复验。本轮新后端未重跑在线网址导入。正常 Misaka 账号与数据保留，所有诊断和回归使用独立账号。

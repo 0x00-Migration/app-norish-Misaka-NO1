@@ -7,11 +7,11 @@
 - 0003-tailwind-explicit-sources.patch 显式列出 Web 和共享组件的样式扫描目录，解决构建副本中 Tailwind 自动扫描长期占用 CPU 的问题。原版样式处理恢复到约 0.8 秒，webpack 生产构建和 TypeScript 检查通过。
 - 0004-grocery-accessible-controls.patch 为购物项拖动和商店菜单增加可读名称。
 - 0005-dopame-window-entry.patch 挂载 Dopame 新窗口入口。
-- 0006-dopame-actions-entry.patch 挂载总管动作组件；0007-dopame-actions-dependency.patch 显式声明 superjson。动作实现位于根目录 src/dopame-actions.tsx，由 prepare-upstream 复制。新增动作尚待 Gemini 构建与实际调用验收，见 docs/codex-actions-handoff.md。
-- 0008-core-controls-accessibility.patch 为菜谱描述、备注、食材行、步骤行和删除控件、日历日期按钮、选菜搜索、购物面板及菜谱库搜索补齐名称。复用既有翻译；尚待 Gemini 类型检查和语义树验收。
+- 0006-dopame-actions-entry.patch 挂载总管动作组件；0007-dopame-actions-dependency.patch 显式声明 superjson。动作实现位于根目录 src/dopame-actions.tsx，由 prepare-upstream 复制。六个动作已通过原生调用验收，见 docs/codex-actions-handoff.md。
+- 0008-core-controls-accessibility.patch 为菜谱描述、备注、食材行、步骤行和删除控件、日历日期按钮、选菜搜索、购物面板及菜谱库搜索补齐名称。复用既有翻译；类型检查和目标系统语义操作已通过。
 - 0009-bundled-import-services.patch 将 Python 解析客户端和健康检查接到私有 Unix socket，并在每次启动时使用随包 Obscura 的实际回环端口和临时 token；保留管理员启用/禁用选择。
 - 0010-primary-image-label.patch 为主图星标提供可读名称，补齐 18 种语言的 primaryImage 翻译键。
-- 0011-disable-page-view-transition.patch 根据 Gemini 的 P0 对照证据移除页面模板的 React ViewTransition 包裹，避免目标运行时把伪元素动画应用到 html 导致整页透明。保留内容容器、返回链接和滚动恢复。源码补丁已接入，重新构建部署后仍须做双窗口双向可见操作验收。
+- 0011-disable-page-view-transition.patch 根据 Gemini 的 P0 对照证据移除页面模板的 React ViewTransition 包裹，避免目标运行时把伪元素动画应用到 html 导致整页透明。保留内容容器、返回链接和滚动恢复。源码补丁已接入，已通过双窗口双向可见操作验收。
 - 0012-recipe-editor-sticky-actions.patch 将菜谱编辑页的 Cancel 与 Create Recipe / Save Changes 操作栏移至表单顶部的粘性工具栏，将 `app-shell.tsx` 与编辑器外层 `overflow-hidden` 改为 `overflow-x-clip`，并将可选的第 6 节（Nutrition）与第 7 节（Provenance）改为按需展开的 `<details>`（编辑已有数据时默认展开），确保按钮与表单底部字段均始终在语义树 600 节点上限之内可被正常定位。
 - 0013-bundle-recipe-print-css.patch 将 `recipe-print.css` 合并进 `globals.css` 导入并移除 `recipe-print.tsx` 中的路由级 CSS 导入，避免 Next.js 16 / React 19 客户端跳转到 `/recipes/[id]` 时因 `acde-runtime` 未触发 `<link rel="preload" as="style">` 加载完成事件而导致页面卡在骨架屏 60 秒。
 
@@ -20,3 +20,10 @@
 运行 node scripts/prepare-upstream.mjs 会准备 .work/upstream 构建副本并按文件名顺序应用补丁。该命令要求目标目录尚不存在，避免覆盖已有构建调试。手工核对与应用补丁可用 git apply --check --ignore-space-change。
 
 已有构建副本使用 node scripts/sync-upstream.mjs：跳过已经应用的补丁，应用新增补丁，遇到冲突则保留修改并停止，然后同步根目录 src 下的 Dopame 组件。Windows build-upstream.ps1 会先调用它，避免已有副本一直构建旧适配代码。依赖变更后仍需更新工作副本的依赖安装。
+
+- 0015-native-action-hook-export.patch 将原生动作逻辑放到共享 React 钩子并声明其依赖。
+- 0016-timer-pcm-audio.patch 使用从原音效转换的 PCM WAV，修复目标系统的 MP3 解码错误。
+- 0017-explicit-bundled-ffmpeg.patch 显式使用随包 FFmpeg，避免依赖目标系统的 which。
+- 0018-native-provider-test-isolation.patch 更新账号按钮的测试名称，并隔离新桥接组件的单元测试依赖。
+- 0019-navbar-fixed-scroll-offset.patch 为导航和移动菜单背景补偿目标运行时的固定定位滚动偏移；普通浏览器的探针偏移为零。
+- 0020-native-dark-accent-text.patch 在原生深色界面使用既有 accent-text 变量，提高绿色文字的可读性。

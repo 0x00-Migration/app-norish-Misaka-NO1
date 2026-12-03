@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-03T18:07:08.4039768+00:00",
+  "archive": "norish-dopame-linux-x64.tar.gz",
+  "archiveSha256": "adc8f80eb3595eca7b4ec4b163ef18668d39a68cff469a0b6aea578b92832e0e",
+  "bytes": 526707502,
+  "runtime": "1.2.3",
+  "backendSha256": "a7f302027f19c43924122b67d91f1dbda0d9c709f02bbb1b0fd8e4245d44f30a",
+  "installedFromExportedTar": true,
+  "externalNetworkBlocked": true,
+  "corePassed": true,
+  "nativeActions": 12,
+  "planningCases": 5,
+  "timerAudioDecoded": true,
+  "actualBossAcceptance": false,
+  "normalMisakaSessionPreserved": true,
+  "temporaryFirewallTablesRemaining": 0,
+  "evidenceFolder": "exported-1.2.3"
+}

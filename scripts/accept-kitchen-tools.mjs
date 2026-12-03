@@ -16,6 +16,7 @@ async function generate(name, assertions) {
 }
 try {
   await app.focus();
+  if (!(await app.getByRole('button', { name: 'Kitchen planning tools', exact: true }).isVisible())) await app.getByRole('button', { name: 'Norish tools', exact: true }).click();
   await app.getByRole('button', { name: 'Kitchen planning tools', exact: true }).click();
   const choose = app.getByRole('combobox', { name: 'Planning tool', exact: true });
   const tasks = 'Rice | 20\nEggs | 8\nVegetables | 5';

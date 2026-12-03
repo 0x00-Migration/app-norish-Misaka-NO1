@@ -1,0 +1,56 @@
+{
+  "time": "2026-12-03T15:44:26Z",
+  "environment": "VM1 Dopame OS 20261122 (V:\\.tools\\dopame-vm)",
+  "buildWorkspace": "/opt/acdev/norish-clean-ci",
+  "installedTestPath": "/home/norish-accept/.local/share/acde/packages/norish-dopame",
+  "rollbackBackupPath": "/home/norish-accept/.backup-norish-dopame",
+  "tools": {
+    "node": "v26.13.1",
+    "bun": "1.4.5",
+    "acdev": "1.2.3 (contract level 1)",
+    "sdk": "1.2.3 (contract level 1)",
+    "runtimeBinary": "/opt/acdev/matched-tools/versions/1.2.3/libexec/acdev",
+    "systemAcdes": "acdes 0.1.0 (contract level 1)",
+    "desktopPackage": "@dopame/acde-dopame 0.0.7"
+  },
+  "checks": {
+    "unitTests": {
+      "command": "node --test scripts/valkey-socket.test.mjs scripts/parser-transport.test.ts scripts/kitchen-planning.test.ts scripts/nixld-sandbox.test.ts scripts/socket-relay.test.ts",
+      "exitCode": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "durationMs": 221.058585
+    },
+    "backendStrictTypecheck": {
+      "exitCode": 0,
+      "checkedFiles": [
+        "src/server.ts",
+        "src/socket-relay.ts",
+        "src/nixld-sandbox.ts",
+        "scripts/socket-relay.test.ts",
+        "scripts/nixld-sandbox.test.ts"
+      ]
+    },
+    "acdevCheckLinux": {
+      "command": "acdev check --platform linux",
+      "exitCode": 0
+    },
+    "acdevBuild": {
+      "command": "acdev build",
+      "exitCode": 0,
+      "durationSec": 17.8,
+      "backendSizeWarning": "warning: app norish: its backend is 1515 MB; is backend.files carrying only what it uses?"
+    }
+  },
+  "artifactsSha256": {
+    ".acde/package.json": "f16c82b20f72892673538e6de8677de09f49d51dcab288a778c21f3b1d81b899",
+    ".acde/backend/src/server.js": "a7f302027f19c43924122b67d91f1dbda0d9c709f02bbb1b0fd8e4245d44f30a",
+    ".acde/backend/runtime/target.json": "e9f9d997af6ca9c730e2b759cf82d3e676fe80937fd069a3d9c40c791fbe1ec7"
+  },
+  "upstream": {
+    "commit": "0f147fe5cff3b49b763a602da36fcc0d935387e0",
+    "cleanSubmodule": true
+  },
+  "releaseTarballUntouched": true
+}

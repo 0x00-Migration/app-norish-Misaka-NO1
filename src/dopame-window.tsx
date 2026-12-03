@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type SubmitEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type SubmitEvent } from "react";
 import DopameKitchenTools from "./dopame-kitchen-tools";
 
 type OpenApp = (app: string, request: { kind: string }, options: { newWindow: boolean }) => Promise<unknown>;
@@ -32,6 +32,28 @@ export default function DopameWindow({ locale }: { locale: string }) {
   const [linkFailed, setLinkFailed] = useState(false);
   const linkId = useId();
   const chinese = locale.startsWith("zh");
+  const fixedProbe = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const probe = fixedProbe.current;
+    if (!probe) return;
+    document.documentElement.dataset.norishNative = "true";
+    // Some target runtimes apply document scrolling to viewport-fixed objects.
+    // A plain browser reports zero, so its positioning remains unchanged.
+    const update = () => {
+      const offset = -probe.getBoundingClientRect().top;
+      document.documentElement.style.setProperty("--norish-fixed-offset", `${offset}px`);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.documentElement.style.removeProperty("--norish-fixed-offset");
+      delete document.documentElement.dataset.norishNative;
+    };
+  }, [openApp]);
 
   useEffect(() => {
     let active = true;
@@ -67,7 +89,11 @@ export default function DopameWindow({ locale }: { locale: string }) {
   }
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-2">
+    <>
+    <span ref={fixedProbe} aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, width: 0, height: 0, pointerEvents: "none" }} />
+    <details className="fixed right-4 z-50 flex flex-col items-end [bottom:calc(5.5rem_-_var(--norish-fixed-offset,0px))] md:[bottom:calc(1rem_-_var(--norish-fixed-offset,0px))]">
+      <summary className="bg-surface text-foreground ml-auto w-fit cursor-pointer rounded-full border px-4 py-2 text-sm font-medium shadow-sm">{chinese ? "Norish 工具" : "Norish tools"}</summary>
+      <div className="bg-surface text-foreground mt-2 flex max-h-[calc(100vh-12rem)] w-96 max-w-[calc(100vw-2rem)] flex-col items-stretch gap-3 overflow-y-auto rounded-2xl border p-3 shadow-lg md:max-h-[calc(100vh-8rem)]">
       <DopameKitchenTools locale={locale} />
       {linkOpen && <form id={`${linkId}-panel`} onSubmit={openLink}
         className="bg-surface text-foreground flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2 rounded-lg border p-3 shadow-sm">
@@ -97,6 +123,8 @@ export default function DopameWindow({ locale }: { locale: string }) {
         className="bg-surface text-foreground rounded-lg border px-3 py-2 text-sm shadow-sm">
         {pending ? (chinese ? "正在打开…" : "Opening…") : (chinese ? "打开另一个窗口" : "Open another window")}
       </button>
-    </div>
+      </div>
+    </details>
+    </>
   );
 }

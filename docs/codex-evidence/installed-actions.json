@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-03T08:04:19.933Z",
-  "recipeId": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
-  "recipeName": "Dopame 动作验收 2026-12-03T08:04:18.118Z",
+  "time": "2026-12-03T12:26:46.276Z",
+  "recipeId": "ec2f0537-8125-484f-b489-07ab31336a7e",
+  "recipeName": "Dopame 动作验收 2026-12-03T12:26:44.475Z",
   "nativeDeveloperActionCalls": true,
   "actualBossAcceptance": false,
   "calls": [
     {
       "name": "create_recipe",
       "args": {
-        "name": "Dopame 动作验收 2026-12-03T08:04:18.118Z",
+        "name": "Dopame 动作验收 2026-12-03T12:26:44.475Z",
         "servings": 2,
         "ingredients": [
           {
@@ -30,8 +30,8 @@
       "answer": {
         "ok": true,
         "output": {
-          "recipeId": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
-          "name": "Dopame 动作验收 2026-12-03T08:04:18.118Z"
+          "recipeId": "ec2f0537-8125-484f-b489-07ab31336a7e",
+          "name": "Dopame 动作验收 2026-12-03T12:26:44.475Z"
         },
         "approved": false
       },
@@ -40,15 +40,15 @@
     {
       "name": "search_recipes",
       "args": {
-        "search": "Dopame 动作验收 2026-12-03T08:04:18.118Z"
+        "search": "Dopame 动作验收 2026-12-03T12:26:44.475Z"
       },
       "answer": {
         "ok": true,
         "output": {
           "recipes": [
             {
-              "id": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
-              "name": "Dopame 动作验收 2026-12-03T08:04:18.118Z",
+              "id": "ec2f0537-8125-484f-b489-07ab31336a7e",
+              "name": "Dopame 动作验收 2026-12-03T12:26:44.475Z",
               "servings": 2
             }
           ],
@@ -62,25 +62,25 @@
     {
       "name": "plan_recipe",
       "args": {
-        "recipeId": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
+        "recipeId": "ec2f0537-8125-484f-b489-07ab31336a7e",
         "date": "2026-12-03",
         "slot": "Dinner"
       },
       "answer": {
         "ok": true,
         "output": {
-          "id": "0af9afba-8c5a-472f-91e8-9202c2803a62",
+          "id": "77c59a3f-65b2-4481-9ad9-36b0cec8b4e1",
           "item": {
-            "id": "0af9afba-8c5a-472f-91e8-9202c2803a62",
+            "id": "77c59a3f-65b2-4481-9ad9-36b0cec8b4e1",
             "date": "2026-12-03",
             "slot": "Dinner",
             "sortOrder": 0,
             "itemType": "recipe",
-            "recipeId": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
+            "recipeId": "ec2f0537-8125-484f-b489-07ab31336a7e",
             "title": null,
-            "userId": "CyCckFqcyqMW8qKHYXUmo1meGs79MN90",
+            "userId": "kZOOlkvVBO6BjgmyhN2BSlKpIN8FdLyT",
             "version": 1,
-            "recipeName": "Dopame 动作验收 2026-12-03T08:04:18.118Z",
+            "recipeName": "Dopame 动作验收 2026-12-03T12:26:44.475Z",
             "recipeImage": null,
             "servings": 2,
             "calories": null
@@ -93,15 +93,15 @@
     {
       "name": "recipe_to_groceries",
       "args": {
-        "recipeId": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
+        "recipeId": "ec2f0537-8125-484f-b489-07ab31336a7e",
         "servings": 4
       },
       "answer": {
         "ok": true,
         "output": {
           "ids": [
-            "71929d38-8802-4fdd-8a9b-5498b9adc826",
-            "ce18b408-ae5a-41ff-916a-015adcec21b4"
+            "ddafc0f4-b3ca-43cf-ad80-a4630bddd460",
+            "7de6a6d3-fa49-4faf-8a15-4f22e6432ee2"
           ],
           "count": 2
         },
@@ -117,28 +117,28 @@
         "output": {
           "groceries": [
             {
-              "id": "71929d38-8802-4fdd-8a9b-5498b9adc826",
+              "id": "ddafc0f4-b3ca-43cf-ad80-a4630bddd460",
               "name": "胡萝卜",
               "amount": 400,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "ce18b408-ae5a-41ff-916a-015adcec21b4",
+              "id": "7de6a6d3-fa49-4faf-8a15-4f22e6432ee2",
               "name": "大米",
               "amount": 200,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "af603bce-477a-4ca2-92cc-994e8439ed39",
+              "id": "58936a55-d4c9-4fb9-ade7-cea315f607d6",
               "name": "番茄",
               "amount": 200,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "10611a79-0a37-494f-bb49-c7a6add30404",
+              "id": "9dfcdb4a-dbef-4417-b209-d34bd61fffa3",
               "name": "个 鸡蛋",
               "amount": 3,
               "unit": "",
@@ -153,7 +153,7 @@
     {
       "name": "set_grocery_done",
       "args": {
-        "groceryId": "71929d38-8802-4fdd-8a9b-5498b9adc826",
+        "groceryId": "ddafc0f4-b3ca-43cf-ad80-a4630bddd460",
         "isDone": true
       },
       "answer": {
@@ -175,28 +175,28 @@
         "output": {
           "groceries": [
             {
-              "id": "71929d38-8802-4fdd-8a9b-5498b9adc826",
+              "id": "ddafc0f4-b3ca-43cf-ad80-a4630bddd460",
               "name": "胡萝卜",
               "amount": 400,
               "unit": "gram",
               "isDone": true
             },
             {
-              "id": "ce18b408-ae5a-41ff-916a-015adcec21b4",
+              "id": "7de6a6d3-fa49-4faf-8a15-4f22e6432ee2",
               "name": "大米",
               "amount": 200,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "af603bce-477a-4ca2-92cc-994e8439ed39",
+              "id": "58936a55-d4c9-4fb9-ade7-cea315f607d6",
               "name": "番茄",
               "amount": 200,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "10611a79-0a37-494f-bb49-c7a6add30404",
+              "id": "9dfcdb4a-dbef-4417-b209-d34bd61fffa3",
               "name": "个 鸡蛋",
               "amount": 3,
               "unit": "",
@@ -211,7 +211,7 @@
     {
       "name": "set_grocery_done",
       "args": {
-        "groceryId": "71929d38-8802-4fdd-8a9b-5498b9adc826",
+        "groceryId": "ddafc0f4-b3ca-43cf-ad80-a4630bddd460",
         "isDone": false
       },
       "answer": {
@@ -233,28 +233,28 @@
         "output": {
           "groceries": [
             {
-              "id": "71929d38-8802-4fdd-8a9b-5498b9adc826",
+              "id": "ddafc0f4-b3ca-43cf-ad80-a4630bddd460",
               "name": "胡萝卜",
               "amount": 400,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "ce18b408-ae5a-41ff-916a-015adcec21b4",
+              "id": "7de6a6d3-fa49-4faf-8a15-4f22e6432ee2",
               "name": "大米",
               "amount": 200,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "af603bce-477a-4ca2-92cc-994e8439ed39",
+              "id": "58936a55-d4c9-4fb9-ade7-cea315f607d6",
               "name": "番茄",
               "amount": 200,
               "unit": "gram",
               "isDone": false
             },
             {
-              "id": "10611a79-0a37-494f-bb49-c7a6add30404",
+              "id": "9dfcdb4a-dbef-4417-b209-d34bd61fffa3",
               "name": "个 鸡蛋",
               "amount": 3,
               "unit": "",
@@ -269,7 +269,7 @@
     {
       "name": "plan_recipe",
       "args": {
-        "recipeId": "17bc2491-4924-4bdd-94d2-b617bcc63d50",
+        "recipeId": "ec2f0537-8125-484f-b489-07ab31336a7e",
         "date": "2026-02-30",
         "slot": "Dinner"
       },

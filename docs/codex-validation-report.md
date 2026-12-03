@@ -1,50 +1,57 @@
 # Dopame OS 移植验证记录
 
-2026-12-03，目标为 Dopame OS 20261122、acdev/runtime 1.2.3、Linux x86_64。上游固定 Norish v0.27.0-beta / 0f147fe5cff3b49b763a602da36fcc0d935387e0。以下为实际本地结果，官方验收与加分由主办方决定。
+> 用户于 2026-12-04 澄清：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前把 acdev / SDK / runtime 全部固定为 1.2.3 属于理解错误。已经完成的 1.2.3 构建和回归仍是有效的版本实测记录；系统镜像、原生 acdes 与工具版本须分别记录。
 
-## 源码与完整质量门禁
+更新：2026-12-04。本轮稳定工具链回归使用 **acdev、SDK 与配套 runtime 1.2.3**。上游固定 Norish v0.27.0-beta / `0f147fe5cff3b49b763a602da36fcc0d935387e0`。官方计分由主办方决定，本文只记录实际覆盖范围。
 
-- 全仓 lint：17/17 任务通过；保留上游已有警告。
-- 全仓 typecheck：Linux 21/21 任务通过。
-- i18n：全部语言完整性检查通过。
-- 完整上游 test:run：14/14 任务通过，9503 个 Vitest 用例及独立的 11 个 Python unittest 通过。首次运行发现六个 Web 失败，已修复新增模糊样式，并适配账号可访问名称与新增动作桥接的单元测试隔离，未移除断言。
-- 本仓新增业务与传输回归：Windows Node 26 和 Linux 下各 11/11 通过，涵盖排程容量、日期、金额、非法输入、Unix socket、状态码、断流、取消和体积限制。
-- 干净 Linux 检出：安装器下载校验、Bun 安装、Next webpack 生产构建、TypeScript、21 页生成、服务准备和 acdev check/build 均通过。
-- 0012–0018 补丁已包含；sync-upstream 连续两次执行通过。上游子模块未改。
+## 正式版本的最新成品结果
 
-结构化结果见 codex-evidence/quality-gates.json。完整私有日志在工作区 .work/quality，失败记录不进入安装包或公开仓库。
+Gemini 已在 VM1 的独立 `norish-accept` 账号完成本轮共享后端源码的 Linux 构建和断网成品回归。完整报告：[1.2.3 独立验收](gemini/validation-report-1.2.3-20261203.md)。
 
-## 成品安装与核心流程
+| 检查 | 本轮结果 | 证据 |
+|---|---|---|
+| 本仓回归 | 15/15，通过 Unix socket 大响应、升级流与关闭检查 | [构建记录](gemini/evidence/build-1.2.3.json) |
+| 本轮后端严格 TypeScript、Linux check/build | 通过，保留约 1515 MB 后端体积警告 | [构建记录](gemini/evidence/build-1.2.3.json) |
+| 注册、退出重登、第二窗口共享登录 | 通过，独立安装包启动 | [核心流程](gemini/evidence/installed-core-1.2.3.json) |
+| 断网手动创建、周三晚餐、生成购物清单 | 通过，nft 实际阻断专用 UID 外网 | [断网流程](gemini/evidence/offline-core-1.2.3.json) |
+| 双窗口双向同步 | 1680 / 775 ms，无刷新或业务数据注入 | [核心流程](gemini/evidence/installed-core-1.2.3.json) |
+| 关闭最后窗口再打开 | 登录、菜谱、排餐与清单均保留 | [核心流程](gemini/evidence/installed-core-1.2.3.json) |
+| 原生动作 | 12 次调用，9 次合法、3 次非法参数；不等于总管审批 | [动作记录](gemini/evidence/installed-actions-1.2.3.json) |
+| 动作跨窗口同步 | 1279 / 144 ms，无刷新 | [同步记录](gemini/evidence/native-action-sync-1.2.3.json) |
+| 四个厨房规划工具 | 5 个 UI 用例通过，含容量不足分支 | [工具记录](gemini/evidence/installed-kitchen-tools-1.2.3.json) |
+| 音频 | PCM WAV 解码成功，48000 Hz、单声道、1.2539 s | [音频记录](gemini/evidence/media-decode-1.2.3.json) |
+| UI | 30 场景采集、无横向溢出，报告记录抽样人工核图范围 | [UI 审计](gemini/evidence/ui-audit-1.2.3.json) |
 
-四条核心流程已在隔离断网开发测试与独立账号的成品安装测试通过。成品从 ~/.local/share/acde/packages/norish-dopame 发现，启动参数不加载 Norish 项目。
+Codex 在 VM1 用 `sha256sum` 独立核对构建入口与安装入口一致：`a7f302027f19c43924122b67d91f1dbda0d9c709f02bbb1b0fd8e4245d44f30a`。原 Gemini 摘要中的漏字已修正。正常 Misaka 数据与会话保留，Gemini 的临时测试会话及 nft 规则已清除。
 
-1. 注册新账号、退出并重新登录、另一窗口共享登录。
-2. 离线手动创建番茄炒蛋，填写食材、数量和步骤，关闭最后窗口后重开验证。
-3. 加入当周周三 Dinner，并生成购物清单。
-4. 两窗口双向勾选与取消，无刷新及调试注入。
+上游完整质量门禁曾通过：lint 17/17、Linux typecheck 21/21、i18n 全语言、9503 个 Vitest 与 11 个 Python 用例。该轮记录见 [质量门禁](codex-evidence/quality-gates.json)；本轮纯后端改动补跑了上述 15 项和严格后端类型检查，不宣称再次重跑全部上游测试。
 
-首次真正安装发现 Node 启动无法解析仍为 TypeScript 的工作区模块，已改用固定上游 Docker 生产编译器，编译全部 984 个运行模块并加载原解析钩子。开发模式成功未被用来替代成品验证。结果见 codex-evidence/installed-core.json；最终候选已追加通过全部核心流程、12 次动作、5 个规划工具样例及真实 AudioContext 解码。分别见 installed-core.json、installed-actions.json、installed-kitchen-tools.json 和 media-decode.json。
+## 总管：已完成与待完成
 
-测试只使用专用账号和生成数据，正常 Misaka 账号、原菜谱与清单保留。断网通过仅阻止专用 UID 非回环出口的 nft 规则，退出自动移除；应用私有 PostgreSQL/Valkey 使用 Unix socket。
+已声明六种动作：`search_recipes`、`create_recipe`、`plan_recipe`、`recipe_to_groceries`、`list_groceries`、`set_grocery_done`。处理器沿用当前登录会话和原版服务器鉴权，写入使用直接 HTTP 传输，不把离线排队误报为已保存。输入验证、取消信号和响应失败均保留错误边界。
 
-## 媒体、许可与打包
+1.2.3 正式成品已通过原生动作回归，`approved:false` 调试结果不能充当总管自然语言或审批通过。旧系统桌面包 0.0.7 缺少 `backend.program`，原系统代理对 `backend.serve` 拒绝授权。
 
-随包 FFmpeg 7.0.2-static，固定下载哈希并显式设置 FFMPEG_BIN，不依赖目标系统的 which。原计时器 MP3 在目标系统发生 EncodingError，已从固定原文件转为 PCM WAV，保留来源与转换指令。成品 AudioContext 实际解码通过。视频是否可播放仍依赖系统解码器；导入成功不代表任意视频格式可播。
+Codex 在独立账号和目录，保持 **1.2.3 runtime** 不变，明确加载官方桌面包 0.1.0，按 SDK 支持的 stdio 协议启动后台，已收到模型实际回复“连接成功”。随后真实总管尝试查询/创建，但 `apps.list`、`inspect.snapshot`、`backend.appId` 均被 1.2.3 本地主机会话报告不支持，请求超时；独立只读核对 `total:0`，没有写入菜谱。该会话还提示系统风险审批器不可用，业务、审批及纯界面操作未通过。此为桌面兼容诊断，不能等同于原系统桌面已修复或加分通过。最新步骤见 [总管诊断状态](codex-boss-123-status.md)。未修改 OS 审批策略，未伪造批准结果。
 
-prepare-notices 按实际成品生成 378 个 Node 包和 46 个 Python 包的清单，补齐共享库版本证据、八份主要版权文本及 Apache-2.0 全文，随包 runtime/notices。生成清单无缺失声明的 Node 包，无缺少许可文件的 Python 包。
+## 26.11 兼容性参考（非正式赛事证据）
 
-Linux check 与 build 通过，10 个 Node 原生扩展通过 ELF 校验。backend 约 1513 MB，体积警告保留。导出脚本仅归档 package.json/backend/web 和指定说明证据，保留执行位和符号链接，不包含账号数据、测试结果与开发日志。
+旧归档曾在官方 Dopame 26.11 / acdev 2.0.7 / acdes 0.2.1 上完成冷启动、持久化、六种原生动作、音频和外部网址导入；历史证据见 [兼容记录](codex-evidence/dopame-26.11-compat.json)。
 
-## 总管与新增功能
+后续局部替换候选后端入口的参考实验，验证了共享目录的 pathname Unix socket 可以跨窗口网络命名空间通信。`instance.lock` 选主，其余窗口通过原始 HTTP/升级流转发到同一后端。双窗口正常鼠标事件双向同步观测为 3259 / 1474 ms（包括切换和读取开销）；关闭主窗口后自动接管并能通过界面写入、从服务器读回。切换约 3 秒，期间一次读取失败；强杀、断电、大负载未测。不能再描述为“系统绝对禁止共享”，也不能描述为最终完整压缩包已在新版复验。
 
-六个原生动作已完成 12 次调用，包括创建、搜索、排餐、按份数生成清单、读取与设置勾选状态，非法参数返回 BAD_REQUEST。四个本地规划工具的五个实际 UI 样例通过。先前 BBC Good Food 公开网址导入成功。
+参考环境真实总管已执行六动作，独立页面核对菜谱、2026-12-09 周三晚餐、四人份番茄 400g / 鸡蛋 4 个和勾选状态。Flash 首次曾多加盐，Pro 严格参数复测正确。没有触发系统确认页，不作为审批通过；参考环境的自然语言结果不替代 1.2.3 验收。
 
-实际总管自然语言审批仍未通过：系统桌面清单只声明 backend.unit，未声明开发运行所需 backend.program；真实系统登录尝试又被当前 acdes 的控制请求以 403 拒绝。已保留此边界，未伪造 approved:true 或放宽系统策略。原生调试动作返回 approved:false，不能替代总管审批。
+## 服务、媒体与交付边界
 
-## 重跑与交付
+保留原版 PostgreSQL、Valkey、队列与实时服务，均使用私有 Unix socket。NixOS 兼容分支使用 nix-ld 和持久化目录回退；1.2.3 直接路径已复验，未为新版实验升级正式 SDK 或运行时。
 
-- 标准源码构建见 README.md 与 .github/workflows/check.yml。
-- 开发核心整例：scripts/accept-core-offline.sh；成品专用 VM 运行器 scripts/accept-installed-offline.sh；共享流程在 e2e/core-workflow.ts。
-- 成品复验：在专用 OS 账号安装包后，设置 NORISH_INSTALLED_ACCEPTANCE=1、NORISH_OFFLINE_ACCEPTANCE=1、NORISH_EVIDENCE_DIR，并运行 node scripts/accept-installed.mjs。断网隔离须由外层运行器实际设置；环境变量本身不会创建防火墙。NORISH_INSTALLED_EXTRAS=1 追加动作、规划工具与音频验证。
-- 归档：node scripts/export-linux.mjs，输出 .work/releases 下的 tar.gz、SHA256 和元数据。
-- 云端 main CI 与最终归档摘要以 codex-build-status.md、codex-linux-artifact.json 为准。
+随包提供 Python 3.15、Obscura 与 FFmpeg 7.0.2-static，来源和许可证见 README、THIRD_PARTY_NOTICES 及 runtime/notices。计时器采用由原音效转换的 PCM WAV；视频播放仍依赖目标系统解码器。BBC Good Food（1.2.3）和 Allrecipes（26.11）导入曾成功，但本轮新后端的在线导入尚未重跑，不能套用旧包结果。
+
+本阶段源码已获授权提交推送，云端结果待复核；尚未发布。Linux 压缩包与元数据只有在同步本文等说明、执行 `scripts/export-linux.mjs` 并校验后才代表新构建。旧 `.work/releases/` 和 `codex-linux-artifact.json` 不能自动视为已更新；状态以 [构建状态](codex-build-status.md) 为准。用户已授权阶段推送，最终仍需云端 CI 和下载包复验。
+
+重跑入口：`scripts/accept-installed-offline.sh`、`scripts/accept-installed.mjs`、`scripts/accept-ui.mjs`。环境变量不能替代真实防火墙设置；断网运行器需 root 建立并清理 nft 规则，应用以独立用户运行。
+
+## 归档后独立复验
+
+2026-12-04 从最终本地 tar.gz 重新安装至 `norish-accept`，入口 SHA256 与已验收构建一致。再次通过断网核心四流程（双窗口 1548 / 764 ms）、12 次原生动作（同步 1205 / 49 ms）、5 个规划用例和音频解码；正常 Misaka 会话保留，无残留 nft 表。宿主归档 SHA256 与 Linux 导出一致，文件 526707502 bytes。见 [归档身份与验收汇总](codex-evidence/exported-1.2.3-acceptance.json) 及 [核心证据](codex-evidence/exported-1.2.3/codex-installed-core.json)。这次没有再次重跑 30 张 UI 截图，沿用相同构建的 Gemini UI 复验范围；真实总管审批仍未通过。

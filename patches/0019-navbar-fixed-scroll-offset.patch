@@ -1,0 +1,33 @@
+diff --git a/apps/web/components/navbar/navbar.tsx b/apps/web/components/navbar/navbar.tsx
+index d8571c5..abd0bbc 100644
+--- a/apps/web/components/navbar/navbar.tsx
++++ b/apps/web/components/navbar/navbar.tsx
+@@ -32,6 +32,7 @@ export const Navbar = () => {
+         }}
+         className="fixed top-4 left-1/2 z-[60] hidden w-full max-w-7xl -translate-x-1/2 px-4 [view-transition-class:app-bar] [view-transition-name:app-navbar] md:block"
+         initial={{ y: 0, opacity: 1 }}
++        style={{ top: "calc(1rem + var(--norish-fixed-offset, 0px))" }}
+         transition={{ duration: 0.3, ease: "easeInOut" }}
+         onMouseEnter={onHoverStart}
+         onMouseLeave={onHoverEnd}
+diff --git a/apps/web/components/navbar/mobile-nav.tsx b/apps/web/components/navbar/mobile-nav.tsx
+index 8c21643..bc34b65 100644
+--- a/apps/web/components/navbar/mobile-nav.tsx
++++ b/apps/web/components/navbar/mobile-nav.tsx
+@@ -69,6 +69,7 @@ export const MobileNav = () => {
+         {userMenuOpen && (
+           <motion.div
+             key="mobile-nav-backdrop"
++            style={{ top: "var(--norish-fixed-offset, 0px)", bottom: "calc(0px - var(--norish-fixed-offset, 0px))" }}
+             animate={{ opacity: 1 }}
+             aria-hidden="true"
+             className="fixed inset-0 z-40 bg-black/30 md:hidden"
+@@ -88,7 +89,7 @@ export const MobileNav = () => {
+         className={`fixed inset-x-0 z-[60] px-4 ${actionBarOpen ? "invisible" : ""} [view-transition-class:app-bar] [view-transition-name:app-mobile-nav] md:hidden`}
+         initial={false}
+         style={{
+-          bottom: "max(calc(env(safe-area-inset-bottom) - 0.2rem), 1rem)",
++          bottom: "calc(max(calc(env(safe-area-inset-bottom) - 0.2rem), 1rem) - var(--norish-fixed-offset, 0px))",
+           originY: 1,
+         }}
+         transition={{ duration: 0.25, ease: "easeInOut" }}

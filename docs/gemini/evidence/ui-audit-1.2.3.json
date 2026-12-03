@@ -1,0 +1,248 @@
+{
+  "time": "2026-12-03T15:47:24.043Z",
+  "source": "local-candidate",
+  "semanticInteractions": true,
+  "screenshotsRequireVisualReview": true,
+  "shots": [
+    {
+      "name": "light-1100-library",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/"
+    },
+    {
+      "name": "light-1100-recipe",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "light-1100-grocery-panel",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "light-1100-calendar",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/calendar"
+    },
+    {
+      "name": "light-1100-groceries",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/groceries"
+    },
+    {
+      "name": "light-1100-planning",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/groceries"
+    },
+    {
+      "name": "light-480-library",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/"
+    },
+    {
+      "name": "light-480-recipe",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "light-480-grocery-panel",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "light-480-calendar",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/calendar"
+    },
+    {
+      "name": "light-480-groceries",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/groceries"
+    },
+    {
+      "name": "light-480-planning",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/groceries"
+    },
+    {
+      "name": "light-480-planning-result",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/groceries"
+    },
+    {
+      "name": "dark-1100-library",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "dark",
+      "url": "/"
+    },
+    {
+      "name": "dark-1100-recipe",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "dark",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "dark-1100-grocery-panel",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "dark",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "dark-1100-calendar",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "dark",
+      "url": "/calendar"
+    },
+    {
+      "name": "dark-1100-groceries",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "dark",
+      "url": "/groceries"
+    },
+    {
+      "name": "dark-1100-planning",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "dark",
+      "url": "/groceries"
+    },
+    {
+      "name": "dark-480-library",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/"
+    },
+    {
+      "name": "dark-480-recipe",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "dark-480-grocery-panel",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/recipes/aee52382-273d-4410-8c1d-3564dc1c7906"
+    },
+    {
+      "name": "dark-480-calendar",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/calendar"
+    },
+    {
+      "name": "dark-480-groceries",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/groceries"
+    },
+    {
+      "name": "dark-480-planning",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/groceries"
+    },
+    {
+      "name": "dark-480-planning-result",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "dark",
+      "url": "/groceries"
+    },
+    {
+      "name": "light-1100-empty-search",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/"
+    },
+    {
+      "name": "light-1100-editor",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/recipes/new"
+    },
+    {
+      "name": "light-1100-editor-validation",
+      "width": 1100,
+      "height": 640,
+      "scrollWidth": 1100,
+      "theme": "light",
+      "url": "/recipes/new"
+    },
+    {
+      "name": "light-480-editor-validation",
+      "width": 480,
+      "height": 640,
+      "scrollWidth": 480,
+      "theme": "light",
+      "url": "/recipes/new"
+    }
+  ]
+}

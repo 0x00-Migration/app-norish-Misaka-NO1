@@ -12,9 +12,17 @@ const build = join(root, '.acde');
 const output = resolve(process.argv[2] || join(root, '.work/releases'));
 const name = 'norish-dopame-linux-x64';
 const documents = ['LICENSE', 'README.md', 'THIRD_PARTY_NOTICES.md',
-  'docs/codex-validation-report.md', 'docs/codex-evidence/offline-core.json', 'docs/codex-evidence/installed-core.json', 'docs/codex-evidence/installed-actions.json',
+  'docs/codex-validation-report.md', 'docs/codex-build-status.md', 'docs/codex-actions-handoff.md',
+  'docs/codex-evidence/offline-core.json', 'docs/codex-evidence/installed-core.json', 'docs/codex-evidence/installed-actions.json',
   'docs/codex-evidence/installed-kitchen-tools.json', 'docs/codex-evidence/media-decode.json',
-  'docs/codex-evidence/quality-gates.json'];
+  'docs/codex-evidence/quality-gates.json', 'docs/codex-evidence/dopame-26.11-compat.json',
+  'docs/codex-boss-123-status.md', 'docs/codex-evidence/boss-1.2.3.json',
+  'docs/gemini/validation-report-1.2.3-20261203.md',
+  'docs/gemini/evidence/build-1.2.3.json', 'docs/gemini/evidence/installed-core-1.2.3.json',
+  'docs/gemini/evidence/offline-core-1.2.3.json', 'docs/gemini/evidence/installed-actions-1.2.3.json',
+  'docs/gemini/evidence/native-action-sync-1.2.3.json', 'docs/gemini/evidence/installed-kitchen-tools-1.2.3.json',
+  'docs/gemini/evidence/media-decode-1.2.3.json', 'docs/gemini/evidence/ui-audit-1.2.3.json',
+  'docs/gemini/evidence/ui-1.2.3'];
 const archive = join(output, `${name}.tar.gz`);
 const manifest = JSON.parse(readFileSync(join(build, 'package.json'), 'utf8'));
 if (!manifest.acde?.apps?.some(app => app.id === 'norish')) throw new Error('构建清单中缺少 Norish。');

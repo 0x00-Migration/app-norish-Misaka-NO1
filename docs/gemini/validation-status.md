@@ -1,5 +1,16 @@
 # 虚拟机验收占用状态（Gemini）
 
+## 2026-12-03 23:50 已释放（1.2.3 本轮构建与回归已完成）
+
+- **任务状态**：`completed / released`（Gemini 已完成 [1.2.3 任务单](../../../Gemini-任务单-1.2.3-20261203.md) 的 VM1 构建、15/15 单测、严格 TS 检查、`norish-accept` 独立断网回归、30 场景 UI 核图与 1.2.3 总管边界只读核查；详细报告见 [validation-report-1.2.3-20261203.md](validation-report-1.2.3-20261203.md)）。
+- **释放与清理结果**：
+  - VM1 `norish-accept` 专用会话、子进程及 `/home/norish-accept/acceptance-*` 临时目录均已停止/清除；`nft list tables` 已确认空。
+  - `/home/norish-accept/.local/share/acde/packages/norish-dopame` 已更新为本轮验证通过的新版 `.acde` 产物（`.acde/backend/src/server.js` SHA256: `a7f302027f19c43924122b67d91f1dbda0d9c709f02bbb1b0fd8e4245d44f30a`，Codex 在 VM1 用 `sha256sum` 独立核验并修正原摘要漏字），旧版保留在 `/home/norish-accept/.backup-norish-dopame` 以便回滚。
+  - **正常 Misaka 会话**：PID `106685` / `106687`（`dopame` UID `1000`）及其数据完整保留；`.work/releases/norish-dopame-linux-x64.tar.gz` 未被覆盖；VM2（`dopame-vm-2`）未被占用或改动。
+- **交接下一跳（Codex）**：核对并统一主项目文档与 `export-linux.mjs` 交付包哈希，并在获得用户授权后推送触发云端 CI 与 CI 包复验。
+
+以下为早期历史记录，不能当作当前阻塞或可操作窗口编号。
+
 - **当前负责人**：Gemini（已暂停释放，等待 Codex 修复合入后继续 P1 复测）
 - **占用开始时间**：2026-12-03T08:56:00+08:00
 - **状态更新时间**：2026-12-03T09:29:00+08:00

@@ -63,7 +63,7 @@ export default function DopameKitchenTools({ locale }: { locale: string }) {
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
   const resetResult = () => { setResult(""); setError(""); };
-  const fieldClass = "bg-field text-foreground w-full rounded border p-2 text-base";
+  const fieldClass = "bg-field text-foreground min-h-11 w-full rounded border p-2 text-base";
   const names = zh
     ? { burners: "错峰烹饪", prep: "备菜日期倒排", budget: "菜单预算比较", people: "家庭备菜分工" }
     : { burners: "Burner schedule", prep: "Prep date planner", budget: "Menu budget comparison", people: "Household prep assignments" };
@@ -87,9 +87,9 @@ export default function DopameKitchenTools({ locale }: { locale: string }) {
     </div>;
   }
 
-  return <details className="bg-surface text-foreground w-96 max-w-[calc(100vw-2rem)] rounded-lg border shadow-sm">
+  return <details className="bg-surface text-foreground w-full rounded-lg border shadow-sm">
     <summary className="cursor-pointer px-3 py-2 text-sm">{zh ? "厨房规划工具" : "Kitchen planning tools"}</summary>
-    <form onSubmit={calculate} className="flex max-h-[65vh] flex-col gap-3 overflow-y-auto p-3 pt-0">
+    <form onSubmit={calculate} className="flex flex-col gap-3 p-3 pt-0">
       <label htmlFor={`${id}-tool`}>{zh ? "规划工具" : "Planning tool"}</label>
       <select id={`${id}-tool`} className={fieldClass} value={tool} onChange={event => { setTool(event.target.value as Tool); resetResult(); }}>
         {Object.entries(names).map(([value, label]) => <option key={value} value={value}>{label}</option>)}

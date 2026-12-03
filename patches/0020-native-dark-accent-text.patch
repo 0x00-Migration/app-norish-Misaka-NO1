@@ -1,0 +1,13 @@
+diff --git a/apps/web/styles/globals.css b/apps/web/styles/globals.css
+index b257b24..6c596b9 100644
+--- a/apps/web/styles/globals.css
++++ b/apps/web/styles/globals.css
+@@ -453,3 +453,8 @@
+ :lang(ar) {
+   letter-spacing: normal;
+ }
++
++/* Native dark surfaces need the theme's lifted text accent, not its button fill. */
++html.dark[data-norish-native] .text-accent {
++  color: var(--accent-text);
++}

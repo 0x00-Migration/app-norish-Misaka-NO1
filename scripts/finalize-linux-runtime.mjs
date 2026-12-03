@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,9 +36,36 @@ function visit(directory) {
   }
 }
 visit(join(runtime, 'norish/node_modules'));
-for (const file of ['postgres/bin/postgres', 'postgres/bin/initdb', 'valkey/bin/valkey-server', 'python/bin/python3.15', 'obscura/obscura', 'obscura/obscura-worker', 'media/bin/ffmpeg']) {
-  checkElf(join(runtime, file));
+const dynamicExecutables = ['postgres/bin/postgres', 'postgres/bin/initdb', 'valkey/bin/valkey-server', 'python/bin/python3.15', 'obscura/obscura', 'obscura/obscura-worker'];
+const ldWrapper = `#!/bin/sh
+self_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+bin="$self_dir/$(basename -- "$0").bin"
+if [ -x /lib64/ld-linux-x86-64.so.2 ]; then
+  exec "$bin" "$@"
+fi
+if [ -x /run/current-system/sw/share/nix-ld/lib/ld.so ]; then
+  lib_dir=$(CDPATH= cd -- "$self_dir/../lib" 2>/dev/null && pwd || true)
+  lp="/run/current-system/sw/share/nix-ld/lib"
+  [ -n "$lib_dir" ] && lp="$lib_dir:$lp"
+  lp="$self_dir:$lp"
+  [ -n "\${LD_LIBRARY_PATH:-}" ] && lp="$LD_LIBRARY_PATH:$lp"
+  exec /run/current-system/sw/share/nix-ld/lib/ld.so --argv0 "$0" --library-path "$lp" "$bin" "$@"
+fi
+exec "$bin" "$@"
+`;
+for (const file of dynamicExecutables) {
+  const target = join(runtime, file);
+  const realElf = `${target}.bin`;
+  if (existsSync(realElf)) {
+    checkElf(realElf);
+  } else {
+    checkElf(target);
+    renameSync(target, realElf);
+  }
+  writeFileSync(target, ldWrapper, { mode: 0o755 });
+  chmodSync(target, 0o755);
 }
+checkElf(join(runtime, 'media/bin/ffmpeg'));
 const importServices = JSON.parse(readFileSync(join(runtime, 'import-services.json'), 'utf8'));
 if (importServices.platform !== 'linux' || importServices.arch !== 'x64') throw new Error('导入服务不是 Linux x86_64 产物');
 writeFileSync(join(runtime, 'target.json'), JSON.stringify({
