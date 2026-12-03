@@ -1,0 +1,18 @@
+diff --git a/apps/web/app/providers/base-providers.tsx b/apps/web/app/providers/base-providers.tsx
+--- a/apps/web/app/providers/base-providers.tsx
++++ b/apps/web/app/providers/base-providers.tsx
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import DopameActions from "@/components/dopame-actions";
+ import { getPersistedQueryClient, offlineEngine } from "@/lib/offline/engine";
+ import { Toast } from "@heroui/react";
+ 
+@@ -26,6 +27,7 @@
+         mutationLink={offlineEngine.outboxLink}
+       >
+         {children}
++        <DopameActions />
+       </TRPCProviderWrapper>
+       <Toast.Provider maxVisibleToasts={1} placement="top" />
+     </WebPlatformProvider>

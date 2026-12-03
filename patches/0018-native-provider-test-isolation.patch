@@ -1,0 +1,35 @@
+diff --git a/apps/web/__tests__/app/providers/base-providers.test.tsx b/apps/web/__tests__/app/providers/base-providers.test.tsx
+index 460fd8b..448ffc6 100644
+--- a/apps/web/__tests__/app/providers/base-providers.test.tsx
++++ b/apps/web/__tests__/app/providers/base-providers.test.tsx
+@@ -2,6 +2,8 @@ import { BaseProviders } from "@/app/providers/base-providers";
+ import { render } from "@testing-library/react";
+ import { describe, expect, it, vi } from "vitest";
+ 
++vi.mock("@/components/dopame-actions", () => ({ default: () => null }));
++
+ const toastProviderMock = vi.hoisted(() => vi.fn());
+ const useSessionMock = vi.hoisted(() => vi.fn(() => ({ data: null, isPending: false })));
+ 
+diff --git a/apps/web/__tests__/components/navbar-user-menu-open-state.test.tsx b/apps/web/__tests__/components/navbar-user-menu-open-state.test.tsx
+index 7a6db2d..335109b 100644
+--- a/apps/web/__tests__/components/navbar-user-menu-open-state.test.tsx
++++ b/apps/web/__tests__/components/navbar-user-menu-open-state.test.tsx
+@@ -90,7 +90,7 @@ vi.mock("@heroui/react", async () => {
+         aria-label={ariaLabel}
+         type={type}
+         onClick={() => {
+-          if (ariaLabel === "Open user menu") {
++          if (ariaLabel === "Alice") {
+             dropdown.onOpenChange(!dropdown.isOpen);
+           }
+           onPress?.();
+@@ -197,7 +197,7 @@ describe("NavbarUserMenu open state", () => {
+       </QueryClientProvider>
+     );
+ 
+-    const triggers = screen.getAllByLabelText("Open user menu");
++    const triggers = screen.getAllByLabelText("Alice");
+ 
+     fireEvent.click(triggers[0]!);
+ 

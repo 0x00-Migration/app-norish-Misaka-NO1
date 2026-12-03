@@ -1,2 +1,9 @@
 node_modules/
 .acde/
+
+.work/
+runtime/
+
+# Private diagnostic traces can contain generated test credentials.
+docs/gemini/evidence/failure-*/
+evidence/

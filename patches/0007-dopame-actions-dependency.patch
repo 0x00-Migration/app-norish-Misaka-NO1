@@ -1,0 +1,11 @@
+diff --git a/apps/web/package.json b/apps/web/package.json
+--- a/apps/web/package.json
++++ b/apps/web/package.json
+@@ -97,6 +97,7 @@
+     "react-markdown": "^10.1.0",
+     "serwist": "^9.5.15",
+     "sharp": "^0.35.5",
++    "superjson": "catalog:",
+     "tailwind-merge": "^3.7.0",
+     "tailwindcss": "catalog:",
+     "tsx": "catalog:",

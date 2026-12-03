@@ -1,0 +1,229 @@
+diff --git a/apps/web/features/recipes/components/editor/media-gallery-input.tsx b/apps/web/features/recipes/components/editor/media-gallery-input.tsx
+index 4a60552..928c373 100644
+--- a/apps/web/features/recipes/components/editor/media-gallery-input.tsx
++++ b/apps/web/features/recipes/components/editor/media-gallery-input.tsx
+@@ -121,7 +121,7 @@ function SortableMediaItem({ item, index, onDelete, isFirstImage }: SortableMedi
+ 
+       {/* Primary badge (only for first image) */}
+       {isFirstImage && item.type === "image" && (
+-        <div className="bg-warning absolute top-2 left-10 z-10 flex h-6 w-6 items-center justify-center rounded-full text-white shadow">
++        <div role="img" aria-label={tGallery("primaryImage")} className="bg-warning absolute top-2 left-10 z-10 flex h-6 w-6 items-center justify-center rounded-full text-white shadow">
+           <StarIcon className="h-3.5 w-3.5" />
+         </div>
+       )}
+diff --git a/packages/i18n/src/messages/en/recipes.json b/packages/i18n/src/messages/en/recipes.json
+index 7ccd7a5..750cd8b 100644
+--- a/packages/i18n/src/messages/en/recipes.json
++++ b/packages/i18n/src/messages/en/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "You have unsaved changes. Discard them and leave this page?"
+   },
+   "gallery": {
++    "primaryImage": "Primary image",
+     "uploading": "Uploading...",
+     "uploadFailed": "Upload failed",
+     "dragToReorder": "Drag to reorder"
+diff --git a/packages/i18n/src/messages/nl/recipes.json b/packages/i18n/src/messages/nl/recipes.json
+index 6d39a78..70bc761 100644
+--- a/packages/i18n/src/messages/nl/recipes.json
++++ b/packages/i18n/src/messages/nl/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Je hebt niet-opgeslagen wijzigingen. Ze verwijderen en deze pagina verlaten?"
+   },
+   "gallery": {
++    "primaryImage": "Hoofdafbeelding",
+     "uploading": "Bezig met uploaden...",
+     "uploadFailed": "Upload mislukt",
+     "dragToReorder": "Sleep afbeeldingen om te herordenen"
+diff --git a/packages/i18n/src/messages/de-formal/recipes.json b/packages/i18n/src/messages/de-formal/recipes.json
+index 6bb55e3..00c2986 100644
+--- a/packages/i18n/src/messages/de-formal/recipes.json
++++ b/packages/i18n/src/messages/de-formal/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Sie haben ungespeicherte Änderungen. Verwerfen und diese Seite verlassen?"
+   },
+   "gallery": {
++    "primaryImage": "Hauptbild",
+     "uploading": "Wird hochgeladen...",
+     "uploadFailed": "Hochladen fehlgeschlagen",
+     "dragToReorder": "Ziehe Bilder, um sie neu zu ordnen"
+diff --git a/packages/i18n/src/messages/de-informal/recipes.json b/packages/i18n/src/messages/de-informal/recipes.json
+index 02c7927..2e885f7 100644
+--- a/packages/i18n/src/messages/de-informal/recipes.json
++++ b/packages/i18n/src/messages/de-informal/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Du hast ungespeicherte Änderungen. Verwerfen und diese Seite verlassen?"
+   },
+   "gallery": {
++    "primaryImage": "Hauptbild",
+     "uploading": "Wird hochgeladen...",
+     "uploadFailed": "Hochladen fehlgeschlagen",
+     "dragToReorder": "Ziehe Bilder, um sie neu zu ordnen"
+diff --git a/packages/i18n/src/messages/fr/recipes.json b/packages/i18n/src/messages/fr/recipes.json
+index 8b69f7b..22741f1 100644
+--- a/packages/i18n/src/messages/fr/recipes.json
++++ b/packages/i18n/src/messages/fr/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Vous avez des modifications non enregistrées. Les ignorer et quitter cette page ?"
+   },
+   "gallery": {
++    "primaryImage": "Image principale",
+     "uploading": "Téléversement...",
+     "uploadFailed": "Échec du téléversement",
+     "dragToReorder": "Glissez les images pour réorganiser"
+diff --git a/packages/i18n/src/messages/es/recipes.json b/packages/i18n/src/messages/es/recipes.json
+index 848f27e..a7f2367 100644
+--- a/packages/i18n/src/messages/es/recipes.json
++++ b/packages/i18n/src/messages/es/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Tienes cambios sin guardar. ¿Descartarlos y salir de esta página?"
+   },
+   "gallery": {
++    "primaryImage": "Imagen principal",
+     "uploading": "Subiendo...",
+     "uploadFailed": "Error al subir",
+     "dragToReorder": "Arrastra para reordenar"
+diff --git a/packages/i18n/src/messages/ru/recipes.json b/packages/i18n/src/messages/ru/recipes.json
+index 65fd27c..054b8fb 100644
+--- a/packages/i18n/src/messages/ru/recipes.json
++++ b/packages/i18n/src/messages/ru/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "У вас есть несохранённые изменения. Отменить их и покинуть эту страницу?"
+   },
+   "gallery": {
++    "primaryImage": "Основное изображение",
+     "uploading": "Загрузка...",
+     "uploadFailed": "Не удалось загрузить",
+     "dragToReorder": "Перетащите для изменения порядка"
+diff --git a/packages/i18n/src/messages/ko/recipes.json b/packages/i18n/src/messages/ko/recipes.json
+index f455a21..15a93a5 100644
+--- a/packages/i18n/src/messages/ko/recipes.json
++++ b/packages/i18n/src/messages/ko/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "저장하지 않은 변경사항이 있습니다. 변경사항을 버리고 이 페이지를 떠나시겠어요?"
+   },
+   "gallery": {
++    "primaryImage": "대표 이미지",
+     "uploading": "업로드 중...",
+     "uploadFailed": "업로드 실패",
+     "dragToReorder": "드래그하여 재정렬하세요."
+diff --git a/packages/i18n/src/messages/no/recipes.json b/packages/i18n/src/messages/no/recipes.json
+index 40a2f86..0c1a35f 100644
+--- a/packages/i18n/src/messages/no/recipes.json
++++ b/packages/i18n/src/messages/no/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Du har ulagrede endringer. Vil du forkaste dem og forlate siden?"
+   },
+   "gallery": {
++    "primaryImage": "Hovedbilde",
+     "uploading": "Laster opp...",
+     "uploadFailed": "Opplasting mislyktes",
+     "dragToReorder": "Dra for å omorganisere"
+diff --git a/packages/i18n/src/messages/pl/recipes.json b/packages/i18n/src/messages/pl/recipes.json
+index 7129438..99a8401 100644
+--- a/packages/i18n/src/messages/pl/recipes.json
++++ b/packages/i18n/src/messages/pl/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Masz niezapisane zmiany. Odrzucić je i opuścić tę stronę?"
+   },
+   "gallery": {
++    "primaryImage": "Zdjęcie główne",
+     "uploading": "Przesyłanie...",
+     "uploadFailed": "Przesyłanie nie powiodło się",
+     "dragToReorder": "Przeciągnij, aby zmienić kolejność"
+diff --git a/packages/i18n/src/messages/da/recipes.json b/packages/i18n/src/messages/da/recipes.json
+index ea56ea6..747d9b4 100644
+--- a/packages/i18n/src/messages/da/recipes.json
++++ b/packages/i18n/src/messages/da/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Du har ændringer, der ikke er gemt. Vil du kassere dem og forlade siden?"
+   },
+   "gallery": {
++    "primaryImage": "Primært billede",
+     "uploading": "Uploader...",
+     "uploadFailed": "Upload mislykkedes",
+     "dragToReorder": "Træk for at omarrangere"
+diff --git a/packages/i18n/src/messages/it/recipes.json b/packages/i18n/src/messages/it/recipes.json
+index 1ae8694..0e5a1eb 100644
+--- a/packages/i18n/src/messages/it/recipes.json
++++ b/packages/i18n/src/messages/it/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Hai modifiche non salvate. Scartarle e lasciare questa pagina?"
+   },
+   "gallery": {
++    "primaryImage": "Immagine principale",
+     "uploading": "Caricamento...",
+     "uploadFailed": "Caricamento non riuscito",
+     "dragToReorder": "Trascina per riordinare"
+diff --git a/packages/i18n/src/messages/pt-BR/recipes.json b/packages/i18n/src/messages/pt-BR/recipes.json
+index dc26e85..261438e 100644
+--- a/packages/i18n/src/messages/pt-BR/recipes.json
++++ b/packages/i18n/src/messages/pt-BR/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Você tem alterações não salvas. Deseja descartá-las e sair desta página?"
+   },
+   "gallery": {
++    "primaryImage": "Imagem principal",
+     "uploading": "Enviando...",
+     "uploadFailed": "Falha no envio",
+     "dragToReorder": "Arraste para reordenar"
+diff --git a/packages/i18n/src/messages/bg/recipes.json b/packages/i18n/src/messages/bg/recipes.json
+index 38195dc..0ddc3b6 100644
+--- a/packages/i18n/src/messages/bg/recipes.json
++++ b/packages/i18n/src/messages/bg/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Имаш незапазени промени. Да се отхвърлят ли и да напуснеш страницата?"
+   },
+   "gallery": {
++    "primaryImage": "Основно изображение",
+     "uploading": "Качване...",
+     "uploadFailed": "Качването не бе успешно",
+     "dragToReorder": "Плъзни, за да пренаредиш"
+diff --git a/packages/i18n/src/messages/fi/recipes.json b/packages/i18n/src/messages/fi/recipes.json
+index 5d6f66f..d967e6a 100644
+--- a/packages/i18n/src/messages/fi/recipes.json
++++ b/packages/i18n/src/messages/fi/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Sinulla on tallentamattomia muutoksia. Hylätäänkö ne ja poistutaan tältä sivulta?"
+   },
+   "gallery": {
++    "primaryImage": "Pääkuva",
+     "uploading": "Lähetetään...",
+     "uploadFailed": "Lähetys epäonnistui",
+     "dragToReorder": "Raahaa järjestääksesi"
+diff --git a/packages/i18n/src/messages/uk/recipes.json b/packages/i18n/src/messages/uk/recipes.json
+index a3f988a..a07a5cd 100644
+--- a/packages/i18n/src/messages/uk/recipes.json
++++ b/packages/i18n/src/messages/uk/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "У вас є незбережені зміни. Відкинути їх і піти з цієї сторінки?"
+   },
+   "gallery": {
++    "primaryImage": "Головне зображення",
+     "uploading": "Завантаження...",
+     "uploadFailed": "Не вдалося завантажити",
+     "dragToReorder": "Перетягніть, щоб змінити порядок"
+diff --git a/packages/i18n/src/messages/sv/recipes.json b/packages/i18n/src/messages/sv/recipes.json
+index a05600f..b021f8f 100644
+--- a/packages/i18n/src/messages/sv/recipes.json
++++ b/packages/i18n/src/messages/sv/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "Du har osparade ändringar. Vill du kasta dem och lämna sidan?"
+   },
+   "gallery": {
++    "primaryImage": "Huvudbild",
+     "uploading": "Laddar upp...",
+     "uploadFailed": "Uppladdningen misslyckades",
+     "dragToReorder": "Dra för att ändra ordning"
+diff --git a/packages/i18n/src/messages/ar/recipes.json b/packages/i18n/src/messages/ar/recipes.json
+index c6375b4..722fb95 100644
+--- a/packages/i18n/src/messages/ar/recipes.json
++++ b/packages/i18n/src/messages/ar/recipes.json
+@@ -240,6 +240,7 @@
+     "discardChangesConfirm": "لديك تغييرات غير محفوظة. هل تريد تجاهلها ومغادرة هذه الصفحة؟"
+   },
+   "gallery": {
++    "primaryImage": "الصورة الرئيسية",
+     "uploading": "جارٍ الرفع...",
+     "uploadFailed": "فشل الرفع",
+     "dragToReorder": "اسحب لتغيير الترتيب"

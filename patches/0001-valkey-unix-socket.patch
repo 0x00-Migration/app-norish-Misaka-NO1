@@ -1,0 +1,33 @@
+diff --git a/packages/shared-server/src/valkey/url.ts b/packages/shared-server/src/valkey/url.ts
+index 246a085..f795530 100644
+--- a/packages/shared-server/src/valkey/url.ts
++++ b/packages/shared-server/src/valkey/url.ts
+@@ -11,8 +11,9 @@
+ import type { ConnectionOptions } from "node:tls";
+ 
+ export interface ParsedValkeyUrl {
+-  host: string;
+-  port: number;
++  host?: string;
++  port?: number;
++  path?: string;
+   username?: string;
+   password?: string;
+   db?: number;
+@@ -24,6 +25,16 @@ const DEFAULT_PORT = 6379;
+ export function parseValkeyUrl(url: string): ParsedValkeyUrl {
+   const parsed = new URL(url);
+ 
++  // Dopame's bundled Valkey listens on a private Unix socket.
++  if (parsed.protocol === "valkey+unix:") {
++    const socketPath = decodeURIComponent(parsed.pathname);
++    if (parsed.hostname || !socketPath.startsWith("/") || socketPath === "/" ||
++        socketPath.includes("\0") || parsed.search || parsed.hash) {
++      throw new Error("Invalid Valkey Unix socket URL");
++    }
++    return { path: socketPath };
++  }
++
+   if (!/^(?:valkey|redis)s?:$/.test(parsed.protocol)) {
+     throw new Error(
+       `Unsupported Valkey URL scheme: ${parsed.protocol} (use valkey://, redis://, valkeys:// or rediss://)`

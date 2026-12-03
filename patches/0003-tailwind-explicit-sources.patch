@@ -1,0 +1,21 @@
+diff --git a/apps/web/styles/globals.css b/apps/web/styles/globals.css
+index 49cfc01..766284d 100644
+--- a/apps/web/styles/globals.css
++++ b/apps/web/styles/globals.css
+@@ -1,4 +1,15 @@
+-@import "tailwindcss";
++@import "tailwindcss" source(none);
++@source "../app";
++@source "../components";
++@source "../config";
++@source "../features";
++@source "../hooks";
++@source "../i18n";
++@source "../lib";
++@source "../styles";
++@source "../../../packages/ui/src";
++@source "../../../packages/shared-react/src";
++@source "../../../packages/shared/src";
+ @import "@fontsource-variable/inter";
+ @import "@fontsource-variable/fira-code";
+ @import "@fontsource-variable/fraunces/wght.css";

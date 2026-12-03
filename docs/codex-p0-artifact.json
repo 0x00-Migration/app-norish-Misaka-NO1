@@ -1,0 +1,10 @@
+{
+  "kind": "P0 frontend update only",
+  "buildId": "CIb0r-hVHB-wIlK9gkPVQ",
+  "sha256": "1fae200bed98634ef2c3d4a4080eea1f6eab45cec15655019f5fcbdee2904a83",
+  "bytes": 7733204,
+  "patch": "patches/0011-disable-page-view-transition.patch",
+  "build": "Next webpack production completed; TypeScript completed",
+  "runtimeAcceptance": "pending Gemini",
+  "includesNewNativeServices": false
+}

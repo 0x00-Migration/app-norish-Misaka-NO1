@@ -1,0 +1,82 @@
+diff --git a/apps/web/components/Panel/Panel.tsx b/apps/web/components/Panel/Panel.tsx
+index 60ebbaa..8b821e6 100644
+--- a/apps/web/components/Panel/Panel.tsx
++++ b/apps/web/components/Panel/Panel.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import React, { createContext, ReactNode, use, useCallback, useState } from "react";
++import React, { createContext, ReactNode, use, useCallback, useLayoutEffect, useRef, useState } from "react";
+ import { useIsMobile } from "@/hooks/use-is-mobile";
+ import { CloseButton, ComboBox } from "@heroui/react";
+ import { UNSAFE_PortalProvider } from "react-aria";
+@@ -148,9 +148,52 @@ const PanelRoot: React.FC<PanelProps> = ({
+   const [internalOpen, setInternalOpen] = useState(false);
+   // State, not a ref: overlays need to re-render once the panel element exists.
+   const [contentElement, setContentElement] = useState<HTMLDivElement | null>(null);
++  const contentRef = useRef<HTMLDivElement>(null);
++  const overlayRef = useRef<HTMLDivElement>(null);
++  // A stable callback ref prevents a layout measurement from detaching the panel on render.
++  const assignContent = useCallback((element: HTMLDivElement | null) => {
++    contentRef.current = element;
++    setContentElement(element);
++  }, []);
+   const isControlled = controlledOpen !== undefined;
+   const open = isControlled ? controlledOpen : internalOpen;
+ 
++  // Compensate for runtimes (such as acde/1.1.1) where position:fixed elements are offset
++  // upward by window.scrollY on scrolled documents. Standard browsers measure drift === 0.
++  useLayoutEffect(() => {
++    const content = contentRef.current;
++    if (!open || !content) return;
++    const overlay = overlayRef.current;
++
++    const measure = () => {
++      const probe = document.createElement("div");
++      probe.style.cssText =
++        "position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;visibility:hidden;";
++      document.body.appendChild(probe);
++      const measured = Math.round(-probe.getBoundingClientRect().top);
++      probe.remove();
++      const drift = measured > 1 ? measured : 0;
++      content.style.bottom = drift ? `${-drift}px` : "";
++      if (overlay) {
++        overlay.style.top = drift ? `${drift}px` : "";
++        overlay.style.bottom = drift ? `${-drift}px` : "";
++      }
++    };
++
++    measure();
++    window.addEventListener("scroll", measure, { passive: true });
++    window.addEventListener("resize", measure, { passive: true });
++    return () => {
++      window.removeEventListener("scroll", measure);
++      window.removeEventListener("resize", measure);
++      content.style.bottom = "";
++      if (overlay) {
++        overlay.style.top = "";
++        overlay.style.bottom = "";
++      }
++    };
++  }, [open, contentElement]);
++
+   const setOpen = useCallback(
+     (v: boolean) => {
+       if (!isControlled) setInternalOpen(v);
+@@ -182,6 +225,7 @@ const PanelRoot: React.FC<PanelProps> = ({
+         <Root handleOnly open={open} repositionInputs={false} onOpenChange={setOpen}>
+           <Drawer.Portal>
+             <Drawer.Overlay
++              ref={overlayRef}
+               className={twMerge(
+                 "fixed inset-0 z-[1000]",
+                 BACKDROP_VARIANT_CLASSES[backdropVariant]
+@@ -189,7 +233,7 @@ const PanelRoot: React.FC<PanelProps> = ({
+               data-variant={backdropVariant}
+             />
+             <Drawer.Content
+-              ref={setContentElement}
++              ref={assignContent}
+               aria-describedby={undefined}
+               aria-label={title || "Panel"}
+               // Overlays portal here rather than into the scrolling body, which

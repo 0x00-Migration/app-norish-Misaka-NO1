@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-03T01:35:21.402Z",
+  "windows": [
+    1048579,
+    1048580
+  ],
+  "item": "鸡蛋",
+  "initial": false,
+  "forward": true,
+  "reverse": true,
+  "forwardMs": 1060,
+  "reverseMs": 764,
+  "manualReload": false,
+  "debugInjection": false
+}

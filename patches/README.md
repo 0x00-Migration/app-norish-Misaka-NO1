@@ -1,0 +1,22 @@
+# 迁移补丁
+
+在固定的 Norish v0.27.0-beta 上应用，源提交为 0f147fe5cff3b49b763a602da36fcc0d935387e0。
+
+- 0001-valkey-unix-socket.patch 允许通过 valkey+unix:///绝对路径 将 ioredis、BullMQ 和实时事件的连接配置指向应用私有套接字。原 TCP 与 TLS 连接行为保留。已有 8 项 URL 测试通过，新增套接字正常与非法地址也已检查。
+- 0002-next-standalone.patch 启用 Next.js standalone 文件追踪。上游自定义服务不会自动被此模式追踪，打包时还需保留自定义服务、队列与迁移的依赖和数据文件。
+- 0003-tailwind-explicit-sources.patch 显式列出 Web 和共享组件的样式扫描目录，解决构建副本中 Tailwind 自动扫描长期占用 CPU 的问题。原版样式处理恢复到约 0.8 秒，webpack 生产构建和 TypeScript 检查通过。
+- 0004-grocery-accessible-controls.patch 为购物项拖动和商店菜单增加可读名称。
+- 0005-dopame-window-entry.patch 挂载 Dopame 新窗口入口。
+- 0006-dopame-actions-entry.patch 挂载总管动作组件；0007-dopame-actions-dependency.patch 显式声明 superjson。动作实现位于根目录 src/dopame-actions.tsx，由 prepare-upstream 复制。新增动作尚待 Gemini 构建与实际调用验收，见 docs/codex-actions-handoff.md。
+- 0008-core-controls-accessibility.patch 为菜谱描述、备注、食材行、步骤行和删除控件、日历日期按钮、选菜搜索、购物面板及菜谱库搜索补齐名称。复用既有翻译；尚待 Gemini 类型检查和语义树验收。
+- 0009-bundled-import-services.patch 将 Python 解析客户端和健康检查接到私有 Unix socket，并在每次启动时使用随包 Obscura 的实际回环端口和临时 token；保留管理员启用/禁用选择。
+- 0010-primary-image-label.patch 为主图星标提供可读名称，补齐 18 种语言的 primaryImage 翻译键。
+- 0011-disable-page-view-transition.patch 根据 Gemini 的 P0 对照证据移除页面模板的 React ViewTransition 包裹，避免目标运行时把伪元素动画应用到 html 导致整页透明。保留内容容器、返回链接和滚动恢复。源码补丁已接入，重新构建部署后仍须做双窗口双向可见操作验收。
+- 0012-recipe-editor-sticky-actions.patch 将菜谱编辑页的 Cancel 与 Create Recipe / Save Changes 操作栏移至表单顶部的粘性工具栏，将 `app-shell.tsx` 与编辑器外层 `overflow-hidden` 改为 `overflow-x-clip`，并将可选的第 6 节（Nutrition）与第 7 节（Provenance）改为按需展开的 `<details>`（编辑已有数据时默认展开），确保按钮与表单底部字段均始终在语义树 600 节点上限之内可被正常定位。
+- 0013-bundle-recipe-print-css.patch 将 `recipe-print.css` 合并进 `globals.css` 导入并移除 `recipe-print.tsx` 中的路由级 CSS 导入，避免 Next.js 16 / React 19 客户端跳转到 `/recipes/[id]` 时因 `acde-runtime` 未触发 `<link rel="preload" as="style">` 加载完成事件而导致页面卡在骨架屏 60 秒。
+
+- 0014-panel-fixed-scroll-offset.patch 在打开面板时测量固定定位元素的滚动偏移，仅在检测到运行时偏移时补偿面板及遮罩的位置。解决从长页面滚动进入日历后，购物面板落到屏幕外、点击无法添加食材的问题；标准浏览器测得偏移为零时保留原布局。
+
+运行 node scripts/prepare-upstream.mjs 会准备 .work/upstream 构建副本并按文件名顺序应用补丁。该命令要求目标目录尚不存在，避免覆盖已有构建调试。手工核对与应用补丁可用 git apply --check --ignore-space-change。
+
+已有构建副本使用 node scripts/sync-upstream.mjs：跳过已经应用的补丁，应用新增补丁，遇到冲突则保留修改并停止，然后同步根目录 src 下的 Dopame 组件。Windows build-upstream.ps1 会先调用它，避免已有副本一直构建旧适配代码。依赖变更后仍需更新工作副本的依赖安装。

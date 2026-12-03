@@ -4,17 +4,26 @@
   // acde:* modules (import { fs } from 'acde:fs'), granted by capabilities. For editor types write
   // /// <reference types="@acde/api/app" /> (the app modules; shell modules are only for desktops and their own apps).
   "type": "app",
-  "id": "my-app",
-  "label": "My App",
+  "id": "norish",
+  "label": "Norish",
   // icon: a freedesktop icon name (application-x-executable, accessories-calculator …) or an .svg / .png in the project (like "icon.svg"),
   // copied into the package at build time.
-  "icon": "application-x-executable",
-  "entry": "index.html",
+  "icon": "accessories-dictionary",
+  "entry": "/",
+  "framework": "none",
+  "multiple": true,
+  "size": [1100, 640],
+  "backend": {
+    "entry": "src/server.ts",
+    "port": 80,
+    "lifetime": "app",
+    "files": ["runtime/norish", "runtime/postgres", "runtime/valkey", "runtime/python", "runtime/obscura", "runtime/media", "runtime/notices", "runtime/import-services.json", "runtime/target.json"]
+  },
   // capabilities: the system features the app uses. "fs": true gives the app's private folder and the folders the user
   // picks for it; name public places in fs.roots, and declaring one is what gives the app access to it:
   // "fs": { "roots": ["documents"] }
   // (desktop, documents, downloads, music, pictures, videos).
-  "capabilities": {},
+  "capabilities": { "open": ["norish"] },
   // optional: capabilities the app can run without; they are not imported statically but taken with
   // await import('acde:<name>'), which rejects where the platform lacks them.
   "optional": [],
@@ -22,6 +31,67 @@
   "services": [],
   // requests: the private requests the app accepts (another app calls open('my-app', { kind: '<name>' }));
   // schemes: the URL schemes whose links it opens (lower case, without the colon).
-  "requests": [],
+  "requests": ["new-window"],
+  "actions": [
+    {
+      "name": "search_recipes",
+      "description": "搜索当前登录用户可见的菜谱，返回菜谱 ID、名称和份数，最多 50 条。",
+      "inputSchema": { "type": "object", "properties": { "search": { "type": "string", "maxLength": 200, "default": "" } }, "additionalProperties": false },
+      "annotations": { "readOnly": true, "toolRisk": "readOnly" }
+    },
+    {
+      "name": "create_recipe",
+      "description": "为当前登录用户创建公制菜谱，包含食材和步骤。成功返回 recipeId；会写入数据，失败或响应中断时先查询结果再决定是否重试。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "servings": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 1 },
+          "ingredients": { "type": "array", "minItems": 1, "maxItems": 200, "items": {
+            "type": "object", "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 2000 },
+              "amount": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1000000, "default": null },
+              "unit": { "type": ["string", "null"], "maxLength": 100, "default": null }
+            }, "required": ["name"], "additionalProperties": false
+          } },
+          "steps": { "type": "array", "minItems": 1, "maxItems": 200, "items": { "type": "string", "minLength": 1, "maxLength": 2000 } }
+        }, "required": ["name", "ingredients", "steps"], "additionalProperties": false
+      },
+      "annotations": { "readOnly": false, "destructive": false, "toolRisk": "risky" }
+    },
+    {
+      "name": "plan_recipe",
+      "description": "将指定 recipeId 的菜谱排入 YYYY-MM-DD 日期的早餐、午餐、晚餐或加餐。不自动生成购物清单；需要时另调用 recipe_to_groceries。重复调用会新增排餐。",
+      "inputSchema": { "type": "object", "properties": {
+        "recipeId": { "type": "string", "format": "uuid" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "真实的 YYYY-MM-DD 日期" },
+        "slot": { "type": "string", "enum": ["Breakfast", "Lunch", "Dinner", "Snack"] }
+      }, "required": ["recipeId", "date", "slot"], "additionalProperties": false },
+      "annotations": { "readOnly": false, "destructive": false, "toolRisk": "risky" }
+    },
+    {
+      "name": "recipe_to_groceries",
+      "description": "将菜谱当前计量制的所有食材加入当前用户的购物清单，可按目标份数缩放。相同食材由原应用合并；重复调用可能累加数量，先查询结果再重试。",
+      "inputSchema": { "type": "object", "properties": {
+        "recipeId": { "type": "string", "format": "uuid" },
+        "servings": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "目标份数；省略则使用原菜谱份数" }
+      }, "required": ["recipeId"], "additionalProperties": false },
+      "annotations": { "readOnly": false, "destructive": false, "toolRisk": "risky" }
+    },
+    {
+      "name": "list_groceries",
+      "description": "读取当前登录用户及其家庭的购物清单，返回项目 ID、名称、数量、单位和完成状态。",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+      "annotations": { "readOnly": true, "toolRisk": "readOnly" }
+    },
+    {
+      "name": "set_grocery_done",
+      "description": "按 groceryId 将购物项设置为已购或未购，isDone=true 表示已购。读取最新版本后写入；并发冲突时先重新查询。",
+      "inputSchema": { "type": "object", "properties": {
+        "groceryId": { "type": "string", "format": "uuid" }, "isDone": { "type": "boolean" }
+      }, "required": ["groceryId", "isDone"], "additionalProperties": false },
+      "annotations": { "readOnly": false, "destructive": false, "toolRisk": "risky" }
+    }
+  ],
   "schemes": []
 }

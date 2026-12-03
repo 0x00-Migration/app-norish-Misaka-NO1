@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-03T05:50:36.891Z",
+  "isolatedTestHome": true,
+  "semanticUiOnly": true,
+  "registered": true,
+  "signedOutAndBackIn": true,
+  "manuallyCreated": true,
+  "plannedDate": "2026-12-02",
+  "slot": "Dinner",
+  "groceriesGenerated": true,
+  "recipeName": "离线菜谱验收 1796276995384",
+  "reopenedWithSavedLoginRecipeCalendarAndGroceries": true,
+  "secondWindowSharedLogin": true,
+  "bidirectionalSync": true,
+  "forwardMs": 1537,
+  "reverseMs": 756,
+  "manualReload": false,
+  "debugInjection": false,
+  "externalNetworkBlockedByRunner": true
+}

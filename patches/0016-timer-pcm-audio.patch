@@ -1,0 +1,13 @@
+diff --git a/apps/web/components/timer-dock.tsx b/apps/web/components/timer-dock.tsx
+index 02c1e80..52766de 100644
+--- a/apps/web/components/timer-dock.tsx
++++ b/apps/web/components/timer-dock.tsx
+@@ -94,7 +94,7 @@ export function TimerDock({
+   }, [timersEnabled, timers.length, clearAll]);
+ 
+   // Audio Logic
+-  const [play, { stop }] = useSound(addBasePath("/sounds/timer-done.mp3"), {
++  const [play, { stop }] = useSound(addBasePath("/sounds/timer-done.wav"), {
+     volume: 1.0,
+     loop: true,
+     interrupt: false,

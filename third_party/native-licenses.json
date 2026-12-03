@@ -1,0 +1,119 @@
+{
+  "licenses": [
+    {
+      "file": "OpenSSL-1.1.1-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openssl/openssl/OpenSSL_1_1_1/LICENSE",
+      "sha256": "350c7817af2ef980d3f3922bc5e0bb6a9d9f6cc21e784a699bcd2a31c74a84b1"
+    },
+    {
+      "file": "ICU-60.2-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/unicode-org/icu/release-60-2/icu4c/LICENSE",
+      "sha256": "24c771ce37201a3ab604852e47d10d21595d0493269dd6c8a5e567e998e18c00"
+    },
+    {
+      "file": "libxml2-2.9.4-Copyright.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/libxml2/v2.9.4/Copyright",
+      "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd"
+    },
+    {
+      "file": "libxslt-1.1.29-Copyright.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/libxslt/v1.1.29/Copyright",
+      "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819"
+    },
+    {
+      "file": "zlib-1.2.11-README.txt",
+      "url": "https://raw.githubusercontent.com/madler/zlib/v1.2.11/README",
+      "sha256": "7960b6b1cc63e619abb77acaea5427159605afee8c8b362664f4effc7d7f7d15"
+    },
+    {
+      "file": "xz-5.2.2-COPYING.txt",
+      "url": "https://raw.githubusercontent.com/tukaani-project/xz/v5.2.2/COPYING",
+      "sha256": "c4f8e14fafe458d84808a4cd8b69f94673ebe2bf8fc992291629a69ac12218f8"
+    },
+    {
+      "file": "ossp-uuid-1.6.2-copyright.txt",
+      "url": "https://sources.debian.org/data/main/o/ossp-uuid/1.6.2-1.5/debian/copyright",
+      "sha256": "82b0ae97b3a11c9885d4d808bf57c3b66fb7fe8873666ccf169985a61e055ea9"
+    },
+    {
+      "file": "jstyleson-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/linjackson78/jstyleson/master/LICENSE",
+      "sha256": "d73ae9052b2bd1a0e7f586638ad83d67408e11a1ff6236d9d6fc45c15e4d7485"
+    }
+  ],
+  "components": [
+    {
+      "name": "OpenSSL",
+      "version": "1.1.1",
+      "licenseFile": "OpenSSL-1.1.1-LICENSE.txt",
+      "binaries": [
+        "postgres/lib/libcrypto.so.1.1",
+        "postgres/lib/libssl.so.1.1"
+      ],
+      "versionEvidence": "OpenSSL version string embedded in both ELF files"
+    },
+    {
+      "name": "ICU",
+      "version": "60.2",
+      "licenseFile": "ICU-60.2-LICENSE.txt",
+      "binaries": [
+        "postgres/lib/libicuuc.so.60.2",
+        "postgres/lib/libicui18n.so.60.2",
+        "postgres/lib/libicudata.so.60.2"
+      ],
+      "versionEvidence": "ELF library filenames and SONAME"
+    },
+    {
+      "name": "libxml2",
+      "version": "2.9.4",
+      "licenseFile": "libxml2-2.9.4-Copyright.txt",
+      "binaries": [
+        "postgres/lib/libxml2.so.2"
+      ],
+      "versionEvidence": "xmlParserVersion exported value 20904"
+    },
+    {
+      "name": "libxslt",
+      "version": "1.1.29",
+      "licenseFile": "libxslt-1.1.29-Copyright.txt",
+      "binaries": [
+        "postgres/lib/libxslt.so.1"
+      ],
+      "versionEvidence": "xsltEngineVersion exported value 10129"
+    },
+    {
+      "name": "zlib",
+      "version": "1.2.11",
+      "licenseFile": "zlib-1.2.11-README.txt",
+      "binaries": [
+        "postgres/lib/libz.so.1"
+      ],
+      "versionEvidence": "zlibVersion exported function and embedded copyright"
+    },
+    {
+      "name": "liblzma",
+      "version": "5.2.2",
+      "licenseFile": "xz-5.2.2-COPYING.txt",
+      "binaries": [
+        "postgres/lib/liblzma.so.5"
+      ],
+      "versionEvidence": "lzma_version_string exported function"
+    },
+    {
+      "name": "OSSP uuid",
+      "version": "1.6.2",
+      "licenseFile": "ossp-uuid-1.6.2-copyright.txt",
+      "binaries": [
+        "postgres/lib/libossp-uuid.so.16"
+      ],
+      "versionEvidence": "Embedded OSSP uuid 1.6.2 (04-Jul-2008) version string"
+    },
+    {
+      "name": "jstyleson",
+      "version": "0.0.2",
+      "licenseFile": "jstyleson-LICENSE.txt",
+      "binaries": [],
+      "versionEvidence": "Installed Python package METADATA declares MIT and links to the publisher repository"
+    }
+  ]
+}

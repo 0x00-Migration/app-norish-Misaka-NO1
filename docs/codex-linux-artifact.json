@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-03T05:53:37.397Z",
+  "file": "norish-dopame-linux-x64.tar.gz",
+  "bytes": 501278054,
+  "sha256": "b3923212473702a8fa3c681d5a1e17cc5416bd19b08f6a2cbe938d0c660cba74",
+  "platform": "linux",
+  "arch": "x64",
+  "version": "0.0.0",
+  "upstream": "0f147fe5cff3b49b763a602da36fcc0d935387e0",
+  "frontendBuildId": "mDf7AVMj6iiBo2l-LnchZ",
+  "entries": [
+    "package.json",
+    "backend",
+    "web",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/codex-validation-report.md",
+    "docs/codex-evidence/offline-core.json"
+  ],
+  "note": "Local validation candidate; see docs/codex-validation-report.md for passed checks and remaining limitations."
+}

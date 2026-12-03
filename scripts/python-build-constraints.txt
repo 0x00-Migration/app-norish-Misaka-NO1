@@ -1,0 +1,4 @@
+# Build-time tools for pinned sdist-only parser dependencies; not installed on first app launch.
+setuptools==80.9.0
+wheel==0.45.1
+packaging==25.0

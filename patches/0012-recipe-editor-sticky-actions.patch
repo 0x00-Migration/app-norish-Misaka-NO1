@@ -1,0 +1,259 @@
+diff --git a/apps/web/app/(app)/app-shell.tsx b/apps/web/app/(app)/app-shell.tsx
+index 8e9e40c..098d33e 100644
+--- a/apps/web/app/(app)/app-shell.tsx
++++ b/apps/web/app/(app)/app-shell.tsx
+@@ -43,7 +43,7 @@ export function AppShell({ children, seed }: { children: React.ReactNode; seed?:
+         {/* Above the providers reading these queries, so their first render has them. */}
+         <QuerySeedBoundary state={seed?.queries}>
+           <OfflineCacheController seededUserId={seed?.reader.id}>
+-            <div data-app-container className="relative flex min-h-dvh flex-col overflow-x-hidden">
++            <div data-app-container className="relative flex min-h-dvh flex-col overflow-x-clip">
+               {/* The installed app draws under the status bar (viewport-fit:
+                   cover): a background fade masks it, phones only, below the nav. */}
+               <div
+diff --git a/apps/web/features/recipes/recipe-editor-screen.tsx b/apps/web/features/recipes/recipe-editor-screen.tsx
+index c0c7058..dcee88a 100644
+--- a/apps/web/features/recipes/recipe-editor-screen.tsx
++++ b/apps/web/features/recipes/recipe-editor-screen.tsx
+@@ -66,6 +66,12 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+   };
+   const [newCategory, setNewCategory] = useState("");
+   const [lineMoves, setLineMoves] = useState<LineMoves | null>(null);
++  const [nutritionOpen, setNutritionOpen] = useState(
++    () => mode === "edit" && (form.calories != null || form.fat != null || form.carbs != null || form.protein != null)
++  );
++  const [provenanceOpen, setProvenanceOpen] = useState(
++    () => mode === "edit" && Boolean(form.provenance.originCountry || form.provenance.originRegion || form.provenance.provenanceNote || form.provenance.cuisineIds.length)
++  );
+ 
+   const navigateBack = () => router.back();
+   const {
+@@ -135,19 +141,15 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+   }
+ 
+   return (
+-    <div className="mx-auto w-full max-w-3xl overflow-hidden px-4 py-6 md:py-8">
++    <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-6 md:py-8">
+       {/* Header */}
+-      <div className="mb-8">
+-        <div className="mb-2 flex items-start justify-between">
+-          <div>
+-            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+-              {mode === "create" ? t("createTitle") : t("editTitle")}
+-            </h1>
+-            <p className="text-muted mt-2">
+-              {mode === "create" ? t("createDescription") : t("editDescription")}
+-            </p>
+-          </div>
+-        </div>
++      <div className="mb-6">
++        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
++          {mode === "create" ? t("createTitle") : t("editTitle")}
++        </h1>
++        <p className="text-muted mt-2">
++          {mode === "create" ? t("createDescription") : t("editDescription")}
++        </p>
+ 
+         {errors.submit && (
+           <div className="bg-danger/10 dark:bg-danger/10 border-danger/30 dark:border-danger/30 text-danger dark:text-danger mt-4 rounded-lg border p-4">
+@@ -157,6 +159,28 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+       </div>
+ 
+       <form className="min-w-0 space-y-10">
++        {/* Keep Cancel / Create Recipe in a sticky top bar inside the form so they stay visible while scrolling and within the semantic tree limit. */}
++        <div className="bg-surface border-border sticky top-2 z-20 flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm md:top-24">
++          <Button
++            className="min-w-24"
++            isDisabled={isSubmitting}
++            size="lg"
++            variant="tertiary"
++            onPress={handleCancel}
++          >
++            {tCommon("cancel")}
++          </Button>
++          <Button
++            className="min-w-24"
++            isDisabled={isSubmitting}
++            isPending={isSubmitting}
++            size="lg"
++            variant="primary"
++            onPress={handleSubmit}
++          >
++            {mode === "create" ? t("createRecipe") : t("saveChanges")}
++          </Button>
++        </div>
+         {/* 1. Photos */}
+         <section className="min-w-0">
+           <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
+@@ -323,69 +347,83 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+ 
+         {/* 6. Nutrition */}
+         <section>
+-          <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
+-            <span className="bg-accent text-accent-foreground flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold">
+-              6
+-            </span>
+-            {t("nutrition")}
+-            <span className="text-muted text-sm font-normal">{t("nutritionPerServing")}</span>
+-          </h2>
+-          <div className="ml-0 md:ml-9">
+-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+-              <TextField
+-                className="w-full"
+-                type="number"
+-                value={form.calories != null ? form.calories.toString() : ""}
+-                onChange={(value) => set("calories", value ? parseInt(value, 10) || null : null)}
+-              >
+-                <Label>{t("calories")}</Label>
+-                <Input min={0} placeholder="-" />
+-              </TextField>
+-              <TextField
+-                className="w-full"
+-                type="number"
+-                value={form.fat != null ? form.fat.toString() : ""}
+-                onChange={(value) => set("fat", value ? parseFloat(value) || null : null)}
+-              >
+-                <Label>{t("fat")}</Label>
+-                <Input min={0} placeholder="-" step={0.1} />
+-              </TextField>
+-              <TextField
+-                className="w-full"
+-                type="number"
+-                value={form.carbs != null ? form.carbs.toString() : ""}
+-                onChange={(value) => set("carbs", value ? parseFloat(value) || null : null)}
+-              >
+-                <Label>{t("carbs")}</Label>
+-                <Input min={0} placeholder="-" step={0.1} />
+-              </TextField>
+-              <TextField
+-                className="w-full"
+-                type="number"
+-                value={form.protein != null ? form.protein.toString() : ""}
+-                onChange={(value) => set("protein", value ? parseFloat(value) || null : null)}
+-              >
+-                <Label>{t("protein")}</Label>
+-                <Input min={0} placeholder="-" step={0.1} />
+-              </TextField>
+-            </div>
+-          </div>
++          <details
++            open={nutritionOpen}
++            onToggle={(e) => setNutritionOpen(e.currentTarget.open)}
++          >
++            <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-xl font-semibold">
++              <span className="bg-accent text-accent-foreground flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold">
++                6
++              </span>
++              {t("nutrition")}
++              <span className="text-muted text-sm font-normal">{t("nutritionPerServing")}</span>
++            </summary>
++            {nutritionOpen && (
++              <div className="ml-0 md:ml-9">
++                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
++                  <TextField
++                    className="w-full"
++                    type="number"
++                    value={form.calories != null ? form.calories.toString() : ""}
++                    onChange={(value) => set("calories", value ? parseInt(value, 10) || null : null)}
++                  >
++                    <Label>{t("calories")}</Label>
++                    <Input min={0} placeholder="-" />
++                  </TextField>
++                  <TextField
++                    className="w-full"
++                    type="number"
++                    value={form.fat != null ? form.fat.toString() : ""}
++                    onChange={(value) => set("fat", value ? parseFloat(value) || null : null)}
++                  >
++                    <Label>{t("fat")}</Label>
++                    <Input min={0} placeholder="-" step={0.1} />
++                  </TextField>
++                  <TextField
++                    className="w-full"
++                    type="number"
++                    value={form.carbs != null ? form.carbs.toString() : ""}
++                    onChange={(value) => set("carbs", value ? parseFloat(value) || null : null)}
++                  >
++                    <Label>{t("carbs")}</Label>
++                    <Input min={0} placeholder="-" step={0.1} />
++                  </TextField>
++                  <TextField
++                    className="w-full"
++                    type="number"
++                    value={form.protein != null ? form.protein.toString() : ""}
++                    onChange={(value) => set("protein", value ? parseFloat(value) || null : null)}
++                  >
++                    <Label>{t("protein")}</Label>
++                    <Input min={0} placeholder="-" step={0.1} />
++                  </TextField>
++                </div>
++              </div>
++            )}
++          </details>
+         </section>
+ 
+         {/* 7. Provenance */}
+         <section>
+-          <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
+-            <span className="bg-accent text-accent-foreground flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold">
+-              7
+-            </span>
+-            {t("provenance")}
+-          </h2>
+-          <div className="ml-0 md:ml-9">
+-            <ProvenanceFields
+-              value={form.provenance}
+-              onChange={(provenance) => set("provenance", provenance)}
+-            />
+-          </div>
++          <details
++            open={provenanceOpen}
++            onToggle={(e) => setProvenanceOpen(e.currentTarget.open)}
++          >
++            <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-xl font-semibold">
++              <span className="bg-accent text-accent-foreground flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold">
++                7
++              </span>
++              {t("provenance")}
++            </summary>
++            {provenanceOpen && (
++              <div className="ml-0 md:ml-9">
++                <ProvenanceFields
++                  value={form.provenance}
++                  onChange={(provenance) => set("provenance", provenance)}
++                />
++              </div>
++            )}
++          </details>
+         </section>
+ 
+         {/* 8. Details */}
+@@ -469,28 +507,6 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+           </div>
+         </section>
+ 
+-        {/* Submit */}
+-        <div className="flex justify-end gap-3 border-t pt-6">
+-          <Button
+-            className="min-w-24"
+-            isDisabled={isSubmitting}
+-            size="lg"
+-            variant="tertiary"
+-            onPress={handleCancel}
+-          >
+-            {tCommon("cancel")}
+-          </Button>
+-          <Button
+-            className="min-w-24"
+-            isDisabled={isSubmitting}
+-            isPending={isSubmitting}
+-            size="lg"
+-            variant="primary"
+-            onPress={handleSubmit}
+-          >
+-            {mode === "create" ? t("createRecipe") : t("saveChanges")}
+-          </Button>
+-        </div>
+       </form>
+     </div>
+   );

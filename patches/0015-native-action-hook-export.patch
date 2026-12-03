@@ -1,0 +1,22 @@
+diff --git a/packages/shared-react/package.json b/packages/shared-react/package.json
+index a2ba8d1..6926fb9 100644
+--- a/packages/shared-react/package.json
++++ b/packages/shared-react/package.json
+@@ -4,6 +4,7 @@
+   "private": true,
+   "type": "module",
+   "exports": {
++    "./native-actions": "./src/native-actions.ts",
+     "./trpc": "./src/trpc/index.ts",
+     "./platform": "./src/platform/index.ts",
+     "./platform/testing": "./src/platform/testing.tsx",
+@@ -43,7 +44,8 @@
+     "@trpc/tanstack-react-query": "catalog:",
+     "react": "catalog:",
+     "superjson": "catalog:",
+-    "zustand": "catalog:"
++    "zustand": "catalog:",
++    "zod": "catalog:"
+   },
+   "devDependencies": {
+     "@norish/eslint-config": "workspace:*",

@@ -1,0 +1,398 @@
+diff --git a/apps/web/features/recipes/components/editor/smart-text-input.tsx b/apps/web/features/recipes/components/editor/smart-text-input.tsx
+index 2c72f40..3d6b777 100644
+--- a/apps/web/features/recipes/components/editor/smart-text-input.tsx
++++ b/apps/web/features/recipes/components/editor/smart-text-input.tsx
+@@ -20,6 +20,8 @@ interface SmartTextInputProps {
+   value: string;
+   onValueChange: (value: string) => void;
+   placeholder?: string;
++  "aria-label"?: string;
++  "aria-labelledby"?: string;
+   minRows?: number;
+   ingredientSuggestions?: SmartTextInputIngredientSuggestion[];
+   /**
+@@ -59,6 +61,8 @@ export default function SmartTextInput({
+   value,
+   onValueChange,
+   placeholder,
++  "aria-label": ariaLabel,
++  "aria-labelledby": ariaLabelledBy,
+   minRows = 1,
+   ingredientSuggestions = [],
+   onIngredientMention,
+@@ -211,6 +215,8 @@ export default function SmartTextInput({
+           field. A browser without field-sizing keeps the rows and scrolls. */}
+       <TextArea
+         ref={setTextareaRef}
++        aria-label={ariaLabel}
++        aria-labelledby={ariaLabelledBy}
+         className="border-border dark:border-border-tertiary field-sizing-content w-full text-base"
+         placeholder={placeholder}
+         rows={minRows}
+diff --git a/apps/web/features/recipes/recipe-editor-screen.tsx b/apps/web/features/recipes/recipe-editor-screen.tsx
+index 3ce2c5c..c0c7058 100644
+--- a/apps/web/features/recipes/recipe-editor-screen.tsx
++++ b/apps/web/features/recipes/recipe-editor-screen.tsx
+@@ -204,6 +204,7 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+               </div>
+               <SmartTextInput
+                 minRows={2}
++                aria-label={t("description")}
+                 placeholder={t("descriptionPlaceholder")}
+                 value={form.description}
+                 onValueChange={(value) => set("description", value)}
+@@ -442,6 +443,7 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+               </div>
+               <SmartTextInput
+                 minRows={2}
++                aria-label={t("notes")}
+                 placeholder={t("notesPlaceholder")}
+                 value={form.notes}
+                 onValueChange={(value) => set("notes", value)}
+diff --git a/apps/web/features/recipes/components/editor/ingredient-input.tsx b/apps/web/features/recipes/components/editor/ingredient-input.tsx
+index f06c2d8..0b3e496 100644
+--- a/apps/web/features/recipes/components/editor/ingredient-input.tsx
++++ b/apps/web/features/recipes/components/editor/ingredient-input.tsx
+@@ -202,6 +202,9 @@ function IngredientRow({
+   onBlur,
+   onRemove,
+ }: IngredientRowProps) {
++  const tForm = useTranslations("recipes.form");
++  const tActions = useTranslations("common.actions");
++  const rowLabel = `${tForm("ingredients")}: ${index + 1}`;
+   const controls = useDragControls();
+   const canDrag = !isLast && !!item.text.trim();
+   return (
+@@ -242,6 +245,7 @@ function IngredientRow({
+       <div className="flex-1">
+         <SmartTextInput
+           minRows={1}
++          aria-label={rowLabel}
+           placeholder={index === 0 ? ingredientPlaceholder : ""}
+           value={item.text}
+           onBlur={onBlur}
+@@ -257,6 +261,7 @@ function IngredientRow({
+             isIconOnly
+             className="h-full w-full"
+             size="sm"
++            aria-label={`${tActions("remove")}: ${rowLabel}`}
+             onPress={onRemove}
+             variant="tertiary"
+           >
+diff --git a/apps/web/features/recipes/components/editor/step-input.tsx b/apps/web/features/recipes/components/editor/step-input.tsx
+index 717e932..c59067f 100644
+--- a/apps/web/features/recipes/components/editor/step-input.tsx
++++ b/apps/web/features/recipes/components/editor/step-input.tsx
+@@ -357,6 +357,8 @@ function StepRow({
+   onStepIngredientsChange,
+   onIngredientMention,
+ }: StepRowProps) {
++  const tActions = useTranslations("common.actions");
++  const tForm = useTranslations("recipes.form");
+   const controls = useDragControls();
+   const hasContent = !!item.text || item.images.length > 0;
+   const canDrag = !isLast && hasContent;
+@@ -403,6 +405,7 @@ function StepRow({
+             }}
+             ingredientSuggestions={ingredientSuggestions}
+             minRows={2}
++            aria-label={stepPlaceholderShort}
+             placeholder={index === 0 ? stepPlaceholder : stepPlaceholderShort}
+             value={item.text}
+             onBlur={onBlur}
+@@ -441,6 +444,7 @@ function StepRow({
+                   <button
+                     className="bg-danger hover:bg-danger/90 absolute top-0 right-0 z-10 flex h-6 w-6 items-center justify-center rounded-full shadow-lg transition-colors"
+                     type="button"
++                    aria-label={`${tActions("remove")}: ${stepPlaceholderShort}, ${tForm("photo")} ${imgIndex + 1}`}
+                     onClick={() => onRemoveImage(imgIndex)}
+                   >
+                     <XMarkIcon className="h-4 w-4 text-white" />
+@@ -477,6 +481,7 @@ function StepRow({
+                 isPending={uploadingIndex === index}
+                 size="sm"
+                 variant="tertiary"
++                aria-label={`${tForm("photo")}: ${stepPlaceholderShort}`}
+                 onPress={onFileSelect}
+               >
+                 <PhotoIcon className="h-4 w-4" />
+@@ -486,7 +491,7 @@ function StepRow({
+ 
+           {/* Remove button */}
+           {showRemove && (
+-            <Button isIconOnly size="sm" variant="tertiary" onPress={onRemove}>
++            <Button isIconOnly aria-label={`${tActions("remove")}: ${stepPlaceholderShort}`} size="sm" variant="tertiary" onPress={onRemove}>
+               <XMarkIcon className="h-4 w-4" />
+             </Button>
+           )}
+diff --git a/apps/web/features/calendar/components/timeline/desktop-day-card.tsx b/apps/web/features/calendar/components/timeline/desktop-day-card.tsx
+index 4966a87..f297394 100644
+--- a/apps/web/features/calendar/components/timeline/desktop-day-card.tsx
++++ b/apps/web/features/calendar/components/timeline/desktop-day-card.tsx
+@@ -37,6 +37,7 @@ export const DesktopDayCard = memo(function DesktopDayCard({
+   onRecipeClick,
+ }: DesktopDayCardProps) {
+   const t = useTranslations("calendar.timeline");
++  const tPanel = useTranslations("calendar.panel");
+   const tMobile = useTranslations("calendar.mobile");
+   const { setNodeRef, isOver, slots } = useDaySlots(dateKey, items);
+   const hasItems = items.length > 0;
+@@ -75,7 +76,7 @@ export const DesktopDayCard = memo(function DesktopDayCard({
+           <SlotDropdown onSelectSlot={(slot) => onAddItem(dateKey, slot)}>
+             <Button
+               isIconOnly
+-              aria-label={t("addItem")}
++              aria-label={tPanel("addToDay", { day: `${weekdayFormatter.format(date)}, ${monthFormatter.format(date)} ${date.getDate()}` })}
+               className="bg-surface-secondary text-muted hover:text-accent h-8 min-w-8 rounded-full shadow-sm transition-transform active:scale-95"
+               size="sm"
+               variant="tertiary"
+diff --git a/apps/web/components/calendar/timeline-day-section.tsx b/apps/web/components/calendar/timeline-day-section.tsx
+index f0174cc..a9718c9 100644
+--- a/apps/web/components/calendar/timeline-day-section.tsx
++++ b/apps/web/components/calendar/timeline-day-section.tsx
+@@ -37,6 +37,7 @@ export const TimelineDaySection = memo(function TimelineDaySection({
+   inPanel = false,
+ }: TimelineDaySectionProps) {
+   const t = useTranslations("calendar.timeline");
++  const tPanel = useTranslations("calendar.panel");
+   const tMobile = useTranslations("calendar.mobile");
+   const { setNodeRef, isOver, slots } = useDaySlots(dateKey, items);
+   const hasItems = items.length > 0;
+@@ -69,7 +70,7 @@ export const TimelineDaySection = memo(function TimelineDaySection({
+           <SlotDropdown onSelectSlot={(slot) => onAddItem(dateKey, slot)}>
+             <Button
+               isIconOnly
+-              aria-label={t("addItem")}
++              aria-label={tPanel("addToDay", { day: dateFormatter.format(date) })}
+               className={`${inPanel ? "bg-surface" : "bg-surface-secondary"} text-muted hover:text-accent h-8 min-w-8 rounded-full shadow-sm transition-transform active:scale-95`}
+               size="sm"
+               variant="tertiary"
+diff --git a/apps/web/components/Panel/consumers/mini-recipes.tsx b/apps/web/components/Panel/consumers/mini-recipes.tsx
+index 2837df9..4476ea6 100644
+--- a/apps/web/components/Panel/consumers/mini-recipes.tsx
++++ b/apps/web/components/Panel/consumers/mini-recipes.tsx
+@@ -78,7 +78,7 @@ const MiniRecipeItem = memo(function MiniRecipeItem({
+     );
+   }
+   return (
+-    <SlotDropdown ariaLabel="Choose slot" onSelectSlot={(slot) => onPlan(recipe, slot)}>
++    <SlotDropdown  onSelectSlot={(slot) => onPlan(recipe, slot)}>
+       {content}
+     </SlotDropdown>
+   );
+@@ -221,6 +221,7 @@ function MiniRecipesContent({
+     return (
+       <div className="flex min-h-0 flex-1 flex-col gap-3">
+         <Input
++          aria-label={t("searchOrAddNote")}
+           placeholder={t("searchPlaceholder")}
+           style={{
+             fontSize: "16px",
+@@ -240,7 +241,8 @@ function MiniRecipesContent({
+   return (
+     <div className="flex min-h-0 flex-1 flex-col gap-3">
+       <Input
+-        placeholder={t("searchPlaceholder")}
++        aria-label={t("searchOrAddNote")}
++          placeholder={t("searchPlaceholder")}
+         style={{
+           fontSize: "16px",
+         }}
+@@ -288,7 +290,7 @@ function MiniRecipesContent({
+               </ActionButton>
+             ) : (
+               <SlotDropdown
+-                ariaLabel="Choose slot for note"
++                
+                 onSelectSlot={(targetSlot) => planNote(rawInput, targetSlot)}
+               >
+                 <ActionButton action="add" className="max-w-full min-w-16 justify-center" size="sm">
+diff --git a/apps/web/components/Panel/consumers/mini-groceries.tsx b/apps/web/components/Panel/consumers/mini-groceries.tsx
+index 65bacef..249b46e 100644
+--- a/apps/web/components/Panel/consumers/mini-groceries.tsx
++++ b/apps/web/components/Panel/consumers/mini-groceries.tsx
+@@ -185,6 +185,7 @@ function MiniGroceriesContent({
+             style={{
+               fontSize: "16px",
+             }}
++            aria-label={item.ingredientName}
+             value={editValue}
+             onBlur={handleEditSubmit}
+             onChange={(e) => setEditValue(e.target.value)}
+diff --git a/apps/web/features/groceries/components/panels/add-grocery-panel.tsx b/apps/web/features/groceries/components/panels/add-grocery-panel.tsx
+index c297ab7..c647ac0 100644
+--- a/apps/web/features/groceries/components/panels/add-grocery-panel.tsx
++++ b/apps/web/features/groceries/components/panels/add-grocery-panel.tsx
+@@ -136,6 +136,7 @@ export default function AddGroceryPanel({
+               // eslint-disable-next-line jsx-a11y-x/no-autofocus
+               autoFocus
+               className="h-12 text-base font-medium"
++              aria-label={t("addTitle")}
+               placeholder={t("placeholder")}
+               style={{
+                 fontSize: "16px",
+diff --git a/apps/web/features/groceries/components/panels/edit-grocery-panel.tsx b/apps/web/features/groceries/components/panels/edit-grocery-panel.tsx
+index 82d9c5b..a2de01d 100644
+--- a/apps/web/features/groceries/components/panels/edit-grocery-panel.tsx
++++ b/apps/web/features/groceries/components/panels/edit-grocery-panel.tsx
+@@ -154,6 +154,7 @@ export default function EditGroceryPanel({
+           <div className="space-y-3">
+             <Input
+               className="h-12 text-base font-medium"
++              aria-label={t("editTitle")}
+               placeholder={t("editPlaceholder")}
+               style={{
+                 fontSize: "16px",
+diff --git a/apps/web/features/library/components/header/search-input.tsx b/apps/web/features/library/components/header/search-input.tsx
+index 1cb7c20..30c6d5a 100644
+--- a/apps/web/features/library/components/header/search-input.tsx
++++ b/apps/web/features/library/components/header/search-input.tsx
+@@ -12,6 +12,7 @@ import { isUrl } from "@norish/shared/lib/helpers";
+ 
+ export default function SearchInput() {
+   const t = useTranslations("recipes.dashboard");
++  const tActions = useTranslations("common.actions");
+   const rawInput = useLibraryFilters((state) => state.filters.rawInput);
+   const hasTags = useLibraryFilters((state) => state.filters.searchTags.length > 0);
+   const setFilters = useLibraryFilters((state) => state.setFilters);
+@@ -72,6 +73,7 @@ export default function SearchInput() {
+           fullWidth
+           className="bg-field shadow-field focus-visible:border-accent/60 focus-visible:ring-accent/20 h-12 rounded-full border border-transparent px-11 text-[15px] transition-colors outline-none focus-visible:ring-2"
+           id="search-input"
++          aria-label={t("searchPlaceholder")}
+           placeholder={t("searchPlaceholder")}
+           style={{
+             fontSize: "16px",
+@@ -84,7 +86,7 @@ export default function SearchInput() {
+         />
+         {inputValue.length > 0 && (
+           <button
+-            aria-label="Clear search"
++            aria-label={tActions("clear")}
+             className="text-muted hover:bg-surface-secondary hover:text-foreground absolute top-1/2 right-2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full transition-colors"
+             type="button"
+             onClick={() => {
+diff --git a/apps/web/components/shared/tag-input.tsx b/apps/web/components/shared/tag-input.tsx
+index 5fac30a..7623fe4 100644
+--- a/apps/web/components/shared/tag-input.tsx
++++ b/apps/web/components/shared/tag-input.tsx
+@@ -75,6 +75,7 @@ interface TagInputProps {
+ 
+ export default function TagInput({ value, onChange, placeholder, className = "" }: TagInputProps) {
+   const t = useTranslations("common.tagInput");
++  const tFilters = useTranslations("common.filters");
+   const [rawInput, setRawInput] = useState("");
+   const [activeId, setActiveId] = useState<string | null>(null);
+   const [editingTag, setEditingTag] = useState<string | null>(null);
+@@ -295,6 +296,7 @@ export default function TagInput({ value, onChange, placeholder, className = ""
+ 
+         <input
+           ref={inputRef}
++          aria-label={tFilters("tags")}
+           className="text-foreground placeholder:text-muted min-w-[120px] flex-1 border-none bg-transparent text-sm outline-none"
+           placeholder={value.length === 0 && typedWords.length === 0 ? defaultPlaceholder : ""}
+           style={{ fontSize: "16px" }}
+diff --git a/apps/web/features/recipes/components/editor/media-gallery-input.tsx b/apps/web/features/recipes/components/editor/media-gallery-input.tsx
+index f68fa40..4a60552 100644
+--- a/apps/web/features/recipes/components/editor/media-gallery-input.tsx
++++ b/apps/web/features/recipes/components/editor/media-gallery-input.tsx
+@@ -77,6 +77,8 @@ function formatDuration(seconds: number | null | undefined): string {
+ }
+ 
+ function SortableMediaItem({ item, index, onDelete, isFirstImage }: SortableMediaItemProps) {
++  const tGallery = useTranslations("recipes.gallery");
++  const tActions = useTranslations("common.actions");
+   const itemId = item.id || item.src;
+ 
+   const {
+@@ -112,6 +114,7 @@ function SortableMediaItem({ item, index, onDelete, isFirstImage }: SortableMedi
+         type="button"
+         {...attributes}
+         {...listeners}
++        aria-label={`${tGallery("dragToReorder")}: ${index + 1}`}
+       >
+         <Bars2Icon className="h-3.5 w-3.5" />
+       </button>
+@@ -127,6 +130,7 @@ function SortableMediaItem({ item, index, onDelete, isFirstImage }: SortableMedi
+       <button
+         className="bg-danger absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full text-white shadow"
+         type="button"
++        aria-label={`${tActions("remove")}: ${index + 1}`}
+         onClick={() => onDelete(item.id, item.src, item.type, item.version)}
+       >
+         <XMarkIcon className="h-3.5 w-3.5" />
+diff --git a/apps/web/features/groceries/components/list/grouped-grocery-item.tsx b/apps/web/features/groceries/components/list/grouped-grocery-item.tsx
+index ad34cf9..9ab7d1e 100644
+--- a/apps/web/features/groceries/components/list/grouped-grocery-item.tsx
++++ b/apps/web/features/groceries/components/list/grouped-grocery-item.tsx
+@@ -207,6 +207,7 @@ interface SourceItemProps {
+ }
+ 
+ function SourceItem({ source, recurringGroceries, onToggle, onEdit }: SourceItemProps) {
++  const tItem = useTranslations("groceries.item");
+   const { grocery, recipeName } = source;
+   const { formatAmountUnit } = useUnitFormatter();
+ 
+@@ -221,7 +222,7 @@ function SourceItem({ source, recurringGroceries, onToggle, onEdit }: SourceItem
+       <RoundCheckbox
+         {...storeCheckbox}
+         delayChangeOnSelect
+-        aria-label={grocery.name || "Grocery item"}
++        aria-label={grocery.name || tItem("unnamedItem")}
+         isSelected={grocery.isDone}
+         size="md"
+         onChange={(checked) => onToggle(grocery.id, checked)}
+@@ -248,7 +249,7 @@ function SourceItem({ source, recurringGroceries, onToggle, onEdit }: SourceItem
+               grocery.isDone ? "text-muted line-through" : "text-foreground"
+             }`}
+           >
+-            {grocery.name || "Unknown item"}
++            {grocery.name || tItem("unnamedItem")}
+           </span>
+         </div>
+ 
+diff --git a/apps/web/components/navbar/navbar-user-menu.tsx b/apps/web/components/navbar/navbar-user-menu.tsx
+index 85bb7e4..3774251 100644
+--- a/apps/web/components/navbar/navbar-user-menu.tsx
++++ b/apps/web/components/navbar/navbar-user-menu.tsx
+@@ -88,7 +88,7 @@ export default function NavbarUserMenu({
+         {trigger === "avatar" ? (
+           <Button
+             isIconOnly
+-            aria-label="Open user menu"
++            aria-label={user.name || user.email}
+             className={`relative rounded-full p-0 ${size === "sm" ? "h-11 w-11 min-w-11" : "h-13 w-13"}`}
+             variant="ghost"
+           >
+@@ -115,6 +115,7 @@ export default function NavbarUserMenu({
+         ) : (
+           <Button
+             isIconOnly
++            aria-label={user.name || user.email}
+             className="bg-surface-secondary text-foreground rounded-full"
+             size="sm"
+             variant="tertiary"
+diff --git a/apps/web/components/calendar/timeline-planned-item.tsx b/apps/web/components/calendar/timeline-planned-item.tsx
+index 97780cd..31fc701 100644
+--- a/apps/web/components/calendar/timeline-planned-item.tsx
++++ b/apps/web/components/calendar/timeline-planned-item.tsx
+@@ -53,8 +53,8 @@ export const TimelinePlannedItem = memo(function TimelinePlannedItem({
+     <div
+       ref={setNodeRef}
+       className={`touch-pan-y py-1.5 ${isDragging ? "cursor-grabbing opacity-40" : "cursor-grab"}`}
+-      {...attributes}
+-      {...listeners}
++      {...(!onRecipeClick && !onNoteClick ? attributes : {})}
++      {...(!onRecipeClick && !onNoteClick ? listeners : {})}
+     >
+       <PlannedItemContent item={item} />
+     </div>
+@@ -67,6 +67,8 @@ export const TimelinePlannedItem = memo(function TimelinePlannedItem({
+         <button
+           className="block w-full text-left focus:outline-none"
+           type="button"
++          {...attributes}
++          {...listeners}
+           onClick={handleClick}
+           onDoubleClick={handleDoubleClick}
+         >

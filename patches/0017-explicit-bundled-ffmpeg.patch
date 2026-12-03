@@ -1,0 +1,20 @@
+diff --git a/packages/shared-server/src/media/ffmpeg.ts b/packages/shared-server/src/media/ffmpeg.ts
+index d708c46..051d1ea 100644
+--- a/packages/shared-server/src/media/ffmpeg.ts
++++ b/packages/shared-server/src/media/ffmpeg.ts
+@@ -8,6 +8,15 @@ import { videoLogger as log } from "@norish/shared-server/logger";
+ // In production (Docker), uses system ffmpeg from Alpine packages
+ // In development, uses ffmpeg-static npm package
+ export function getFfmpegPath(): string | null {
++  // Dopame bundles an explicit executable; resolving it must not require a system 'which'.
++  const bundled = process.env.FFMPEG_BIN;
++
++  if (bundled && fsSync.existsSync(bundled)) {
++    log.debug({ ffmpegPath: bundled }, "Found configured ffmpeg");
++
++    return bundled;
++  }
++
+   const binaryName = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg";
+ 
+   // Method 1: Check if system ffmpeg is available (production Docker)

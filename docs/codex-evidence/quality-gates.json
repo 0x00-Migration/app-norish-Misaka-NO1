@@ -1,0 +1,65 @@
+{
+  "time": "2026-12-03T07:58:35.968Z",
+  "tasks": "14 successful, 14 total",
+  "vitest": [
+    {
+      "workspace": "@norish/eslint-config",
+      "passed": 24
+    },
+    {
+      "workspace": "@norish/config",
+      "passed": 814
+    },
+    {
+      "workspace": "@norish/shared",
+      "passed": 1168
+    },
+    {
+      "workspace": "@norish/db",
+      "passed": 442
+    },
+    {
+      "workspace": "@norish/shared-server",
+      "passed": 1371
+    },
+    {
+      "workspace": "@norish/queue",
+      "passed": 360
+    },
+    {
+      "workspace": "@norish/auth",
+      "passed": 142
+    },
+    {
+      "workspace": "@norish/nutrition-sources",
+      "passed": 37
+    },
+    {
+      "workspace": "@norish/trpc",
+      "passed": 776
+    },
+    {
+      "workspace": "@norish/api",
+      "passed": 775
+    },
+    {
+      "workspace": "@norish/shared-react",
+      "passed": 1309
+    },
+    {
+      "workspace": "@norish/mobile",
+      "passed": 1145
+    },
+    {
+      "workspace": "@norish/web",
+      "passed": 1140
+    }
+  ],
+  "totalVitestPassed": 9503,
+  "parserApi": "Python unittest task passed; separate from Vitest count",
+  "lint": "17/17 tasks passed",
+  "typecheck": "21/21 tasks passed",
+  "i18n": "all locales passed",
+  "adapterTests": 11,
+  "cleanLinuxBuild": true
+}

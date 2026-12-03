@@ -1,0 +1,19 @@
+diff --git a/apps/web/app/layout.tsx b/apps/web/app/layout.tsx
+index 3d5a671..be238c5 100644
+--- a/apps/web/app/layout.tsx
++++ b/apps/web/app/layout.tsx
+@@ -1,5 +1,6 @@
+ import "@/styles/globals.css";
+ 
++import DopameWindow from "@/components/dopame-window";
+ import RegisterServiceWorker from "@/components/register-service-worker";
+ import { TIME_ZONE_COOKIE } from "@/lib/reader-today";
+ import { NextIntlClientProvider } from "next-intl";
+@@ -66,6 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
+             <AriaLocaleProvider>{children}</AriaLocaleProvider>
+           </NextIntlClientProvider>
+         </AppThemeProvider>
++        <DopameWindow locale={locale} />
+         <RegisterServiceWorker />
+         <template id="shell-parsed" />
+       </body>

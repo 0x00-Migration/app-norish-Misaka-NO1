@@ -1,0 +1,82 @@
+diff --git a/packages/shared-server/package.json b/packages/shared-server/package.json
+index b4a47ce..aecd449 100644
+--- a/packages/shared-server/package.json
++++ b/packages/shared-server/package.json
+@@ -8,6 +8,7 @@
+     "./cache/household": "./src/cache/household.ts",
+     "./config/server-config-loader": "./src/config/server-config-loader.ts",
+     "./embedded-parser": "./src/embedded-parser.ts",
++    "./parser-transport": "./src/parser-transport.ts",
+     "./media/ffmpeg": "./src/media/ffmpeg.ts",
+     "./media/storage": "./src/media/storage.ts",
+     "./media/avatar-cleanup": "./src/media/avatar-cleanup.ts",
+diff --git a/packages/shared-server/src/embedded-parser.ts b/packages/shared-server/src/embedded-parser.ts
+index 652ed0a..3af0b27 100644
+--- a/packages/shared-server/src/embedded-parser.ts
++++ b/packages/shared-server/src/embedded-parser.ts
+@@ -19,6 +19,8 @@ import {
+ import { parserLogger as log } from "@norish/shared-server/logger";
+ import { withTimeout } from "@norish/shared/lib/with-timeout";
+ 
++import { parserApiFetch } from "./parser-transport";
++
+ const STARTUP_TIMEOUT_MS = 15_000;
+ const HEALTHCHECK_TIMEOUT_MS = 1_000;
+ const SHUTDOWN_TIMEOUT_MS = 10_000;
+@@ -96,7 +98,7 @@ export async function stopEmbeddedParser(): Promise<void> {
+ 
+ async function isHealthy(): Promise<boolean> {
+   try {
+-    const response = await fetch(buildInternalParserApiUrl("/health"), {
++    const response = await parserApiFetch(buildInternalParserApiUrl("/health"), {
+       signal: AbortSignal.timeout(HEALTHCHECK_TIMEOUT_MS),
+     });
+ 
+diff --git a/packages/api/src/parser/python/client.ts b/packages/api/src/parser/python/client.ts
+index a743050..2ccfec7 100644
+--- a/packages/api/src/parser/python/client.ts
++++ b/packages/api/src/parser/python/client.ts
+@@ -4,6 +4,7 @@ import {
+   SERVER_CONFIG,
+ } from "@norish/config/env-config-server";
+ import { withEmbeddedParser } from "@norish/shared-server/embedded-parser";
++import { parserApiFetch } from "@norish/shared-server/parser-transport";
+ import { parserLogger as log, redactUrl } from "@norish/shared-server/logger";
+ import { ErrorWithDetail } from "@norish/shared/lib/error-extensions";
+ 
+@@ -36,7 +37,7 @@ export async function callRecipeScrapersParser(
+   );
+ 
+   const { response, body } = await withEmbeddedParser(async () => {
+-    const response = await fetch(endpoint, {
++    const response = await parserApiFetch(endpoint, {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify(request),
+diff --git a/packages/shared-server/src/config/server-config-loader.ts b/packages/shared-server/src/config/server-config-loader.ts
+index 7dd8436..00fd5c0 100644
+--- a/packages/shared-server/src/config/server-config-loader.ts
++++ b/packages/shared-server/src/config/server-config-loader.ts
+@@ -223,7 +223,21 @@ export async function getPageRenderersConfig(): Promise<PageRenderersConfig> {
+ 
+   const parsed = PageRenderersConfigSchema.safeParse(stored);
+ 
+-  if (parsed.success) return parsed.data;
++  if (parsed.success) {
++    // The bundled service has a fresh loopback port and token on each app launch. Never reuse
++    // an old persisted endpoint; preserve the administrator's enabled/disabled choice.
++    if (process.env.NORISH_BUNDLED_OBSCURA === "1") {
++      return {
++        ...parsed.data,
++        obscura: {
++          ...parsed.data.obscura,
++          endpoint: SERVER_CONFIG.OBSCURA_ENDPOINT,
++          cdpToken: SERVER_CONFIG.OBSCURA_CDP_TOKEN,
++        },
++      };
++    }
++    return parsed.data;
++  }
+   serverLogger.warn({ issues: parsed.error.issues }, "Stored Page Renderers setting is invalid");
+ 
+   return buildPageRenderersConfigFromEnv();

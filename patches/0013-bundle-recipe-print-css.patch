@@ -1,0 +1,24 @@
+diff --git a/apps/web/styles/globals.css b/apps/web/styles/globals.css
+index 766284d..b257b24 100644
+--- a/apps/web/styles/globals.css
++++ b/apps/web/styles/globals.css
+@@ -16,6 +16,7 @@
+ @import "./heroui.css";
+ @import "@norish/tailwind-config/heroui-theme";
+ @import "@norish/tailwind-config/marks";
++@import "./recipe-print.css";
+ @source "../node_modules/@heroui/styles/dist/**/*.{css,js,ts,jsx,tsx}";
+ 
+ @custom-variant light (&:is(:root, .light *, [data-theme="light"] *));
+diff --git a/apps/web/features/recipes/components/page/recipe-print.tsx b/apps/web/features/recipes/components/page/recipe-print.tsx
+index 6067527..1cac919 100644
+--- a/apps/web/features/recipes/components/page/recipe-print.tsx
++++ b/apps/web/features/recipes/components/page/recipe-print.tsx
+@@ -19,7 +19,6 @@ import { primaryRecipeImage } from "@norish/shared/lib/recipe-media";
+ 
+ import RecipePrintCard from "./recipe-print-card";
+ 
+-import "@/styles/recipe-print.css";
+ 
+ type Props = {
+   open: boolean;
