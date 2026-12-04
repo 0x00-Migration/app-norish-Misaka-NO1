@@ -1,0 +1,28 @@
+{
+  "commit": "7f5ab540597fc891b51ad9f76df0ece4b8ff3cee",
+  "runId": 47272489117,
+  "artifactId": 15811873074,
+  "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47272489117",
+  "conclusion": "success",
+  "zipSha256": "f6d6a62582eec782c718f361ba1fa40e2112e4089caf39b1d93ed11a7d3e25e7",
+  "archiveSha256": "7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80",
+  "archiveBytes": 529075712,
+  "downloadVerified": true,
+  "installedOfflineAcceptancePassed": true,
+  "coreSyncMs": [
+    1542,
+    767
+  ],
+  "nativeActionCalls": 12,
+  "nativeActionSyncMs": [
+    1203,
+    62
+  ],
+  "planningCases": 5,
+  "audioDecoded": true,
+  "testProcessesRemaining": 0,
+  "temporaryFirewallTablesRemaining": 0,
+  "temporaryHomeRemoved": true,
+  "normalMisakaSessionPreserved": true,
+  "evidenceFolder": "ci-7f5ab54"
+}

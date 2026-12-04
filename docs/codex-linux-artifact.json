@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-04T04:45:33.420Z",
+  "time": "2026-12-04T05:18:52.338Z",
   "file": "norish-dopame-linux-x64.tar.gz",
-  "bytes": 529044100,
-  "sha256": "4862172275ca96b13c9448072a199aa71b135833ffdd320377e22e299dc62016",
+  "bytes": 529075712,
+  "sha256": "7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80",
   "platform": "linux",
   "arch": "x64",
   "version": "0.0.0",
   "upstream": "0f147fe5cff3b49b763a602da36fcc0d935387e0",
-  "frontendBuildId": "9IsZocOIJTh2ZDcIUdgiM",
+  "frontendBuildId": "qreIfYKcl_PTYfwhcjto9",
   "entries": [
     "package.json",
     "backend",
@@ -40,24 +40,24 @@
   ],
   "note": "Downloaded GitHub Actions artifact; independently installed and tested offline. See acceptance evidence for scope and limitations.",
   "origin": {
-    "commit": "a8a6a52471ba3c709b997b297cb212b843aa8456",
-    "runId": 47268347814,
-    "artifactId": 15809318983,
-    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47268347814",
+    "commit": "7f5ab540597fc891b51ad9f76df0ece4b8ff3cee",
+    "runId": 47272489117,
+    "artifactId": 15811873074,
+    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47272489117",
     "conclusion": "success",
-    "zipSha256": "e28b907a4ba5ea7cf789b1246b3150308810b2d182a02419b8278a326d0374a0",
-    "archiveSha256": "4862172275ca96b13c9448072a199aa71b135833ffdd320377e22e299dc62016",
-    "archiveBytes": 529044100,
+    "zipSha256": "f6d6a62582eec782c718f361ba1fa40e2112e4089caf39b1d93ed11a7d3e25e7",
+    "archiveSha256": "7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80",
+    "archiveBytes": 529075712,
     "downloadVerified": true,
     "installedOfflineAcceptancePassed": true,
     "coreSyncMs": [
-      1558,
-      751
+      1542,
+      767
     ],
     "nativeActionCalls": 12,
     "nativeActionSyncMs": [
-      1193,
-      97
+      1203,
+      62
     ],
     "planningCases": 5,
     "audioDecoded": true,
@@ -65,6 +65,6 @@
     "temporaryFirewallTablesRemaining": 0,
     "temporaryHomeRemoved": true,
     "normalMisakaSessionPreserved": true,
-    "evidenceFolder": "ci-a8a6a52"
+    "evidenceFolder": "ci-7f5ab54"
   }
 }

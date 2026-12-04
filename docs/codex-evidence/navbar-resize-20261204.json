@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "7f5ab540597fc891b51ad9f76df0ece4b8ff3cee",
+  "patch": "0022-navbar-inset-centering.patch",
+  "target": "visible VM2 tester, existing Boss Acceptance data",
+  "baseline": "With patch 0021 frontend, maximize then restore a scrolled recipe detail page: navigation shifted left and logo remained clipped after a fresh stable screenshot.",
+  "change": "Use inset-x-0 and mx-auto instead of left-1/2 and negative percentage translate. Existing fixed-scroll offset and vertical hide animation preserved.",
+  "candidate": {
+    "deployment": "verified 9db59a8 full package plus locally built 0021+0022 frontend, not a complete new CI package",
+    "frontendBuildId": "xTqgYiFoOnks3aSFsSGyt",
+    "frontendArchiveSha256": "b8cf3d769b17bf023a2933bc4be3da5686084705eb2782fb42239f4d03e6a614"
+  },
+  "method": {
+    "mouseAndScreenshots": "Windows Computer Use @oai/sky",
+    "textAndScroll": "virtual keyboard and mouse hardware via acdevtool QMP relay",
+    "pageJavascriptInjected": false,
+    "businessActionsCalled": false,
+    "httpOrDatabaseWrites": false,
+    "screenshotsReobservedAfterWindowAnimation": true
+  },
+  "results": {
+    "libraryMaximizeAndRestore": true,
+    "groceriesMaximizeAndRestore": true,
+    "scrolledRecipeDetailMaximizeAndRestore": true,
+    "logoAndAvatarFullyVisible": true,
+    "navigationLinksWorkAfterResize": true,
+    "existingSavedDataRetained": true,
+    "productionBuildIncludingTypes": true,
+    "ciRun": 47272489117,
+    "ciConclusion": "success"
+  },
+  "completeCloudPackageSmoke": {
+    "artifactId": 15811873074,
+    "archiveSha256": "7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80",
+    "frontendBuildId": "qreIfYKcl_PTYfwhcjto9",
+    "installedIntoClosedVm2Application": true,
+    "previousPackageBackedUp": "/home/tester/.package-before-7f5ab54",
+    "loginAndThreeRecipesRetained": true,
+    "libraryMaximizeAndRestoreWithoutClippedLogoOrAvatar": true,
+    "groceriesNavigationAfterResize": true,
+    "existingThreeUnpurchasedAndOnePurchasedRetained": true,
+    "expandedPurchasedGroupShowsFourEggsChecked": true
+  },
+  "scope": "Three desktop resize scenarios on the local candidate, followed by a complete cloud package install and direct mouse smoke. Not exhaustive UI certification or official chief look/act acceptance. Independent cloud package offline regression is recorded separately."
+}
