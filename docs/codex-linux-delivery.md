@@ -1,14 +1,14 @@
 # Linux 云端候选包交付
 
-最新经过实际安装验收的包来自 [CI 47231638356](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47231638356)，源码 9db59a8；不是用本地导出包替代云端结果。
+修复源码 a8a6a52 已推送，[CI 47268347814](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47268347814) 全部通过。实际下载完整包通过独立账号断网安装复验：双向同步 1558 / 751 ms、12 次原生动作及跨窗同步 1193 / 97 ms、5 个规划用例、音频解码和关闭重开持久化均通过。[成品证据](codex-evidence/ci-a8a6a52-acceptance.json)。本次临时 HOME、测试进程和 nft 规则已清理，正常 Misaka 会话保留。
 
-- 文件：norish-dopame-linux-x64.tar.gz；529044921 bytes。
-- SHA256：59e52bf2ffa6aa8302a6f034cf731f3894e66f99c49e8bddfb02f44af6c2e543。
-- 前端 BUILD_ID：8xQ1KP_jfj9-bb5nwGGoQ。GitHub artifact：15786847095。
-- 本机下载位置：.work/ci-artifact-9db59a8/extracted/。身份见 [元数据](codex-linux-artifact.json)。
+- 文件：norish-dopame-linux-x64.tar.gz，529044100 bytes。
+- SHA256：4862172275ca96b13c9448072a199aa71b135833ffdd320377e22e299dc62016。
+- 前端 BUILD_ID：9IsZocOIJTh2ZDcIUdgiM；GitHub artifact 15809318983。
+- 本机下载位置：.work/ci-artifact-a8a6a52/extracted/。身份见[元数据](codex-linux-artifact.json)。
 
-包已在 VM1 独立账号重装，通过断网核心、双向同步、持久化、12 次动作、规划工具和音频复验。[证据](codex-evidence/ci-9db59a8-acceptance.json)。新官方 VM3 的六种真实总管动作及系统规则审批另外通过；纯界面操作和人工确认弹窗未通过。[总管状态](codex-boss-123-status.md)。
+归档根目录为 norish-dopame-linux-x64。在 Linux 保留符号链接和执行位，将目录内容装入目标用户 ~/.local/share/acde/packages/norish-dopame。包不含模型密钥或用户数据库。旧 .work/releases/ 和旧 CI 目录不能代替此包。
 
-归档根目录为 norish-dopame-linux-x64。请在 Linux 保留符号链接与执行位，将该目录的内容装入目标用户 ~/.local/share/acde/packages/norish-dopame；不要在 Windows 解压后重新打包。包不含模型密钥或用户数据库。旧本地归档 .work/releases/ 及其 SHA256 只对应先前本地候选，不是本次云端包。
+0021 修复份数输入框数值不可见和长表单底部缺少保存入口；3 文件 20 项已有回归、生产构建含类型检查、四文件格式检查通过。VM2 的真实鼠标与虚拟硬件键盘复验通过：创建、排餐、四人份购物、底部保存、双窗口双向同步、关闭主窗口后继续写入，以及关闭全部窗口重开后保留已购和编辑结果。[直接操作证据](codex-evidence/direct-mouse-editor-20261204.json)。该鼠标测试使用 9db59a8 完整包加本地 0021 前端，与此次完整云端包的独立安装证据分开记录。
 
-用户要求 acdev 尽量最新版、Dopame 尽量 1.2.3 稳定版。本次构建工具链 1.2.3；新原生测试镜像为官方 20261203T130147Z、acdes 自报 1.1.1、桌面包 0.1.0，生命周期使用 acdev 2.0.7，旧驱动 1.2.3 用于页面诊断。没有将该组合描述为 Dopame 1.2.3 稳定版验收。尚未创建 Release，尚未重跑当前包的在线网址导入。
+官方总管声明动作及系统原有规则审批另行通过，纯界面和人工确认弹窗仍未通过；缩放后偶发导航栏错位未解决。实际工具及镜像版本见[总管状态](codex-boss-123-status.md)，不宣称 Dopame 1.2.3 稳定镜像已验收。当前包未重跑在线导入、未发布 Release。

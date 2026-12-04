@@ -1,12 +1,20 @@
 # Dopame OS 移植验证记录
 
-> 2026-12-04 最新进展：阶段代码 3599d3d 与安装器修复 9db59a8 已推送；云端 CI 47231638356 全部通过，实际下载包也已完成独立断网复验。新官方 VM3 的真实总管六种声明动作、9 次业务调用与系统原有规则审批已通过；纯界面 look/act 仍被系统拒绝，未算通过。实际镜像及工具版本见总管报告，不宣称 Dopame 1.2.3 稳定版已经验收。 证据：[真实总管](codex-evidence/chief-native-20261204.json)、[CI 成品](codex-evidence/ci-9db59a8-acceptance.json)。
+> 2026-12-04 最新进展：0021 编辑器修复 a8a6a52 已推送，CI 47268347814 成功，实际云端包独立断网安装复验通过。真实鼠标闭环通过；官方总管纯界面和缩放后偶发导航栏错位仍未解决。[最新构建状态](codex-build-status.md)、[成品证据](codex-evidence/ci-a8a6a52-acceptance.json)。
 
 > 用户于 2026-12-04 澄清：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前把 acdev / SDK / runtime 全部固定为 1.2.3 属于理解错误。已经完成的 1.2.3 构建和回归仍是有效的版本实测记录；系统镜像、原生 acdes 与工具版本须分别记录。
 
 更新：2026-12-04。本轮稳定工具链回归使用 **acdev、SDK 与配套 runtime 1.2.3**。上游固定 Norish v0.27.0-beta / `0f147fe5cff3b49b763a602da36fcc0d935387e0`。官方计分由主办方决定，本文只记录实际覆盖范围。
 
 ## 正式版本的最新成品结果
+
+### 真实鼠标发现的问题与 0021 修复
+
+源码 a8a6a52 修复编辑器份数输入框高度被压缩、数值不可读，以及长表单底部缺少保存入口；顶部和底部按钮共用原保存处理器。已有 3 文件 20 项回归、生产构建含 TypeScript 检查和四文件格式检查通过；云端 CI 47268347814 也已成功。下表保留前一阶段的完整回归范围，不表示本次重跑 9503 项或重新采集 30 场景。
+
+VM2 保留原数据，安装已核验的 9db59a8 完整包后换入本地 0021 前端。真实鼠标/虚拟硬件键盘完成新建两人份菜谱、12 月 9 日晚餐排餐、四人份购物清单、使用新底部按钮保存备注；两个窗口双向勾选同步、关闭主窗口后在剩余窗口写入、关闭全部窗口重开后读回备注与已购状态均通过。[直接操作记录](codex-evidence/direct-mouse-editor-20261204.json)。此测试不代替新云端完整包安装，也不代替官方总管纯界面验收。缩放后导航栏偶发临时错位仍未解决。
+
+### 前一阶段完整回归
 
 Gemini 已在 VM1 的独立 `norish-accept` 账号完成本轮共享后端源码的 Linux 构建和断网成品回归。完整报告：[1.2.3 独立验收](gemini/validation-report-1.2.3-20261203.md)。
 
@@ -50,10 +58,10 @@ Codex 在独立账号和目录，保持 **1.2.3 runtime** 不变，明确加载�
 
 随包提供 Python 3.15、Obscura 与 FFmpeg 7.0.2-static，来源和许可证见 README、THIRD_PARTY_NOTICES 及 runtime/notices。计时器采用由原音效转换的 PCM WAV；视频播放仍依赖目标系统解码器。BBC Good Food（1.2.3）和 Allrecipes（26.11）导入曾成功，但本轮新后端的在线导入尚未重跑，不能套用旧包结果。
 
-本阶段源码已获授权提交推送，云端结果待复核；尚未发布。Linux 压缩包与元数据只有在同步本文等说明、执行 `scripts/export-linux.mjs` 并校验后才代表新构建。旧 `.work/releases/` 和 `codex-linux-artifact.json` 不能自动视为已更新；状态以 [构建状态](codex-build-status.md) 为准。用户已授权阶段推送，最终仍需云端 CI 和下载包复验。
+本阶段 a8a6a52 的云端 CI、下载摘要和独立断网安装复验均已通过；未发布 Release。最新归档身份和实际覆盖范围见[构建状态](codex-build-status.md)，旧本地归档仍保留历史身份。
 
 重跑入口：`scripts/accept-installed-offline.sh`、`scripts/accept-installed.mjs`、`scripts/accept-ui.mjs`。环境变量不能替代真实防火墙设置；断网运行器需 root 建立并清理 nft 规则，应用以独立用户运行。
 
 ## 归档后独立复验
 
-2026-12-04 从最终本地 tar.gz 重新安装至 `norish-accept`，入口 SHA256 与已验收构建一致。再次通过断网核心四流程（双窗口 1548 / 764 ms）、12 次原生动作（同步 1205 / 49 ms）、5 个规划用例和音频解码；正常 Misaka 会话保留，无残留 nft 表。宿主归档 SHA256 与 Linux 导出一致，文件 526707502 bytes。见 [归档身份与验收汇总](codex-evidence/exported-1.2.3-acceptance.json) 及 [核心证据](codex-evidence/exported-1.2.3/codex-installed-core.json)。这次没有再次重跑 30 张 UI 截图，沿用相同构建的 Gemini UI 复验范围；真实总管审批仍未通过。
+2026-12-04 从最终本地 tar.gz 重新安装至 `norish-accept`，入口 SHA256 与已验收构建一致。再次通过断网核心四流程（双窗口 1548 / 764 ms）、12 次原生动作（同步 1205 / 49 ms）、5 个规划用例和音频解码；正常 Misaka 会话保留，无残留 nft 表。宿主归档 SHA256 与 Linux 导出一致，文件 526707502 bytes。见 [归档身份与验收汇总](codex-evidence/exported-1.2.3-acceptance.json) 及 [核心证据](codex-evidence/exported-1.2.3/codex-installed-core.json)。这次没有再次重跑 30 张 UI 截图。该段是旧本地归档历史；后续真实总管声明动作和系统规则审批已通过，纯界面仍未通过，见最新总管报告。

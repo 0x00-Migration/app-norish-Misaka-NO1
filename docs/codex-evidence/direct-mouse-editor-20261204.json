@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "a8a6a52471ba3c709b997b297cb212b843aa8456",
+  "target": "VM2 tester / Boss Acceptance, official 20261203T064226Z image",
+  "deployment": {
+    "base": "verified full CI 9db59a8 package",
+    "frontend": "locally built patch 0021 candidate, not the a8a6a52 CI artifact",
+    "buildId": "rfaIRVVWI3UUL_MEHuA1k",
+    "frontendArchiveSha256": "993a7167951429c67b5b1419f42f62ac3ef4c37f49ff7b46aa787f682d142984"
+  },
+  "method": {
+    "mouseAndScreenshots": "Windows Computer Use @oai/sky targeting QEMU",
+    "textAndScroll": "QEMU virtual keyboard and mouse hardware over acdevtool QMP relay",
+    "appJavascriptInjection": false,
+    "businessActionCalls": false,
+    "databaseOrHttpWrites": false,
+    "securityPolicyModified": false
+  },
+  "fixture": {
+    "title": "Mouse-20261204-1000",
+    "createdOnce": true,
+    "servings": 2,
+    "ingredients": ["200 g tomato", "2 eggs"],
+    "steps": ["Cut tomato and beat eggs.", "Cook eggs and stir in tomato."],
+    "plan": { "date": "2026-12-09", "slot": "Dinner", "servings": 2 },
+    "groceryServings": 4,
+    "groceryPreviewAndResult": ["400 grams tomato", "4 eggs"],
+    "addedToGroceriesOnce": true,
+    "existingChineseFixturesPreserved": true,
+    "savedNotes": "Edited with footer save."
+  },
+  "results": {
+    "createPlanAndScaledGroceries": true,
+    "servingsFieldReadableAfterFix": true,
+    "footerSaveVisibleAndClickedOnce": true,
+    "editedNotesReadBack": true,
+    "twoWindowSyncBothDirectionsWithoutReload": true,
+    "remainingWindowWritableAfterPrimaryClosed": true,
+    "allWindowsClosedAndApplicationReopened": true,
+    "purchasedFourEggsRetainedAfterReopen": true,
+    "editedNotesAndOriginalStepsRetainedAfterReopen": true,
+    "officialChiefPureUiPassed": false,
+    "allUiScenariosClaimed": false
+  },
+  "limitations": [
+    "This records direct input, not official chief look/act.",
+    "Native header sometimes temporarily misaligns after resize/maximize; route navigation restores layout. This remains observed and unresolved.",
+    "Full a8a6a52 CI artifact installation is recorded separately."
+  ],
+  "validation": {
+    "targetedExistingTests": { "files": 3, "passed": 20 },
+    "productionBuildIncludingTypes": "passed",
+    "formattedUpstreamFiles": 4,
+    "upstreamGitlinkModified": false
+  }
+}
