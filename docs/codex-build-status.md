@@ -1,15 +1,13 @@
 # 最新构建与验收状态（2026-12-04）
 
-> 用户于 2026-12-04 澄清：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前把 acdev / SDK / runtime 全部固定为 1.2.3 属于理解错误。已经完成的 1.2.3 构建和回归仍是有效的版本实测记录；系统镜像、原生 acdes 与工具版本须分别记录。
+用户要求：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前冻结全部工具和 runtime 为 1.2.3 的理解已更正。实际版本逐项记录。
 
-本轮已完成 **acdev / SDK / runtime 1.2.3** 的稳定工具链回归。新版原生 OS 的总管结果单列，不混写为同版本实测。
+- 阶段实现已推送：3599d3d（共享后端、UI、成品回归证据），9db59a8（固定官方发布提交的安装器，保持 SHA256 校验）。
+- [云端 CI 47231638356](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47231638356) 全部通过，含生产构建、15 项回归、Linux check/build 和归档导出。
+- 实际云端产物已下载并独立校验：artifact 15786847095，ZIP SHA256 e0587bfd9cdb9bbdacda60ff64c6567ea9d5ab6af9945390cdfc32c91af9fc94；包 SHA256 59e52bf2ffa6aa8302a6f034cf731f3894e66f99c49e8bddfb02f44af6c2e543，529044921 bytes。身份见 [元数据](codex-linux-artifact.json)。
+- 同一云端 tar.gz 已在 VM1 独立 norish-ci-accept 重装并通过断网核心四流程、关闭重开持久化、双窗口同步 1549 / 760 ms、12 次原生动作、动作跨窗同步 1197 / 55 ms、5 个规划用例及音频解码。[CI 成品证据](codex-evidence/ci-9db59a8-acceptance.json)。账号进程、临时 nft 规则和本次临时 HOME 已清理，Misaka 正常会话保留。
+- 新官方 VM3 的真实总管已完成六种动作、9 次业务调用。独立 UI 读回确认菜谱 2 份、番茄 200g / 鸡蛋 2 个、仅两步；12 月 9 日周三 Dinner 排餐；4 份食材为番茄 400g / 鸡蛋 4 个且鸡蛋已购。系统审批器完整性检查正常，9 次 app.operate 按原有 rule 33 自动获准，未修改规则。[真实总管证据](codex-evidence/chief-native-20261204.json)。
+- 纯界面总管仍未通过：官方 look/act 无法检查 Norish 的跨进程页面，恢复最小化窗口也被拒绝。未绕过限制；人工确认弹窗未验证；不预认定赛事加分。详见 [总管诊断](codex-boss-123-status.md)。
+- Gemini 先前完成相同应用代码的 30 场景 UI 与完整 Linux 独立回归，见 [报告](gemini/validation-report-1.2.3-20261203.md)。新云端包未重拍 30 图，也未重跑在线网址导入；此前旧构建的在线成功不作为本轮结果。
 
-- **最新 Linux 构建与成品回归通过**：Gemini 于 12 月 3 日 23:50 完成 `src/server.ts`、`src/socket-relay.ts` 的 1.2.3 构建、15/15 回归、严格后端类型检查、独立账号断网核心四流程、12 次原生动作、规划工具、音频解码和 30 场景 UI 复验。详见 [独立报告](gemini/validation-report-1.2.3-20261203.md)。双窗口同步 `1680 / 775 ms`，动作跨窗同步 `1279 / 144 ms`，均未手动刷新。
-- **产物独立核验**：VM1 `/opt/acdev/norish-clean-ci/.acde/backend/src/server.js` 与 `/home/norish-accept/.local/share/acde/packages/norish-dopame/backend/src/server.js` 的 SHA256 均为 `a7f302027f19c43924122b67d91f1dbda0d9c709f02bbb1b0fd8e4245d44f30a`。Codex 用 `sha256sum` 独立复核，并修正 Gemini 报告中的漏字。正常 Misaka 会话与数据保留，Gemini 已释放专用验收环境。
-- **1.2.3 总管诊断取得进展**：旧系统桌面包 0.0.7 缺少 `backend.program`，原路径仍不可用。隔离账号中明确指定官方桌面包 0.1.0 的目录，按 1.2.3 SDK 文档使用 stdio 后端，模型实际回复“连接成功”。这是固定 1.2.3 runtime 下的兼容诊断；实际业务请求被本地主机会话不支持的 apps.list / inspect.snapshot 等接口阻断，风险审批器不可用，未通过业务或审批。见 [诊断状态](codex-boss-123-status.md)。
-- **26.11 参考实验**：真实总管已完成六动作及菜谱、周三晚餐、番茄 400g / 鸡蛋 4 个的独立页面核对。共享后端候选入口通过双窗口正常鼠标事件同步与主窗口退出后接管/写入读回，约 3 秒切换期有一次读取失败。测试是局部替换候选入口，不能描述为完整最终压缩包的新版安装验收，也不代表系统审批通过。
-- **交付尚未完成**：本阶段包含已验证的共享后端、UI 与验收证据，用户已授权提交推送；尚未发布。本轮已从新构建重新导出本地 Linux 候选归档，归档身份以同目录 JSON/SHA256 为准；说明变化后需重新导出并校验。用户已授权阶段推送，接着触发云端 CI 和下载包复验。当前后端未重跑联网网址导入，旧构建成功结果不能当作本轮复测。
-
-自动审批服务曾间歇断线，恢复后已继续核验；没有盲目重复写入。Codex 独立总管诊断会话已停止，失败轨迹已脱敏保存，正常用户数据和加密模型配置保留。
-
-最新归档已在宿主独立校验，并从 tar.gz 重新安装后通过 1.2.3 断网核心、12 次原生动作、规划工具和音频复验。文件 526707502 bytes，SHA256 `adc8f80eb3595eca7b4ec4b163ef18668d39a68cff469a0b6aea578b92832e0e`。见 [归档后复验](codex-evidence/exported-1.2.3-acceptance.json)。
+当前没有创建 GitHub Release。最新已安装验收的云端包属于 9db59a8；后续仅记录证据的提交不得冒充该包的构建来源。原本地候选包及其元数据保留在 .work/releases/，不能与云端包混用。

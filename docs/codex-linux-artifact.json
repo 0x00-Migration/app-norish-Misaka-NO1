@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-03T18:01:31.031Z",
+  "time": "2026-12-03T23:59:10.123Z",
   "file": "norish-dopame-linux-x64.tar.gz",
-  "bytes": 526707502,
-  "sha256": "adc8f80eb3595eca7b4ec4b163ef18668d39a68cff469a0b6aea578b92832e0e",
+  "bytes": 529044921,
+  "sha256": "59e52bf2ffa6aa8302a6f034cf731f3894e66f99c49e8bddfb02f44af6c2e543",
   "platform": "linux",
   "arch": "x64",
   "version": "0.0.0",
   "upstream": "0f147fe5cff3b49b763a602da36fcc0d935387e0",
-  "frontendBuildId": "VUkBXaY5jXFuB0arVUKc8",
+  "frontendBuildId": "8xQ1KP_jfj9-bb5nwGGoQ",
   "entries": [
     "package.json",
     "backend",
@@ -38,5 +38,34 @@
     "docs/gemini/evidence/ui-audit-1.2.3.json",
     "docs/gemini/evidence/ui-1.2.3"
   ],
-  "note": "Local validation candidate; see docs/codex-validation-report.md for passed checks and remaining limitations."
+  "note": "Local validation candidate; see docs/codex-validation-report.md for passed checks and remaining limitations.",
+  "origin": {
+    "type": "GitHub Actions download",
+    "commit": "9db59a89e6e54aace9e0f1b0db818db9b52daa9a",
+    "runId": 47231638356,
+    "artifactId": 15786847095,
+    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47231638356",
+    "conclusion": "success",
+    "zipSha256": "e0587bfd9cdb9bbdacda60ff64c6567ea9d5ab6af9945390cdfc32c91af9fc94",
+    "archiveSha256": "59e52bf2ffa6aa8302a6f034cf731f3894e66f99c49e8bddfb02f44af6c2e543",
+    "archiveBytes": 529044921,
+    "downloadVerified": true,
+    "installedOfflineAcceptancePassed": true,
+    "coreSyncMs": [
+      1549,
+      760
+    ],
+    "nativeActionCalls": 12,
+    "nativeActionSyncMs": [
+      1197,
+      55
+    ],
+    "planningCases": 5,
+    "audioDecoded": true,
+    "testProcessesRemaining": 0,
+    "temporaryFirewallTablesRemaining": 0,
+    "temporaryHomeRemoved": true,
+    "normalMisakaSessionPreserved": true,
+    "evidenceFolder": "ci-9db59a8"
+  }
 }

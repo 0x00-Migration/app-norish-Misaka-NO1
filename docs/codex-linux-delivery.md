@@ -1,15 +1,14 @@
-# Linux 本地候选包交付
+# Linux 云端候选包交付
 
-> 用户于 2026-12-04 澄清：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前把 acdev / SDK / runtime 全部固定为 1.2.3 属于理解错误。已经完成的 1.2.3 构建和回归仍是有效的版本实测记录；系统镜像、原生 acdes 与工具版本须分别记录。
+最新经过实际安装验收的包来自 [CI 47231638356](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47231638356)，源码 9db59a8；不是用本地导出包替代云端结果。
 
-当前已验证构建：Linux x86_64，acdev / SDK / runtime **1.2.3**。
+- 文件：norish-dopame-linux-x64.tar.gz；529044921 bytes。
+- SHA256：59e52bf2ffa6aa8302a6f034cf731f3894e66f99c49e8bddfb02f44af6c2e543。
+- 前端 BUILD_ID：8xQ1KP_jfj9-bb5nwGGoQ。GitHub artifact：15786847095。
+- 本机下载位置：.work/ci-artifact-9db59a8/extracted/。身份见 [元数据](codex-linux-artifact.json)。
 
-最新源码已在 1.2.3 完成 Linux 构建与独立账号断网成品回归，含 15 项回归、严格后端类型检查、四条核心流程、双窗口同步、动作、规划工具、音频和 30 场景 UI。见 [验收记录](codex-validation-report.md) 与 [独立报告](gemini/validation-report-1.2.3-20261203.md)。
+包已在 VM1 独立账号重装，通过断网核心、双向同步、持久化、12 次动作、规划工具和音频复验。[证据](codex-evidence/ci-9db59a8-acceptance.json)。新官方 VM3 的六种真实总管动作及系统规则审批另外通过；纯界面操作和人工确认弹窗未通过。[总管状态](codex-boss-123-status.md)。
 
-发行包路径：`.work/releases/norish-dopame-linux-x64.tar.gz`；大小、SHA256、上游提交和前端 BUILD_ID 见 [产物元数据](codex-linux-artifact.json)。本轮归档已重新导出并完成宿主 SHA256 校验：526707502 bytes，`adc8f80eb3595eca7b4ec4b163ef18668d39a68cff469a0b6aea578b92832e0e`。从该 tar.gz 重新安装后，独立 1.2.3 断网核心、12 次动作、5 个规划用例和音频复验通过，见 [归档后复验](codex-evidence/exported-1.2.3-acceptance.json)。
+归档根目录为 norish-dopame-linux-x64。请在 Linux 保留符号链接与执行位，将该目录的内容装入目标用户 ~/.local/share/acde/packages/norish-dopame；不要在 Windows 解压后重新打包。包不含模型密钥或用户数据库。旧本地归档 .work/releases/ 及其 SHA256 只对应先前本地候选，不是本次云端包。
 
-归档通过 Linux `tar` 生成，包含 package.json/backend/web、许可证、第三方通知、验证记录及明确列出的 1.2.3 验收 JSON 和 UI 截图。不会打包模型密钥、用户数据库、失败跟踪或整个开发目录。需在 Linux 解压并保留执行位与符号链接；将目录放入目标用户 `$XDG_DATA_HOME/acde/packages/`，默认 `~/.local/share/acde/packages/`。不要在 Windows 解压后重新打包。
-
-尚未完成：1.2.3 原系统桌面的真实总管业务、纯界面操作和系统审批。隔离 stdio 桌面诊断已打通模型回复，但本地主机会话缺少 apps.list/inspect.snapshot 等接口，不能宣称总管加分通过。26.11 仅作兼容参考。
-
-本阶段已授权提交推送；尚未发布；用户已授权阶段推送，最终仍需云端 CI 与下载包复验。本轮新后端未重跑在线网址导入。正常 Misaka 账号与数据保留，所有诊断和回归使用独立账号。
+用户要求 acdev 尽量最新版、Dopame 尽量 1.2.3 稳定版。本次构建工具链 1.2.3；新原生测试镜像为官方 20261203T130147Z、acdes 自报 1.1.1、桌面包 0.1.0，生命周期使用 acdev 2.0.7，旧驱动 1.2.3 用于页面诊断。没有将该组合描述为 Dopame 1.2.3 稳定版验收。尚未创建 Release，尚未重跑当前包的在线网址导入。
