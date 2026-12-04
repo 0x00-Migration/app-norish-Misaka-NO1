@@ -224,8 +224,20 @@
       "declaredLicense": "ISC",
       "metadataUrl": "https://registry.npmjs.org/boolbase/1.0.0",
       "publishedIntegrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
-      "status": "unresolved",
-      "reason": "No verified version-pinned license found"
+      "status": "publisher-text",
+      "versionEvidence": {
+        "url": "https://raw.githubusercontent.com/fb55/boolbase/be0bcd8a4e917a0a5895e95b523fbbed05a64871/package.json",
+        "sha256": "13a235c1d3370bd9d6e5b7cf1ffbba647ff6176de9d987c8f7908e9e9c7ccf4d"
+      },
+      "files": [
+        {
+          "file": "boolbase-1.0.0-LICENSE.txt",
+          "sha256": "cdf4d87ae0a6c160227263bf4e39a0a10e30e89ae7256e0f7ac7bde0836552c6",
+          "url": "https://raw.githubusercontent.com/fb55/boolbase/be0bcd8a4e917a0a5895e95b523fbbed05a64871/LICENSE",
+          "ref": "be0bcd8a4e917a0a5895e95b523fbbed05a64871",
+          "path": "LICENSE"
+        }
+      ]
     },
     {
       "name": "client-only",
