@@ -1,0 +1,218 @@
+diff --git a/apps/web/features/recipes/recipe-editor-screen.tsx b/apps/web/features/recipes/recipe-editor-screen.tsx
+index cba02f9..a63a62a 100644
+--- a/apps/web/features/recipes/recipe-editor-screen.tsx
++++ b/apps/web/features/recipes/recipe-editor-screen.tsx
+@@ -67,10 +67,19 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+   const [newCategory, setNewCategory] = useState("");
+   const [lineMoves, setLineMoves] = useState<LineMoves | null>(null);
+   const [nutritionOpen, setNutritionOpen] = useState(
+-    () => mode === "edit" && (form.calories != null || form.fat != null || form.carbs != null || form.protein != null)
++    () =>
++      mode === "edit" &&
++      (form.calories != null || form.fat != null || form.carbs != null || form.protein != null)
+   );
+   const [provenanceOpen, setProvenanceOpen] = useState(
+-    () => mode === "edit" && Boolean(form.provenance.originCountry || form.provenance.originRegion || form.provenance.provenanceNote || form.provenance.cuisineIds.length)
++    () =>
++      mode === "edit" &&
++      Boolean(
++        form.provenance.originCountry ||
++        form.provenance.originRegion ||
++        form.provenance.provenanceNote ||
++        form.provenance.cuisineIds.length
++      )
+   );
+ 
+   const navigateBack = () => router.back();
+@@ -135,6 +144,30 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+     value: number | null
+   ) => set(field, value);
+ 
++  const renderActions = () => (
++    <>
++      <Button
++        className="min-w-24"
++        isDisabled={isSubmitting}
++        size="lg"
++        variant="tertiary"
++        onPress={handleCancel}
++      >
++        {tCommon("cancel")}
++      </Button>
++      <Button
++        className="min-w-24"
++        isDisabled={isSubmitting}
++        isPending={isSubmitting}
++        size="lg"
++        variant="primary"
++        onPress={handleSubmit}
++      >
++        {mode === "create" ? t("createRecipe") : t("saveChanges")}
++      </Button>
++    </>
++  );
++
+   // Show skeleton while reserving recipe ID for create mode
+   if (isLoadingRecipeId) {
+     return <EditRecipeSkeleton mode={mode} />;
+@@ -161,25 +194,7 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+       <form className="min-w-0 space-y-10">
+         {/* Keep Cancel / Create Recipe in a sticky top bar inside the form so they stay visible while scrolling and within the semantic tree limit. */}
+         <div className="bg-surface border-border sticky top-2 z-20 flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm md:top-24">
+-          <Button
+-            className="min-w-24"
+-            isDisabled={isSubmitting}
+-            size="lg"
+-            variant="tertiary"
+-            onPress={handleCancel}
+-          >
+-            {tCommon("cancel")}
+-          </Button>
+-          <Button
+-            className="min-w-24"
+-            isDisabled={isSubmitting}
+-            isPending={isSubmitting}
+-            size="lg"
+-            variant="primary"
+-            onPress={handleSubmit}
+-          >
+-            {mode === "create" ? t("createRecipe") : t("saveChanges")}
+-          </Button>
++          {renderActions()}
+         </div>
+         {/* 1. Photos */}
+         <section className="min-w-0">
+@@ -347,10 +362,7 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+ 
+         {/* 6. Nutrition */}
+         <section>
+-          <details
+-            open={nutritionOpen}
+-            onToggle={(e) => setNutritionOpen(e.currentTarget.open)}
+-          >
++          <details open={nutritionOpen} onToggle={(e) => setNutritionOpen(e.currentTarget.open)}>
+             <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-xl font-semibold">
+               <span className="bg-accent text-accent-foreground flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold">
+                 6
+@@ -365,7 +377,9 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+                     className="w-full"
+                     type="number"
+                     value={form.calories != null ? form.calories.toString() : ""}
+-                    onChange={(value) => set("calories", value ? parseInt(value, 10) || null : null)}
++                    onChange={(value) =>
++                      set("calories", value ? parseInt(value, 10) || null : null)
++                    }
+                   >
+                     <Label>{t("calories")}</Label>
+                     <Input min={0} placeholder="-" />
+@@ -405,10 +419,7 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+ 
+         {/* 7. Provenance */}
+         <section>
+-          <details
+-            open={provenanceOpen}
+-            onToggle={(e) => setProvenanceOpen(e.currentTarget.open)}
+-          >
++          <details open={provenanceOpen} onToggle={(e) => setProvenanceOpen(e.currentTarget.open)}>
+             <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-xl font-semibold">
+               <span className="bg-accent text-accent-foreground flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold">
+                 7
+@@ -444,7 +455,11 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+                 onChange={(value) => set("servings", parseInt(value, 10) || null)}
+               >
+                 <Label>{t("servings")}</Label>
+-                <Input min={1} placeholder="1" />
++                <Input
++                  className="h-11 min-h-11 w-full px-3 text-base leading-normal"
++                  min={1}
++                  placeholder="1"
++                />
+                 {errors.servings && <FieldError>{errors.servings}</FieldError>}
+               </TextField>
+             </div>
+@@ -507,6 +522,10 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+           </div>
+         </section>
+ 
++        {/* A second entry remains reachable when the native runtime does not keep the sticky bar in view. */}
++        <div className="bg-surface border-border flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm">
++          {renderActions()}
++        </div>
+       </form>
+     </div>
+   );
+diff --git a/apps/web/features/recipes/__tests__/recipe-form-servings.test.tsx b/apps/web/features/recipes/__tests__/recipe-form-servings.test.tsx
+index ddcd01f..8ce61bf 100644
+--- a/apps/web/features/recipes/__tests__/recipe-form-servings.test.tsx
++++ b/apps/web/features/recipes/__tests__/recipe-form-servings.test.tsx
+@@ -143,7 +143,7 @@ describe("RecipeForm servings (#684)", () => {
+ 
+     fireEvent.change(servings, { target: { value: "" } });
+     fireEvent.change(servings, { target: { value: "2" } });
+-    fireEvent.click(screen.getByRole("button", { name: "createRecipe" }));
++    fireEvent.click(screen.getAllByRole("button", { name: "createRecipe" })[1]!);
+ 
+     await waitFor(() =>
+       expect(mocks.createRecipe).toHaveBeenCalledWith(expect.objectContaining({ servings: 2 }))
+@@ -153,7 +153,7 @@ describe("RecipeForm servings (#684)", () => {
+   it("opens the recipe it created", async () => {
+     renderEditor(<RecipeEditorScreen mode="create" />);
+     fillRequiredFields();
+-    fireEvent.click(screen.getByRole("button", { name: "createRecipe" }));
++    fireEvent.click(screen.getAllByRole("button", { name: "createRecipe" })[0]!);
+ 
+     await waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/recipes/recipe-1"));
+   });
+@@ -163,7 +163,7 @@ describe("RecipeForm servings (#684)", () => {
+     fillRequiredFields();
+ 
+     fireEvent.change(screen.getByLabelText("servings"), { target: { value: "" } });
+-    fireEvent.click(screen.getByRole("button", { name: "createRecipe" }));
++    fireEvent.click(screen.getAllByRole("button", { name: "createRecipe" })[0]!);
+ 
+     expect(await screen.findByText("servingsMin")).toBeInTheDocument();
+     expect(mocks.createRecipe).not.toHaveBeenCalled();
+@@ -282,7 +282,7 @@ describe("RecipeForm categories", () => {
+     expect(pressedChips()).toEqual(["Breakfast"]);
+ 
+     fireEvent.click(screen.getByRole("button", { name: "Breakfast" }));
+-    fireEvent.click(screen.getByRole("button", { name: "createRecipe" }));
++    fireEvent.click(screen.getAllByRole("button", { name: "createRecipe" })[0]!);
+ 
+     await waitFor(() =>
+       expect(mocks.createRecipe).toHaveBeenCalledWith(expect.objectContaining({ categories: [] }))
+diff --git a/apps/web/features/recipes/__tests__/recipe-editor-payload.test.tsx b/apps/web/features/recipes/__tests__/recipe-editor-payload.test.tsx
+index cab0275..42fba57 100644
+--- a/apps/web/features/recipes/__tests__/recipe-editor-payload.test.tsx
++++ b/apps/web/features/recipes/__tests__/recipe-editor-payload.test.tsx
+@@ -181,7 +181,7 @@ describe("RecipeEditorScreen save of an untouched recipe", () => {
+       wrapper: createTestWrapper(createTestQueryClient()),
+     });
+ 
+-    fireEvent.click(screen.getByRole("button", { name: "saveChanges" }));
++    fireEvent.click(screen.getAllByRole("button", { name: "saveChanges" })[0]!);
+ 
+     await waitFor(() => expect(mocks.updateRecipe).toHaveBeenCalledTimes(1));
+     expect(mocks.updateRecipe.mock.calls[0]?.slice(0, 2)).toStrictEqual([
+@@ -285,7 +285,7 @@ describe("RecipeEditorScreen save that fails", () => {
+     render(<RecipeEditorScreen initialData={stored} mode="edit" />, {
+       wrapper: createTestWrapper(createTestQueryClient()),
+     });
+-    fireEvent.click(screen.getByRole("button", { name: "saveChanges" }));
++    fireEvent.click(screen.getAllByRole("button", { name: "saveChanges" })[0]!);
+   };
+ 
+   it("shows the error and keeps the form open", async () => {
+diff --git a/apps/web/features/recipes/__tests__/recipe-editor-rows-payload.test.tsx b/apps/web/features/recipes/__tests__/recipe-editor-rows-payload.test.tsx
+index 1b953ae..6507e77 100644
+--- a/apps/web/features/recipes/__tests__/recipe-editor-rows-payload.test.tsx
++++ b/apps/web/features/recipes/__tests__/recipe-editor-rows-payload.test.tsx
+@@ -175,7 +175,7 @@ const open = () =>
+     wrapper: createTestWrapper(createTestQueryClient()),
+   });
+ const save = async () => {
+-  fireEvent.click(screen.getByRole("button", { name: "saveChanges" }));
++  fireEvent.click(screen.getAllByRole("button", { name: "saveChanges" })[0]!);
+   await waitFor(() => expect(mocks.updateRecipe).toHaveBeenCalledTimes(1));
+ 
+   return mocks.updateRecipe.mock.calls[0]?.[1] as Payload;

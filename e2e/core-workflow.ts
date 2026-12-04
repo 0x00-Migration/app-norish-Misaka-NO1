@@ -63,7 +63,7 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   await app.getByRole('textbox', { name: 'Step 1', exact: true }).fill('清洗番茄并切片。');
   await app.getByRole('textbox', { name: 'Step 2', exact: true }).fill('加入鸡蛋炒熟。');
   await app.getByRole('textbox', { name: 'Notes', exact: true }).fill('断网条件下填写并保存。');
-  await app.getByRole('form').getByRole('button', { name: /^Create recipe$/i }).click();
+  await app.getByRole('form').getByRole('button', { name: /^Create recipe$/i }).first().click();
   await expect(app.getByRole('heading', { name: recipeName, exact: true })).toBeVisible({ timeout: 20000 });
   await app.getByRole('link', { name: 'Calendar', exact: true }).click();
   await app.getByRole('button', { name: new RegExp(`^Add to .* ${wednesday.getDate()}$`) }).click();

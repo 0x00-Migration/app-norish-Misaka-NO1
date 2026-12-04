@@ -27,3 +27,4 @@
 - 0018-native-provider-test-isolation.patch 更新账号按钮的测试名称，并隔离新桥接组件的单元测试依赖。
 - 0019-navbar-fixed-scroll-offset.patch 为导航和移动菜单背景补偿目标运行时的固定定位滚动偏移；普通浏览器的探针偏移为零。
 - 0020-native-dark-accent-text.patch 在原生深色界面使用既有 accent-text 变量，提高绿色文字的可读性。
+- 0021-editor-servings-and-footer-actions.patch 为菜谱份数字段设置明确高度与字号，并在长表单末尾复用创建/保存控件；修复真实点击验收发现的份数显示被压缩及原生环境 sticky 保存栏不可见的问题。既有表单回归分别覆盖顶部和底部入口，未修改保存业务逻辑。

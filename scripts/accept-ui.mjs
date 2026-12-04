@@ -125,7 +125,7 @@ try {
   await newRecipe.click();
   await expect(app.getByLabel('Recipe Name', { exact: true })).toBeVisible();
   await capture('light-1100-editor');
-  await app.getByRole('form').getByRole('button', { name: /^Create recipe$/i }).click();
+  await app.getByRole('form').getByRole('button', { name: /^Create recipe$/i }).first().click();
   const validation = app.getByText('Recipe name is required', { exact: true });
   await validation.click();
   await expect(validation).toBeVisible();
