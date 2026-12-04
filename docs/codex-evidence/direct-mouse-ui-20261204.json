@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04",
+  "operator": "Codex through Windows Computer Use @oai/sky",
+  "target": "existing visible QEMU guest, Boss Acceptance test account",
+  "scope": "Direct mouse interaction with existing test data; this is not official chief look/act acceptance or a new CI-package installation test",
+  "method": {
+    "screenshotsObservedBeforeEachAction": true,
+    "windowsMouseInput": true,
+    "appBusinessActionsInvoked": false,
+    "domOrJavascriptInjectedIntoApp": false,
+    "databaseOrHttpWrites": false,
+    "securityPolicyModified": false
+  },
+  "observations": [
+    "Closed chief conversation using its visible close button",
+    "Expanded the groceries 1 done group; observed checked chicken-egg item, quantity 4",
+    "Clicked the egg checkbox; it moved to Unsorted, which displayed 2 items, both unchecked",
+    "Clicked Recipes navigation and observed recipe library",
+    "Maximized Norish by double-clicking its title bar",
+    "Clicked an existing recipe card and observed its detail page",
+    "Clicked Groceries navigation; observed tomato 400 grams and eggs 4, both still unchecked"
+  ],
+  "result": {
+    "directMouseInteractionPassed": true,
+    "recipeNavigationPassed": true,
+    "recipeDetailsOpened": true,
+    "groceryTogglePassed": true,
+    "toggleRetainedAfterRouteRoundTrip": true,
+    "officialChiefPureUiPassed": false,
+    "allUiScenariosClaimed": false
+  }
+}
