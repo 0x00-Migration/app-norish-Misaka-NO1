@@ -102,7 +102,8 @@ export default function DopameKitchenTools({ locale }: { locale: string }) {
       </>}
       {tool === "prep" && <>
         <label htmlFor={`${id}-today`}>{zh ? "开始规划日期" : "Planning start date"}</label>
-        <input id={`${id}-today`} className={fieldClass} type="date" required value={today ?? defaultToday} onInput={event => { setToday(event.currentTarget.value); resetResult(); }} onChange={event => { setToday(event.target.value); resetResult(); }} />
+        <input id={`${id}-today`} className={fieldClass} type="text" required maxLength={10} pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" placeholder="YYYY-MM-DD" autoComplete="off" spellCheck={false} aria-describedby={`${id}-today-format`} value={today ?? defaultToday} onChange={event => { setToday(event.target.value); resetResult(); }} />
+        <p id={`${id}-today-format`} className="text-sm">{zh ? "日期格式：YYYY-MM-DD，例如 2026-12-05。" : "Date format: YYYY-MM-DD, for example 2026-12-05."}</p>
         {multiline("prep", zh ? "备菜安排（每行：菜名 | 食用日期 | 可保存天数）" : "Prep plan (dish | meal date | storage days)", prep, setPrep, zh ? "咖喱 | 2026-12-06 | 2" : "Curry | 2026-12-06 | 2")}
         <p className="text-sm">{zh ? "按你输入的可保存天数计算最早备菜日期，不早于开始规划日期。" : "Calculate the earliest prep date using your storage duration, bounded by the planning start date."}</p>
       </>}

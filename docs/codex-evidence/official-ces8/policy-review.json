@@ -1,0 +1,179 @@
+{
+  "iso": "dopameos-20261204T123932Z-x86_64.iso",
+  "isoSha256": "ea135271dcdfc69a3ed15a570e4f691f79fb15f576fa2ce3377e20a8cd6e8c04",
+  "installed": false,
+  "oldSha256": "11fec35bcc1c6d5241a0ec59142c23ca7c1c04820c68b25e3466a0b06287921d",
+  "newSha256": "bec0a7a6893e0b11e423e1a6e33c5a88c7cfc1804a3e2145ddadc2bc6026a321",
+  "addedOps": {
+    "network.connect": {
+      "admin": false,
+      "runs": "session"
+    }
+  },
+  "removedOps": [],
+  "changedOps": {},
+  "oldRuleCount": 73,
+  "newRuleCount": 77,
+  "addedRules": [
+    {
+      "op": "network.connect",
+      "when": {
+        "service": "web",
+        "domains": {
+          "any_in": "@dev_sites"
+        }
+      },
+      "tier": "low",
+      "decide": "auto",
+      "remember": {
+        "may": [
+          "task",
+          "until"
+        ],
+        "default": "task",
+        "max_days": 30,
+        "by": [
+          "host",
+          "service"
+        ],
+        "holder": "subject"
+      },
+      "reason": "a site the developer tools fetch from"
+    },
+    {
+      "op": "network.connect",
+      "when": {
+        "service": "22",
+        "host": {
+          "in": "@dev_ssh"
+        }
+      },
+      "tier": "low",
+      "decide": "auto",
+      "remember": {
+        "may": [
+          "task",
+          "until"
+        ],
+        "default": "task",
+        "max_days": 30,
+        "by": [
+          "host",
+          "service"
+        ],
+        "holder": "subject"
+      },
+      "reason": "git over ssh to a code host"
+    },
+    {
+      "op": "network.connect",
+      "when": {
+        "service": "web"
+      },
+      "tier": "high",
+      "decide": "model",
+      "model_may": [
+        "auto",
+        "deny",
+        "click"
+      ],
+      "fallback": "click",
+      "remember": {
+        "may": [
+          "task",
+          "until"
+        ],
+        "default": "task",
+        "max_days": 30,
+        "by": [
+          "host",
+          "service"
+        ],
+        "holder": "subject"
+      },
+      "reason": "a website the Agent wants to reach"
+    },
+    {
+      "op": "network.connect",
+      "tier": "high",
+      "decide": "click",
+      "remember": {
+        "may": [
+          "task",
+          "until"
+        ],
+        "default": "task",
+        "max_days": 30,
+        "by": [
+          "host",
+          "service"
+        ],
+        "holder": "subject"
+      },
+      "reason": "a connection that is not the web, such as ssh or a database"
+    }
+  ],
+  "removedRules": [],
+  "allOldRulesUnchangedAndInOrder": true,
+  "defaultUnchanged": true,
+  "addedSets": {
+    "dev_sites": [
+      "github.com",
+      "githubusercontent.com",
+      "githubassets.com",
+      "gitlab.com",
+      "codeberg.org",
+      "npmjs.org",
+      "npmjs.com",
+      "yarnpkg.com",
+      "pypi.org",
+      "pythonhosted.org",
+      "crates.io",
+      "rust-lang.org",
+      "golang.org",
+      "go.dev",
+      "rubygems.org",
+      "maven.org",
+      "gradle.org",
+      "nodejs.org",
+      "bun.sh",
+      "debian.org",
+      "archlinux.org",
+      "nixos.org"
+    ],
+    "dev_ssh": [
+      "github.com",
+      "gitlab.com",
+      "codeberg.org"
+    ]
+  },
+  "allOldSetsUnchanged": true,
+  "originalComponentsRestored": true,
+  "originalPolicyAuditAndServicesCheck": "passed",
+  "publishedDefinitionFiles": [
+    {
+      "name": "policy.json",
+      "oldSha256": "11fec35bcc1c6d5241a0ec59142c23ca7c1c04820c68b25e3466a0b06287921d",
+      "newSha256": "bec0a7a6893e0b11e423e1a6e33c5a88c7cfc1804a3e2145ddadc2bc6026a321",
+      "changed": true,
+      "oldBytes": 14250,
+      "newBytes": 15919
+    },
+    {
+      "name": "models.json",
+      "oldSha256": "13b33d9b0eb0f3598b0f52ab447d666437a28dbb7969e05b37a675ccbe734ad0",
+      "newSha256": "13b33d9b0eb0f3598b0f52ab447d666437a28dbb7969e05b37a675ccbe734ad0",
+      "changed": false,
+      "oldBytes": 22,
+      "newBytes": 22
+    },
+    {
+      "name": "prompt.md",
+      "oldSha256": "4b722e20799d0045073d0ebe47d06dfbb9b657ec302dba009ed61bf1b7dcfa08",
+      "newSha256": "4b722e20799d0045073d0ebe47d06dfbb9b657ec302dba009ed61bf1b7dcfa08",
+      "changed": false,
+      "oldBytes": 1378,
+      "newBytes": 1378
+    }
+  ]
+}

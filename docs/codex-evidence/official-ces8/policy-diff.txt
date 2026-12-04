@@ -1,0 +1,153 @@
+--- installed-original-policy
++++ official-ces8-policy
+@@ -145,6 +145,10 @@
+     "ime.download": {
+       "admin": false,
+       "runs": "system"
++    },
++    "network.connect": {
++      "admin": false,
++      "runs": "session"
+     }
+   },
+   "rules": [
+@@ -888,6 +892,103 @@
+       "tier": "none",
+       "decide": "auto",
+       "reason": "it only downloads the package lists of the repositories already configured"
++    },
++    {
++      "op": "network.connect",
++      "when": {
++        "service": "web",
++        "domains": {
++          "any_in": "@dev_sites"
++        }
++      },
++      "tier": "low",
++      "decide": "auto",
++      "remember": {
++        "may": [
++          "task",
++          "until"
++        ],
++        "default": "task",
++        "max_days": 30,
++        "by": [
++          "host",
++          "service"
++        ],
++        "holder": "subject"
++      },
++      "reason": "a site the developer tools fetch from"
++    },
++    {
++      "op": "network.connect",
++      "when": {
++        "service": "22",
++        "host": {
++          "in": "@dev_ssh"
++        }
++      },
++      "tier": "low",
++      "decide": "auto",
++      "remember": {
++        "may": [
++          "task",
++          "until"
++        ],
++        "default": "task",
++        "max_days": 30,
++        "by": [
++          "host",
++          "service"
++        ],
++        "holder": "subject"
++      },
++      "reason": "git over ssh to a code host"
++    },
++    {
++      "op": "network.connect",
++      "when": {
++        "service": "web"
++      },
++      "tier": "high",
++      "decide": "model",
++      "model_may": [
++        "auto",
++        "deny",
++        "click"
++      ],
++      "fallback": "click",
++      "remember": {
++        "may": [
++          "task",
++          "until"
++        ],
++        "default": "task",
++        "max_days": 30,
++        "by": [
++          "host",
++          "service"
++        ],
++        "holder": "subject"
++      },
++      "reason": "a website the Agent wants to reach"
++    },
++    {
++      "op": "network.connect",
++      "tier": "high",
++      "decide": "click",
++      "remember": {
++        "may": [
++          "task",
++          "until"
++        ],
++        "default": "task",
++        "max_days": 30,
++        "by": [
++          "host",
++          "service"
++        ],
++        "holder": "subject"
++      },
++      "reason": "a connection that is not the web, such as ssh or a database"
+     }
+   ],
+   "sets": {
+@@ -936,6 +1037,35 @@
+       "greetd.service",
+       "packagekit.service"
+     ],
++    "dev_sites": [
++      "github.com",
++      "githubusercontent.com",
++      "githubassets.com",
++      "gitlab.com",
++      "codeberg.org",
++      "npmjs.org",
++      "npmjs.com",
++      "yarnpkg.com",
++      "pypi.org",
++      "pythonhosted.org",
++      "crates.io",
++      "rust-lang.org",
++      "golang.org",
++      "go.dev",
++      "rubygems.org",
++      "maven.org",
++      "gradle.org",
++      "nodejs.org",
++      "bun.sh",
++      "debian.org",
++      "archlinux.org",
++      "nixos.org"
++    ],
++    "dev_ssh": [
++      "github.com",
++      "gitlab.com",
++      "codeberg.org"
++    ],
+     "everyday_units": [
+       "bluetooth.service",
+       "cups.service",

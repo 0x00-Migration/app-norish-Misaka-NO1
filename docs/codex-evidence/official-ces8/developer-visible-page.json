@@ -1,0 +1,22 @@
+{
+  "bodyPresent": true,
+  "heading": "Sign in",
+  "inputs": [
+    {
+      "name": "email",
+      "type": "email"
+    },
+    {
+      "name": "password",
+      "type": "password"
+    },
+    {
+      "name": "",
+      "type": "number"
+    }
+  ],
+  "links": [
+    "Sign up"
+  ],
+  "title": "Norish"
+}

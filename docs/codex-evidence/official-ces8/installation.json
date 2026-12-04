@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "userAuthorization": "允许安装官方配套策略",
+  "installed": true,
+  "environment": "VM3: original Arch guest plus matching official ces.8 components extracted from verified ISO; not a full NixOS installation or certified Dopame 1.2.3 image",
+  "programVersion": "acdes 0.2.1-ces.8 (contract level 1)",
+  "policySha256": "bec0a7a6893e0b11e423e1a6e33c5a88c7cfc1804a3e2145ddadc2bc6026a321",
+  "systemAgentCheck": "the system agent is well: its policy passes its checks, its audit chains are whole, its services run",
+  "originalUserDataPreserved": true,
+  "testAccount": "norish-chief-ces8 (UID1004)",
+  "modelService": "DeepSeek CES8 test; configured through official settings; credential retained only in system keyring",
+  "pureUiResult": "failed: minimized restore denied; after tester restores and focuses app, look/look_app still return another-process placeholder without elements",
+  "humanConfirmationVerified": false
+}

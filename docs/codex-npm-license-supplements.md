@@ -1,5 +1,7 @@
 # npm 原许可文本补充（2026-12-04）
 
+> 2026-12-05 进展：源码阶段 30b7136 与构建修复 0075507 已推送。0075507 的 CI 47382394862 已上传完整制品15865212158，正在下载核验与安装，不能预称已验收。干净生产候选277 Node/46 Python依赖均有许可全文，真实HEIC对照通过，跨日日期输入修复待新包六用例验证。官方ces.8配套策略经用户明确许可已安装，system-agent check通过；新隔离账号模型服务已加密保存并选择deepseek-v4-pro。真实总管两轮纯UI仍失败：最小化restore拒绝；由测试者恢复聚焦后look/look_app仍仅给跨进程占位，无可访问元素。没有更改规则绕过。VM1临时候选/缓存已在保留证据后清理，空余2.9GB，正常Misaka106685/106687保留。03:54:50续办automation norish保持有效。完整进度见repo .work/current-continuation.md及docs/codex-production-adapters.md。 旧阶段结果及原策略描述按其历史范围保留。
+
 最终包实际补入19项精确版本的发布者原许可/署名，378个Node和46个Python包的清单已在安装后复核：409项记录摘要一致，92份Python许可路径存在。原25项中仍有6项全文来源或许可范围未确认，逐项保留；不宣称许可全文齐全或法律审查通过。[来源与缺口](codex-npm-license-supplements.md)、[实际包核对](codex-evidence/ci-fbb8445/licenses.json)。
 
 对实际云端7f5ab54包中顶层未匹配许可文本的25个依赖，查询npm精确版本元数据和对应发布者提交/标签。新构建清单 `third_party/npm-license-supplements.json` 已为19项保存原文本、署名、来源与SHA256：16项来自发布者对应版本源码（含按源码package.json验证的brocli、drizzle-zod与boolbase），3项直接来自SHA512校验过的原npm包README许可章节（isarray、pgpass、pg-types）。没有拿通用MIT模板补署名。

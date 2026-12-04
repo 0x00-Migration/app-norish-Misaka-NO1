@@ -1,0 +1,53 @@
+{
+  "time": "2026-12-04T17:22:03.288Z",
+  "passed": true,
+  "fixture": {
+    "url": "https://raw.githubusercontent.com/strukturag/libheif/v1.23.5/examples/example.heic",
+    "sha256": "7f8b363e4936c0666a25f64f3a92fda10bd8e5453be4592530b65a55dd98f3f2",
+    "redistributedInApplication": false
+  },
+  "converterVersion": "2.1.0-dopame.1",
+  "png": {
+    "width": 1280,
+    "height": 854,
+    "pixelSha256": "7f8f77c3e33f64338ebea81ce0102de5a0cf132061bef3176cad0373d7bada3b"
+  },
+  "jpeg": {
+    "width": 1280,
+    "height": 854
+  },
+  "referenceComparison": {
+    "pngPixelsIdentical": true,
+    "jpegMeanAbsoluteError": 1.881432962529274
+  },
+  "repeatedConversions": 3,
+  "invalidInputsRejected": 4,
+  "markers": [
+    {
+      "name": "server-only",
+      "reactServer": false,
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "name": "client-only",
+      "reactServer": false,
+      "accepted": true,
+      "passed": true
+    },
+    {
+      "name": "server-only",
+      "reactServer": true,
+      "accepted": true,
+      "passed": true
+    },
+    {
+      "name": "client-only",
+      "reactServer": true,
+      "accepted": false,
+      "passed": true
+    }
+  ],
+  "prohibitedProductionPackages": [],
+  "bundledFrontendChecked": false
+}

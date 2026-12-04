@@ -1,0 +1,317 @@
+{
+  "time": "2026-12-04T17:23:07.449Z",
+  "recipeId": "195399c6-e5f4-476d-95dc-833e69197c76",
+  "recipeName": "Dopame 动作验收 2026-12-04T17:23:05.868Z",
+  "nativeDeveloperActionCalls": true,
+  "actualBossAcceptance": false,
+  "calls": [
+    {
+      "name": "create_recipe",
+      "args": {
+        "name": "Dopame 动作验收 2026-12-04T17:23:05.868Z",
+        "servings": 2,
+        "ingredients": [
+          {
+            "name": "胡萝卜",
+            "amount": 200,
+            "unit": "g"
+          },
+          {
+            "name": "大米",
+            "amount": 100,
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          "清洗并切好胡萝卜。",
+          "与大米一起煮熟。"
+        ]
+      },
+      "answer": {
+        "ok": true,
+        "output": {
+          "recipeId": "195399c6-e5f4-476d-95dc-833e69197c76",
+          "name": "Dopame 动作验收 2026-12-04T17:23:05.868Z"
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "search_recipes",
+      "args": {
+        "search": "Dopame 动作验收 2026-12-04T17:23:05.868Z"
+      },
+      "answer": {
+        "ok": true,
+        "output": {
+          "recipes": [
+            {
+              "id": "195399c6-e5f4-476d-95dc-833e69197c76",
+              "name": "Dopame 动作验收 2026-12-04T17:23:05.868Z",
+              "servings": 2
+            }
+          ],
+          "total": 1,
+          "limit": 50
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "plan_recipe",
+      "args": {
+        "recipeId": "195399c6-e5f4-476d-95dc-833e69197c76",
+        "date": "2026-12-03",
+        "slot": "Dinner"
+      },
+      "answer": {
+        "ok": true,
+        "output": {
+          "id": "1dd1d1dc-a636-4f47-93b8-f4daee54401b",
+          "item": {
+            "id": "1dd1d1dc-a636-4f47-93b8-f4daee54401b",
+            "date": "2026-12-03",
+            "slot": "Dinner",
+            "sortOrder": 0,
+            "itemType": "recipe",
+            "recipeId": "195399c6-e5f4-476d-95dc-833e69197c76",
+            "title": null,
+            "userId": "1RHecIRKmUfcsLXrMbqetp1Wrd6cG2bz",
+            "version": 1,
+            "recipeName": "Dopame 动作验收 2026-12-04T17:23:05.868Z",
+            "recipeImage": null,
+            "servings": 2,
+            "calories": null
+          }
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "recipe_to_groceries",
+      "args": {
+        "recipeId": "195399c6-e5f4-476d-95dc-833e69197c76",
+        "servings": 4
+      },
+      "answer": {
+        "ok": true,
+        "output": {
+          "ids": [
+            "b78018b9-e479-4fcd-9561-4fb035c566c6",
+            "1bbf60c5-1c01-477b-b8c6-6b752f7ee679"
+          ],
+          "count": 2
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "list_groceries",
+      "args": {},
+      "answer": {
+        "ok": true,
+        "output": {
+          "groceries": [
+            {
+              "id": "b78018b9-e479-4fcd-9561-4fb035c566c6",
+              "name": "胡萝卜",
+              "amount": 400,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "1bbf60c5-1c01-477b-b8c6-6b752f7ee679",
+              "name": "大米",
+              "amount": 200,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "df171818-af87-49a6-aee4-f2c5a9c6122f",
+              "name": "番茄",
+              "amount": 200,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "c621a95b-9f8e-404d-a004-bd3ddc0d87a9",
+              "name": "个 鸡蛋",
+              "amount": 3,
+              "unit": "",
+              "isDone": false
+            }
+          ]
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "set_grocery_done",
+      "args": {
+        "groceryId": "b78018b9-e479-4fcd-9561-4fb035c566c6",
+        "isDone": true
+      },
+      "answer": {
+        "ok": true,
+        "output": {
+          "found": true,
+          "changed": true,
+          "isDone": true
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "list_groceries",
+      "args": {},
+      "answer": {
+        "ok": true,
+        "output": {
+          "groceries": [
+            {
+              "id": "b78018b9-e479-4fcd-9561-4fb035c566c6",
+              "name": "胡萝卜",
+              "amount": 400,
+              "unit": "gram",
+              "isDone": true
+            },
+            {
+              "id": "1bbf60c5-1c01-477b-b8c6-6b752f7ee679",
+              "name": "大米",
+              "amount": 200,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "df171818-af87-49a6-aee4-f2c5a9c6122f",
+              "name": "番茄",
+              "amount": 200,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "c621a95b-9f8e-404d-a004-bd3ddc0d87a9",
+              "name": "个 鸡蛋",
+              "amount": 3,
+              "unit": "",
+              "isDone": false
+            }
+          ]
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "set_grocery_done",
+      "args": {
+        "groceryId": "b78018b9-e479-4fcd-9561-4fb035c566c6",
+        "isDone": false
+      },
+      "answer": {
+        "ok": true,
+        "output": {
+          "found": true,
+          "changed": true,
+          "isDone": false
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "list_groceries",
+      "args": {},
+      "answer": {
+        "ok": true,
+        "output": {
+          "groceries": [
+            {
+              "id": "b78018b9-e479-4fcd-9561-4fb035c566c6",
+              "name": "胡萝卜",
+              "amount": 400,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "1bbf60c5-1c01-477b-b8c6-6b752f7ee679",
+              "name": "大米",
+              "amount": 200,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "df171818-af87-49a6-aee4-f2c5a9c6122f",
+              "name": "番茄",
+              "amount": 200,
+              "unit": "gram",
+              "isDone": false
+            },
+            {
+              "id": "c621a95b-9f8e-404d-a004-bd3ddc0d87a9",
+              "name": "个 鸡蛋",
+              "amount": 3,
+              "unit": "",
+              "isDone": false
+            }
+          ]
+        },
+        "approved": false
+      },
+      "exitCode": 0
+    },
+    {
+      "name": "plan_recipe",
+      "args": {
+        "recipeId": "195399c6-e5f4-476d-95dc-833e69197c76",
+        "date": "2026-02-30",
+        "slot": "Dinner"
+      },
+      "answer": {
+        "error": {
+          "code": "BAD_REQUEST",
+          "message": "date: 日期必须是真实的 YYYY-MM-DD 日期"
+        },
+        "approved": false
+      },
+      "exitCode": 1
+    },
+    {
+      "name": "set_grocery_done",
+      "args": {
+        "groceryId": "invalid",
+        "isDone": true
+      },
+      "answer": {
+        "error": {
+          "code": "BAD_REQUEST",
+          "message": "groceryId: Invalid UUID"
+        },
+        "approved": false
+      },
+      "exitCode": 1
+    },
+    {
+      "name": "create_recipe",
+      "args": {
+        "name": " ",
+        "ingredients": [],
+        "steps": []
+      },
+      "answer": {
+        "error": {
+          "code": "BAD_REQUEST",
+          "message": "name: Too small: expected string to have >=1 characters; ingredients: Too small: expected array to have >=1 items; steps: Too small: expected array to have >=1 items"
+        },
+        "approved": false
+      },
+      "exitCode": 1
+    }
+  ]
+}
