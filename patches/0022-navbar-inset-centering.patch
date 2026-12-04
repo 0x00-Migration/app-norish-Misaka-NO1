@@ -1,0 +1,12 @@
+diff --git a/apps/web/components/navbar/navbar.tsx b/apps/web/components/navbar/navbar.tsx
+--- a/apps/web/components/navbar/navbar.tsx
++++ b/apps/web/components/navbar/navbar.tsx
+@@ -30,7 +30,7 @@ export const Navbar = () => {
+           y: isVisible ? 0 : -100,
+           opacity: isVisible ? 1 : 0,
+         }}
+-        className="fixed top-4 left-1/2 z-[60] hidden w-full max-w-7xl -translate-x-1/2 px-4 [view-transition-class:app-bar] [view-transition-name:app-navbar] md:block"
++        className="fixed inset-x-0 top-4 z-[60] mx-auto hidden w-full max-w-7xl px-4 [view-transition-class:app-bar] [view-transition-name:app-navbar] md:block"
+         initial={{ y: 0, opacity: 1 }}
+         style={{ top: "calc(1rem + var(--norish-fixed-offset, 0px))" }}
+         transition={{ duration: 0.3, ease: "easeInOut" }}
