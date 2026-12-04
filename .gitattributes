@@ -1,9 +1,9 @@
 *.sh text eol=lf
 *.patch text eol=lf
 *.wav binary
-third_party/licenses/* text eol=lf
+third_party/licenses/** text eol=lf
 
 # Preserve unified-diff context and upstream copyright text byte for byte.
 *.patch whitespace=-blank-at-eol,-blank-at-eof
-third_party/licenses/* whitespace=-blank-at-eol,-blank-at-eof
+third_party/licenses/** whitespace=-blank-at-eol,-blank-at-eof
 docs/gemini/*.md whitespace=-blank-at-eol

@@ -30,7 +30,9 @@ fetchVerified(postgres, 'https://registry.npmjs.org/@embedded-postgres/linux-x64
   'sha512', '8N6O9R9fadbb8Fnab2DUwhjVr4zKck8+Z1kTuEKiMdPvlzySv1vVNZLCttsv3ErkIkDwvHq0eWBNi9kAmfrPcw==', 'base64');
 fetchVerified(valkey, 'https://download.valkey.io/releases/valkey-9.2.1-jammy-x86_64.tar.gz',
   'sha256', '5be088e5480e65d0824a6d9a95cf027aae56a4d6c115c19e00bc42bfbe602397', 'hex');
-fetchVerified(openssl, 'https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb',
+// Ubuntu's rolling pool prunes superseded packages. Pin its official snapshot
+// so a clean build retrieves the same already-verified release bytes.
+fetchVerified(openssl, 'https://snapshot.ubuntu.com/ubuntu/20261203T000000Z/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb',
   'sha256', 'd1b4636e32ac6d3b95d583ac05ac548b1aa248414bae1c51b14f54be0f8fd7bc', 'hex');
 fetchVerified(postgresCopyright, 'https://raw.githubusercontent.com/postgres/postgres/REL_17_12/COPYRIGHT',
   'sha256', '3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd', 'hex');
