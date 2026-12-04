@@ -1,1 +1,16 @@
-{"passed":true,"temporaryHomesRemoved":["/home/norish-ci-accept/acceptance-lnjAAU","/home/norish-ci-accept/acceptance-oa8dVg"],"testProcessesRemaining":0,"temporaryFirewallTablesRemaining":0,"normalMisakaSessionPreserved":true,"previousProgramBackupPreserved":true}
+{
+  "passed": true,
+  "temporaryHomesRemoved": [
+    "/home/norish-ci-accept/acceptance-lnjAAU",
+    "/home/norish-ci-accept/acceptance-oa8dVg"
+  ],
+  "testProcessesRemaining": 0,
+  "temporaryFirewallTablesRemaining": 0,
+  "normalMisakaSessionPreserved": true,
+  "previousProgramBackupPreserved": true,
+  "additionalAuthProbeHomesRemoved": [
+    "/home/norish-ci-accept/acceptance-qxHOto",
+    "/home/norish-ci-accept/acceptance-hWEsM5",
+    "/home/norish-ci-accept/acceptance-4JW65D"
+  ]
+}

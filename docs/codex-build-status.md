@@ -1,5 +1,7 @@
 # 最新构建与验收状态（2026-12-04）
 
+针对首次认证空文档另做五轮真实退出/登录导航探针，全部通过；遵循上游每10秒登录限制，轮次间隔11秒，未放宽生产限制或重试被拒绝登录。探针样本DOM与CSS均存在，未刷新；首次失败根因仍未证明，不能据此抹掉。[五轮证据](codex-evidence/ci-fbb8445/auth-navigation.json)、[复现脚本](codex-evidence/ci-fbb8445/probe-auth-navigation.mjs)。额外探针临时HOME与进程/nft均已清理，正常会话保留。
+
 源码 fbb8445 的[完整云端构建](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47313441909)通过：生产前端含类型检查、15项适配回归、服务与许可准备、Linux check/build及导出均成功。实际下载ZIP和tar摘要校验后，在VM1独立UID1003安装该完整包，真实断网重新通过四条核心迁移流程：注册/退出/重新登录及共享登录、手工菜谱、周三Dinner和按份数生成购物清单、两窗无刷新双向同步（1641 / 768 ms）。关闭所有窗口重开后数据保留。12次动作调用、动作跨窗同步（1288 / 53 ms）、5个规划用例和音频解码通过。[完整成品证据](codex-evidence/ci-fbb8445-acceptance.json)。
 
 新增原生样式恢复适配：仅对未附着的同源Next CSS最多重试两次，保留页面和未保存输入，不刷新或重放业务写入。真实运行时HTTP503夹具的健康、首次失败恢复、永久失败停止三例全部通过；最终完整包连续三次新窗口CSS与导航布局有效。首次完整包验收在认证导航阶段失败，诊断时document.body为空，原断言被诊断异常遮蔽；仅修正测试诊断后，全新隔离数据重跑通过，应用和断言未改。该首次失败原因尚未证明，不能据重跑通过或CSS恢复宣称空白已全部解决。[首次失败](codex-evidence/ci-fbb8445/first-attempt-failure.json)、[样式实现与故障注入](codex-style-recovery.md)。旧7f5ab54偶发空白记录继续保留。

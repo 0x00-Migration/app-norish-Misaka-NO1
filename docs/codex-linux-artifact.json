@@ -82,12 +82,19 @@
       "testProcessesRemaining": 0,
       "temporaryFirewallTablesRemaining": 0,
       "normalMisakaSessionPreserved": true,
-      "previousProgramBackupPreserved": true
+      "previousProgramBackupPreserved": true,
+      "additionalAuthProbeHomesRemoved": [
+        "/home/norish-ci-accept/acceptance-qxHOto",
+        "/home/norish-ci-accept/acceptance-hWEsM5",
+        "/home/norish-ci-accept/acceptance-4JW65D"
+      ]
     },
     "evidenceFolder": "ci-fbb8445",
     "scope": "Headless installed runtime 1.2.3. Prior real mouse, 30 screenshots and online import retain their original package identities. Not certification of Dopame OS 1.2.3 or all Chief bonus tests.",
     "firstAttemptFailed": true,
     "firstAttemptRootCauseEstablished": false,
-    "allIntermittentBlankWindowsResolved": false
+    "allIntermittentBlankWindowsResolved": false,
+    "authNavigationCycles": 5,
+    "authNavigationPassed": true
   }
 }

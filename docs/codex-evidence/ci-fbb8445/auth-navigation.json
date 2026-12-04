@@ -1,0 +1,110 @@
+{
+  "sourceCommit": "fbb84456125910511490afe9ada2057221e78590",
+  "runtime": "1.2.3 headless / software Vulkan",
+  "passed": true,
+  "cycles": 5,
+  "manualReload": false,
+  "priorFailureErased": false,
+  "samples": [
+    {
+      "cycle": 1,
+      "phase": "signed-out",
+      "href": "/login?logout=true",
+      "ready": "complete",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 1,
+      "phase": "signed-in",
+      "href": "/",
+      "ready": "loading",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 2,
+      "phase": "signed-out",
+      "href": "/login?logout=true",
+      "ready": "complete",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 2,
+      "phase": "signed-in",
+      "href": "/",
+      "ready": "loading",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 3,
+      "phase": "signed-out",
+      "href": "/login?logout=true",
+      "ready": "complete",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 3,
+      "phase": "signed-in",
+      "href": "/",
+      "ready": "loading",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 4,
+      "phase": "signed-out",
+      "href": "/login?logout=true",
+      "ready": "complete",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 4,
+      "phase": "signed-in",
+      "href": "/",
+      "ready": "loading",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 5,
+      "phase": "signed-out",
+      "href": "/login?logout=true",
+      "ready": "complete",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    },
+    {
+      "cycle": 5,
+      "phase": "signed-in",
+      "href": "/",
+      "ready": "loading",
+      "bodyPresent": true,
+      "cssAttached": true,
+      "recovery": null,
+      "alerts": []
+    }
+  ]
+}
