@@ -4,6 +4,7 @@
 third_party/licenses/** text eol=lf
 # Preserve publisher source-archive notices, including their original CRLF bytes.
 third_party/licenses/npm/libvips-* -text
+third_party/licenses/npm/libvips-* whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 
 # Preserve unified-diff context and upstream copyright text byte for byte.
 *.patch whitespace=-blank-at-eol,-blank-at-eof
