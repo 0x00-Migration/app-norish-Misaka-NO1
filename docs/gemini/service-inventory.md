@@ -1,5 +1,7 @@
 # 实际随包服务与许可复核
 
+> 后续更新：最终包fbb8445已加入样式恢复和19项原许可补充，并通过完整包独立断网回归与三次新窗探针，仍有6项许可文本来源/范围缺口。当前结论见[最新状态](../codex-build-status.md)。本报告中7f5ab54的30图、在线导入、偶发失败与25项旧库存保留历史身份，不作为新包重复实测。
+
 2026-12-04，Codex 直接接手原 Gemini 工作；没有启动 Gemini。
 
 对象为7f5ab54实际完整包；旧“Python/Obscura未随包”和“PostgreSQL版权CI缺口”不再适用。构建来源与固定校验值在 scripts/prepare-services.mjs、prepare-import-services.mjs、prepare-media.mjs，许可汇总生成于prepare-notices.mjs。[本轮已安装许可审计](evidence/licenses-7f5ab54.json)。

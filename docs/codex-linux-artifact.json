@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-04T05:18:52.338Z",
+  "time": "2026-12-04T10:14:52.528Z",
   "file": "norish-dopame-linux-x64.tar.gz",
-  "bytes": 529075712,
-  "sha256": "7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80",
+  "bytes": 529085442,
+  "sha256": "9f46b0d5078ccca0d68ed11018a94f49f146de05a877f3729f0285bece7ab9e3",
   "platform": "linux",
   "arch": "x64",
   "version": "0.0.0",
   "upstream": "0f147fe5cff3b49b763a602da36fcc0d935387e0",
-  "frontendBuildId": "qreIfYKcl_PTYfwhcjto9",
+  "frontendBuildId": "NjZ4sBYWSY99Y759wYTnk",
   "entries": [
     "package.json",
     "backend",
@@ -38,33 +38,56 @@
     "docs/gemini/evidence/ui-audit-1.2.3.json",
     "docs/gemini/evidence/ui-1.2.3"
   ],
-  "note": "Downloaded GitHub Actions artifact; independently installed and tested offline. See acceptance evidence for scope and limitations.",
+  "note": "Downloaded GitHub Actions artifact, SHA256 verified, independently installed and tested offline. Embedded reports are historical build inputs; current acceptance is external and linked in origin.",
   "origin": {
-    "commit": "7f5ab540597fc891b51ad9f76df0ece4b8ff3cee",
-    "runId": 47272489117,
-    "artifactId": 15811873074,
-    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47272489117",
+    "commit": "fbb84456125910511490afe9ada2057221e78590",
+    "runId": 47313441909,
+    "artifactId": 15828969827,
+    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47313441909",
     "conclusion": "success",
-    "zipSha256": "f6d6a62582eec782c718f361ba1fa40e2112e4089caf39b1d93ed11a7d3e25e7",
-    "archiveSha256": "7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80",
-    "archiveBytes": 529075712,
+    "zipSha256": "4a208a83a39ec17dfb4c3e43d9ce418988c89eb270ccc8fc009e1dc40d914cc4",
+    "archiveSha256": "9f46b0d5078ccca0d68ed11018a94f49f146de05a877f3729f0285bece7ab9e3",
+    "archiveBytes": 529085442,
     "downloadVerified": true,
     "installedOfflineAcceptancePassed": true,
     "coreSyncMs": [
-      1542,
-      767
+      1641,
+      768
     ],
     "nativeActionCalls": 12,
     "nativeActionSyncMs": [
-      1203,
-      62
+      1288,
+      53
     ],
     "planningCases": 5,
     "audioDecoded": true,
-    "testProcessesRemaining": 0,
-    "temporaryFirewallTablesRemaining": 0,
-    "temporaryHomeRemoved": true,
-    "normalMisakaSessionPreserved": true,
-    "evidenceFolder": "ci-7f5ab54"
+    "newWindowProbes": 3,
+    "newWindowProbesPassed": true,
+    "stylesheetFaultInjectionPassed": true,
+    "licenseSupplements": 19,
+    "unresolvedLicenseTexts": [
+      "@img/sharp-libvips-linux-x64@1.3.5",
+      "client-only@0.0.1",
+      "drizzle-kit@0.31.11",
+      "heic-convert@2.1.0",
+      "heic-decode@2.1.0",
+      "server-only@0.0.1"
+    ],
+    "cleanup": {
+      "passed": true,
+      "temporaryHomesRemoved": [
+        "/home/norish-ci-accept/acceptance-lnjAAU",
+        "/home/norish-ci-accept/acceptance-oa8dVg"
+      ],
+      "testProcessesRemaining": 0,
+      "temporaryFirewallTablesRemaining": 0,
+      "normalMisakaSessionPreserved": true,
+      "previousProgramBackupPreserved": true
+    },
+    "evidenceFolder": "ci-fbb8445",
+    "scope": "Headless installed runtime 1.2.3. Prior real mouse, 30 screenshots and online import retain their original package identities. Not certification of Dopame OS 1.2.3 or all Chief bonus tests.",
+    "firstAttemptFailed": true,
+    "firstAttemptRootCauseEstablished": false,
+    "allIntermittentBlankWindowsResolved": false
   }
 }

@@ -1,5 +1,7 @@
 # Norish for Dopame OS — 审核说明草稿
 
+> 后续更新：最终包fbb8445已加入样式恢复和19项原许可补充，并通过完整包独立断网回归与三次新窗探针，仍有6项许可文本来源/范围缺口。当前结论见[最新状态](../codex-build-status.md)。本报告中7f5ab54的30图、在线导入、偶发失败与25项旧库存保留历史身份，不作为新包重复实测。
+
 2026-12-04，Codex 直接接手原 Gemini 工作；没有启动 Gemini。
 
 原项目为[Norish](https://github.com/norish-recipes/norish) v0.27.0-beta，固定提交 0f147fe5cff3b49b763a602da36fcc0d935387e0，AGPL-3.0，原条款见根 LICENSE。上游只读，迁移改动保存在 patches/ 与 src/。正式项目说明以[根 README](../../README.md)为准。

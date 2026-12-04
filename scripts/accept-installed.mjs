@@ -31,7 +31,7 @@ try {
   const signUp = app.getByRole('link', { name: 'Sign up', exact: true });
   const ready = Date.now() + 30000;
   while (!(await signUp.isVisible()) && !(await account.isVisible())) {
-    if (Date.now() > ready) throw new Error('Installed application did not show authentication or library: ' + JSON.stringify(await app.evaluate('({ url: location.href, text: document.body.innerText.slice(0, 2000) })')));
+    if (Date.now() > ready) throw new Error('Installed application did not show authentication or library: ' + JSON.stringify(await app.evaluate('({ url: location.href, text: document.body?.innerText?.slice(0, 2000) ?? null, ready: document.readyState })')));
     await new Promise(resolve => setTimeout(resolve, 200));
   }
   if (await account.isVisible()) {
@@ -45,7 +45,12 @@ try {
   try {
     await runCoreWorkflow({ app, acde, expect });
   } catch (error) {
-    console.error(await app.evaluate('({ url: location.href, text: document.body.innerText.slice(0, 2000) })'));
+    console.error('Core workflow failed:', error);
+    try {
+      console.error(await app.evaluate('({ url: location.href, text: document.body?.innerText?.slice(0, 2000) ?? null, ready: document.readyState })'));
+    } catch (diagnostic) {
+      console.error('Page diagnostic unavailable:', String(diagnostic));
+    }
     throw error;
   }
   const result = JSON.parse(readFileSync(join(evidence, 'codex-offline-core.json'), 'utf8'));

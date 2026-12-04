@@ -1,16 +1,21 @@
-# Linux 云端候选包交付
+# Linux 完整包交付
 
-0022 将导航栏改为左右边界居中，修复最大化后恢复普通窗口时 Logo 被裁切的问题。局部候选在菜谱库、购物页和滚动后的长详情页三个实际鼠标场景中通过；生产构建含类型检查、格式检查和云端 CI 均通过。[缩放复验证据](codex-evidence/navbar-resize-20261204.json)。上述三场景使用 9db59a8 全包加本地 0021+0022 前端。随后 VM2 安装同一已核验完整云端包，真实鼠标再次确认最大化/恢复不裁切、导航可用，登录、3 条菜谱和已购的 4 eggs 保留；证据包含两个阶段。完整包的独立断网回归另见[成品证据](codex-evidence/ci-7f5ab54-acceptance.json)。
+源码 fbb8445 的[完整云端构建](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47313441909)通过：生产前端含类型检查、15项适配回归、服务与许可准备、Linux check/build及导出均成功。实际下载ZIP和tar摘要校验后，在VM1独立UID1003安装该完整包，真实断网重新通过四条核心迁移流程：注册/退出/重新登录及共享登录、手工菜谱、周三Dinner和按份数生成购物清单、两窗无刷新双向同步（1641 / 768 ms）。关闭所有窗口重开后数据保留。12次动作调用、动作跨窗同步（1288 / 53 ms）、5个规划用例和音频解码通过。[完整成品证据](codex-evidence/ci-fbb8445-acceptance.json)。
 
-修复源码 7f5ab54 已推送，[CI 47272489117](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47272489117) 全部通过。实际下载完整包通过独立账号断网安装复验：双向同步 1542 / 767 ms、12 次原生动作及跨窗同步 1203 / 62 ms、5 个规划用例、音频解码和关闭重开持久化均通过。[成品证据](codex-evidence/ci-7f5ab54-acceptance.json)。本次临时 HOME、测试进程和 nft 规则已清理，正常 Misaka 会话保留。
+- 文件：norish-dopame-linux-x64.tar.gz，529085442 bytes。
+- SHA256：9f46b0d5078ccca0d68ed11018a94f49f146de05a877f3729f0285bece7ab9e3。
+- BUILD_ID：NjZ4sBYWSY99Y759wYTnk。
+- artifact：15828969827；源码fbb84456125910511490afe9ada2057221e78590。
+- 本机位置：.work/ci-artifact-fbb8445/extracted/。
 
-- 文件：norish-dopame-linux-x64.tar.gz，529075712 bytes。
-- SHA256：7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80。
-- 前端 BUILD_ID：qreIfYKcl_PTYfwhcjto9；GitHub artifact 15811873074。
-- 本机下载位置：.work/ci-artifact-7f5ab54/extracted/。身份见[元数据](codex-linux-artifact.json)。
+身份见[元数据](codex-linux-artifact.json)。Windows仅展开外层ZIP；在Linux保留软链和执行位，将tar根目录内容安装到目标用户~/.local/share/acde/packages/norish-dopame。替换前关闭目标应用并备份旧程序，保留用户数据。包不含模型密钥或测试账号数据；内嵌验收文档属于构建前历史输入，当前完整包验证在外部证据中记录。
 
-归档根目录为 norish-dopame-linux-x64。在 Linux 保留符号链接和执行位，将目录内容装入目标用户 ~/.local/share/acde/packages/norish-dopame。包不含模型密钥或用户数据库。旧 .work/releases/ 和旧 CI 目录不能代替此包。
+新增原生样式恢复适配：仅对未附着的同源Next CSS最多重试两次，保留页面和未保存输入，不刷新或重放业务写入。真实运行时HTTP503夹具的健康、首次失败恢复、永久失败停止三例全部通过；最终完整包连续三次新窗口CSS与导航布局有效。首次完整包验收在认证导航阶段失败，诊断时document.body为空，原断言被诊断异常遮蔽；仅修正测试诊断后，全新隔离数据重跑通过，应用和断言未改。该首次失败原因尚未证明，不能据重跑通过或CSS恢复宣称空白已全部解决。[首次失败](codex-evidence/ci-fbb8445/first-attempt-failure.json)、[样式实现与故障注入](codex-style-recovery.md)。旧7f5ab54偶发空白记录继续保留。
 
-0021 修复份数输入框数值不可见和长表单底部缺少保存入口；3 文件 20 项已有回归、生产构建含类型检查、四文件格式检查通过。VM2 的真实鼠标与虚拟硬件键盘复验通过：创建、排餐、四人份购物、底部保存、双窗口双向同步、关闭主窗口后继续写入，以及关闭全部窗口重开后保留已购和编辑结果。[直接操作证据](codex-evidence/direct-mouse-editor-20261204.json)。该鼠标测试使用 9db59a8 完整包加本地 0021 前端，与此次完整云端包的独立安装证据分开记录。
+最终包实际补入19项精确版本的发布者原许可/署名，378个Node和46个Python包的清单已在安装后复核：409项记录摘要一致，92份Python许可路径存在。原25项中仍有6项全文来源或许可范围未确认，逐项保留；不宣称许可全文齐全或法律审查通过。[来源与缺口](codex-npm-license-supplements.md)、[实际包核对](codex-evidence/ci-fbb8445/licenses.json)。
 
-官方总管声明动作及系统原有规则审批另行通过，纯界面和人工确认弹窗仍未通过；上述导航栏问题已由 0022 通过三场景复验。实际工具及镜像版本见[总管状态](codex-boss-123-status.md)，不宣称 Dopame 1.2.3 稳定镜像已验收。当前包BBC公开网址导入已补测通过，另有一次第二窗口CSS未附着偶发故障；见[最新补测报告](gemini/validation-report.md)。未发布Release。
+UI的0021份数与底部保存、0022导航居中修复保留。真实鼠标闭环、最大化/恢复、30张宽窄明暗截图和BBC在线导入是先前对应包的实测，本次没有重复全部视觉和联网导入验证；参见[鼠标证据](codex-evidence/direct-mouse-editor-20261204.json)、[缩放](codex-evidence/navbar-resize-20261204.json)、[7f5ab54补测](gemini/validation-report.md)。原9503 Vitest、11 Python及全仓检查是历史阶段结果，本次云端执行的是15项适配回归。
+
+真实总管六种声明动作、9次业务调用与系统原有rule33审批在VM3已通过；纯界面look/act仍被系统跨进程页面校验拒绝，人工确认弹窗未验证，没有绕过系统策略或预认定加分。用户要求acdev尽量最新版、Dopame尽量1.2.3稳定版；本次构建与VM1驱动实测1.2.3，新官方VM生命周期使用2.0.7，实际镜像/native acdes/桌面版本分别见[总管状态](codex-boss-123-status.md)，不把工具版本当OS版本。
+
+未创建Release，旧归档不能代替此包。

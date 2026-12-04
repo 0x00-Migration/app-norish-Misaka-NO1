@@ -1,0 +1,23 @@
+{
+  "time": "2026-12-04T10:30:13.306Z",
+  "isolatedTestHome": true,
+  "semanticUiOnly": true,
+  "registered": true,
+  "signedOutAndBackIn": true,
+  "manuallyCreated": true,
+  "plannedDate": "2026-12-02",
+  "slot": "Dinner",
+  "groceriesGenerated": true,
+  "recipeName": "番茄炒蛋（离线验收）1796380181163",
+  "reopenedWithSavedLoginRecipeCalendarAndGroceries": true,
+  "secondWindowSharedLogin": true,
+  "bidirectionalSync": true,
+  "forwardMs": 1641,
+  "reverseMs": 768,
+  "manualReload": false,
+  "debugInjection": false,
+  "externalNetworkBlockedByRunner": true,
+  "installedPackage": true,
+  "packagePath": "/home/norish-ci-accept/acceptance-oa8dVg/data/acde/packages/norish-dopame",
+  "appProjectInLaunch": false
+}

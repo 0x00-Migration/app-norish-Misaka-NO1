@@ -1,0 +1,92 @@
+{
+  "time": "2026-12-04T10:30:35.091Z",
+  "sourceCommit": "fbb84456125910511490afe9ada2057221e78590",
+  "runtime": "1.2.3 headless / software Vulkan",
+  "businessWrites": false,
+  "manualReload": false,
+  "samples": [
+    {
+      "attempt": 1,
+      "elapsedMs": 2,
+      "ready": "complete",
+      "recovery": null,
+      "stylesheetAttached": true,
+      "navbarWidth": 1248,
+      "links": [
+        {
+          "text": "",
+          "width": 120
+        },
+        {
+          "text": "Recipes",
+          "width": 85.4375
+        },
+        {
+          "text": "Groceries",
+          "width": 98.5
+        },
+        {
+          "text": "Calendar",
+          "width": 93.046875
+        }
+      ],
+      "passed": true
+    },
+    {
+      "attempt": 2,
+      "elapsedMs": 2,
+      "ready": "complete",
+      "recovery": null,
+      "stylesheetAttached": true,
+      "navbarWidth": 1248,
+      "links": [
+        {
+          "text": "",
+          "width": 120
+        },
+        {
+          "text": "Recipes",
+          "width": 85.4375
+        },
+        {
+          "text": "Groceries",
+          "width": 98.5
+        },
+        {
+          "text": "Calendar",
+          "width": 93.046875
+        }
+      ],
+      "passed": true
+    },
+    {
+      "attempt": 3,
+      "elapsedMs": 2,
+      "ready": "complete",
+      "recovery": null,
+      "stylesheetAttached": true,
+      "navbarWidth": 1248,
+      "links": [
+        {
+          "text": "",
+          "width": 120
+        },
+        {
+          "text": "Recipes",
+          "width": 85.4375
+        },
+        {
+          "text": "Groceries",
+          "width": 98.5
+        },
+        {
+          "text": "Calendar",
+          "width": 93.046875
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "priorFailureErased": false
+}

@@ -1,5 +1,7 @@
 # 第三方软件与许可
 
+最终包实际补入19项精确版本的发布者原许可/署名，378个Node和46个Python包的清单已在安装后复核：409项记录摘要一致，92份Python许可路径存在。原25项中仍有6项全文来源或许可范围未确认，逐项保留；不宣称许可全文齐全或法律审查通过。[来源与缺口](docs/codex-npm-license-supplements.md)、[实际包核对](docs/codex-evidence/ci-fbb8445/licenses.json)。
+
 本项目将 Norish v0.27.0-beta（提交 0f147fe5cff3b49b763a602da36fcc0d935387e0）移植到 Dopame OS。原项目由 Norish contributors 开发，采用 AGPL-3.0，完整条款保留在根目录 LICENSE；上游固定为只读子模块，对其修改保存在 patches/。原项目地址：https://github.com/norish-recipes/norish 。
 
 构建脚本 `scripts/prepare-notices.mjs` 根据最终运行目录生成 `runtime/notices/dependencies.json`，记录实际分发的 378 个 Node 包、46 个 Python 包、声明许可、许可文件路径及 SHA256。包内各依赖保留原 LICENSE/NOTICE；本清单记录发行物证据，不替代原条款。`scripts/finalize-linux-runtime.mjs` 仅在构建封装阶段将 `postgres`、`initdb`、`valkey-server`、`python3.15`、`obscura`、`obscura-worker` 原生二进制重命名为同目录 `<bin>.bin` 并附 POSIX sh `nix-ld` 兼容启动包装，未改动上游二进制内容与许可证。

@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "fbb84456125910511490afe9ada2057221e78590",
+  "runtime": "1.2.3 headless / software Vulkan",
+  "task": 807572,
+  "passed": false,
+  "stage": "Core workflow, after registration and authentication navigation; exact original assertion was masked by diagnostic failure",
+  "observed": "Diagnostic evaluate found document.body null. Backend had successfully initialized and served authenticated queries. No evidence establishes a backend crash or the same missing-CSS failure.",
+  "diagnosticError": "TypeError: Cannot read properties of null (reading 'innerText')",
+  "subsequentChange": "Only test error diagnostics were guarded and original errors printed; application and assertions were not changed.",
+  "freshIsolatedRerunTask": 808499,
+  "freshIsolatedRerunPassed": true,
+  "rootCauseEstablished": false,
+  "failureErasedByRerun": false,
+  "rawLogPublished": false,
+  "note": "Private raw trace retained in ignored workspace. Do not claim all intermittent blank-window causes resolved from successful rerun or CSS fault injection."
+}
