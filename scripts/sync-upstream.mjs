@@ -21,7 +21,7 @@ for (const name of readdirSync(resolve(root, 'patches')).filter(name => name.end
   if (result.status !== 0) throw new Error(`应用 ${name} 失败，停止同步。`);
   console.log('Applied ' + name);
 }
-for (const name of ['dopame-window.tsx', 'dopame-actions.tsx', 'dopame-kitchen-tools.tsx', 'kitchen-planning.ts']) {
+for (const name of ['dopame-window.tsx', 'native-styles.ts', 'dopame-actions.tsx', 'dopame-kitchen-tools.tsx', 'kitchen-planning.ts']) {
   cpSync(resolve(root, 'src', name), resolve(source, 'apps/web/components', name));
 }
 cpSync(resolve(root, 'src/parser-transport.ts'), resolve(source, 'packages/shared-server/src/parser-transport.ts'));

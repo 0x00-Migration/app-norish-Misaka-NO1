@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type SubmitEvent } from "react";
 import DopameKitchenTools from "./dopame-kitchen-tools";
+import { recoverNativeStylesheets } from "./native-styles";
 
 type OpenApp = (app: string, request: { kind: string }, options: { newWindow: boolean }) => Promise<unknown>;
 
@@ -33,6 +34,11 @@ export default function DopameWindow({ locale }: { locale: string }) {
   const linkId = useId();
   const chinese = locale.startsWith("zh");
   const fixedProbe = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!openApp) return;
+    return recoverNativeStylesheets();
+  }, [openApp]);
 
   useLayoutEffect(() => {
     const probe = fixedProbe.current;

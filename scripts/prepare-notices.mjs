@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,6 +80,27 @@ for (const row of python) {
 copyFileSync(join(runtime, 'obscura/LICENSE'), join(runtime, 'valkey/share/LICENSE-Apache-2.0.txt'));
 copyFileSync(join(runtime, 'obscura/LICENSE'), join(runtime, 'postgres/LICENSE-Apache-2.0.txt'));
 copyFileSync(join(root, 'LICENSE'), join(output, 'LICENSE-Norish'));
+const supplementSources = JSON.parse(readFileSync(join(root, 'third_party/npm-license-supplements.json'), 'utf8'));
+const appliedSupplements = [];
+mkdirSync(join(output, 'npm'), { recursive: true });
+for (const row of supplementSources.supplements) {
+  const item = npm.get(`${row.name}@${row.version}`);
+  if (!item || item.licenseFiles.length || !row.files?.length) continue;
+  if (item.license !== row.declaredLicense) throw new Error('Supplement license declaration changed: ' + row.name);
+  for (const source of row.files) {
+    if (basename(source.file) !== source.file) throw new Error('Invalid supplementary license filename');
+    const file = join(root, 'third_party/licenses/npm', source.file);
+    if (digest(file) !== source.sha256) throw new Error('Supplementary license hash mismatch: ' + source.file);
+    copyFileSync(file, join(output, 'npm', source.file));
+    item.licenseFiles.push({ path: `notices/npm/${source.file}`, sha256: source.sha256 });
+  }
+  // Publisher notices which reference Apache 2.0 must travel with its full text.
+  if (item.license === 'Apache-2.0') {
+    const path = 'valkey/share/LICENSE-Apache-2.0.txt';
+    item.licenseFiles.push({ path, sha256: digest(join(runtime, path)) });
+  }
+  appliedSupplements.push(row);
+}
 const nativeFiles = ['postgres/COPYRIGHT', 'postgres/LICENSE-embedded-postgres.md',
   'postgres/LICENSE-Apache-2.0.txt', 'valkey/share/LICENSE', 'valkey/share/OpenSSL-COPYRIGHT',
   'valkey/share/LICENSE-Apache-2.0.txt', 'python/lib/python3.15/LICENSE.txt', 'obscura/LICENSE',
@@ -93,9 +114,16 @@ const result = {
   nativeLicenseSources: nativeSources.licenses,
   nativeLicenseFiles: nativeFiles.map(path => ({ path, sha256: digest(join(runtime, path)) })),
   npm: [...npm.values()].sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version)), python,
+  npmLicenseSupplements: appliedSupplements,
+  npmUnresolvedLicenseTexts: [...npm.values()].filter(item => !item.licenseFiles.length).map(item => ({
+    name: item.name, version: item.version,
+    reason: supplementSources.supplements.find(row => row.name === item.name && row.version === item.version)?.reason || 'No original license text identified in this distribution.',
+  })),
   note: 'License fields and files are preserved from each distribution or its identified publisher. A null field is not an inferred license. Native version evidence and original license URLs are recorded above.',
 };
 writeFileSync(join(output, 'dependencies.json'), JSON.stringify(result, null, 2));
 console.log(JSON.stringify({ npmPackages: result.npm.length, pythonPackages: python.length,
   npmWithoutDeclaredLicense: result.npm.filter(item => !item.license).map(item => `${item.name}@${item.version}`),
+  npmSupplementedLicenseTexts: appliedSupplements.length,
+  npmWithoutLicenseFiles: result.npmUnresolvedLicenseTexts.map(item => `${item.name}@${item.version}`),
   pythonWithoutLicenseFiles: python.filter(item => !item.licenseFiles.length).map(item => `${item.name}@${item.version}`) }));

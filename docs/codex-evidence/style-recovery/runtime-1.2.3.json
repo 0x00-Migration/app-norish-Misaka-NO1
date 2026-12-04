@@ -1,0 +1,51 @@
+{
+  "time": "2026-12-04T09:40:14.735Z",
+  "realRuntime": true,
+  "realHttp503": true,
+  "pageReloadUsed": false,
+  "cases": [
+    {
+      "mode": "healthy",
+      "state": null,
+      "attached": 1,
+      "height": 64,
+      "draft": "unsaved fixture",
+      "pages": 1,
+      "requests": [
+        ""
+      ],
+      "expectedCssRequests": 1,
+      "passed": true
+    },
+    {
+      "mode": "first-fail",
+      "state": "recovered",
+      "attached": 1,
+      "height": 64,
+      "draft": "unsaved fixture",
+      "pages": 1,
+      "requests": [
+        "",
+        "?norish-style-retry=1796377197763-1"
+      ],
+      "expectedCssRequests": 2,
+      "passed": true
+    },
+    {
+      "mode": "always-fail",
+      "state": "failed",
+      "attached": 0,
+      "height": 22,
+      "draft": "unsaved fixture",
+      "pages": 1,
+      "requests": [
+        "",
+        "?norish-style-retry=1796377205001-1",
+        "?norish-style-retry=1796377208006-2"
+      ],
+      "expectedCssRequests": 3,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

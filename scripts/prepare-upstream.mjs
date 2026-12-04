@@ -23,6 +23,7 @@ for (const patch of readdirSync(resolve(root, 'patches')).filter(name => name.en
   });
 }
 cpSync(resolve(root, 'src/dopame-window.tsx'), resolve(target, 'apps/web/components/dopame-window.tsx'));
+cpSync(resolve(root, 'src/native-styles.ts'), resolve(target, 'apps/web/components/native-styles.ts'));
 cpSync(resolve(root, 'src/dopame-actions.tsx'), resolve(target, 'apps/web/components/dopame-actions.tsx'));
 cpSync(resolve(root, 'src/parser-transport.ts'), resolve(target, 'packages/shared-server/src/parser-transport.ts'));
 cpSync(resolve(root, 'src/use-dopame-actions.ts'), resolve(target, 'packages/shared-react/src/native-actions.ts'));
