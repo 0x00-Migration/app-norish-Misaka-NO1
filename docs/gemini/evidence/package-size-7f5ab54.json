@@ -1,0 +1,734 @@
+{
+  "generatedAt": "2026-12-04T05:53:14.940Z",
+  "repoRoot": "/home/norish-ci-accept/.local/share/acde/packages/norish-dopame/backend",
+  "measurementMethod": "Logical file size (lstatSync().size); symbolic links and Windows junctions are not followed.",
+  "configuredBackendFiles": {
+    "items": [
+      {
+        "path": "runtime/norish",
+        "exists": true,
+        "bytes": 789768224,
+        "files": 47711,
+        "symlinksSkipped": 1157
+      },
+      {
+        "path": "runtime/postgres",
+        "exists": true,
+        "bytes": 124008056,
+        "files": 1025,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/valkey",
+        "exists": true,
+        "bytes": 117136137,
+        "files": 13,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/python",
+        "exists": true,
+        "bytes": 313618625,
+        "files": 8351,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/obscura",
+        "exists": true,
+        "bytes": 163872665,
+        "files": 6,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/media",
+        "exists": true,
+        "bytes": 79864227,
+        "files": 4,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/notices",
+        "exists": true,
+        "bytes": 305170,
+        "files": 10,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/import-services.json",
+        "exists": true,
+        "bytes": 637,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "path": "runtime/target.json",
+        "exists": true,
+        "bytes": 248,
+        "files": 1,
+        "symlinksSkipped": 0
+      }
+    ],
+    "totalBytes": 1588573989
+  },
+  "runtimeTotal": {
+    "bytes": 1588573989,
+    "files": 57122,
+    "dirs": 5027,
+    "symlinksSkipped": 1157,
+    "brokenSymlinksSkipped": 0,
+    "entries": [
+      {
+        "name": "norish",
+        "path": "runtime/norish",
+        "type": "dir",
+        "bytes": 789768224,
+        "files": 47711,
+        "symlinksSkipped": 1157
+      },
+      {
+        "name": "python",
+        "path": "runtime/python",
+        "type": "dir",
+        "bytes": 313618625,
+        "files": 8351,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "obscura",
+        "path": "runtime/obscura",
+        "type": "dir",
+        "bytes": 163872665,
+        "files": 6,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "postgres",
+        "path": "runtime/postgres",
+        "type": "dir",
+        "bytes": 124008056,
+        "files": 1025,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey",
+        "path": "runtime/valkey",
+        "type": "dir",
+        "bytes": 117136137,
+        "files": 13,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "media",
+        "path": "runtime/media",
+        "type": "dir",
+        "bytes": 79864227,
+        "files": 4,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "notices",
+        "path": "runtime/notices",
+        "type": "dir",
+        "bytes": 305170,
+        "files": 10,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "import-services.json",
+        "path": "runtime/import-services.json",
+        "type": "file",
+        "bytes": 637,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "target.json",
+        "path": "runtime/target.json",
+        "type": "file",
+        "bytes": 248,
+        "files": 1,
+        "symlinksSkipped": 0
+      }
+    ],
+    "categories": {
+      "sourceMaps": {
+        "bytes": 166215590,
+        "files": 6839
+      },
+      "typeDefs": {
+        "bytes": 42403654,
+        "files": 11841
+      },
+      "staticLibs": {
+        "bytes": 1876518,
+        "files": 11
+      },
+      "sharedLibs": {
+        "bytes": 280583672,
+        "files": 183
+      },
+      "nativeAddons": {
+        "bytes": 172172976,
+        "files": 10
+      },
+      "fonts": {
+        "bytes": 1558532,
+        "files": 34
+      },
+      "sqlFiles": {
+        "bytes": 807122,
+        "files": 262
+      },
+      "luaScripts": {
+        "bytes": 382169,
+        "files": 273
+      },
+      "markdownDocs": {
+        "bytes": 13532139,
+        "files": 1526
+      },
+      "testFiles": {
+        "bytes": 3712772,
+        "files": 690
+      },
+      "typeScriptSources": {
+        "bytes": 15353042,
+        "files": 2287
+      }
+    },
+    "largestFiles": [
+      {
+        "path": "runtime/norish/node_modules/.bun/@next+swc-linux-x64-gnu@16.4.6/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node",
+        "bytes": 100917352
+      },
+      {
+        "path": "runtime/obscura/obscura.bin",
+        "bytes": 84409432
+      },
+      {
+        "path": "runtime/media/bin/ffmpeg",
+        "bytes": 79826272
+      },
+      {
+        "path": "runtime/obscura/obscura-worker.bin",
+        "bytes": 79449168
+      },
+      {
+        "path": "runtime/python/lib/python3.15/site-packages/curl_cffi/_wrapper.abi3t-x86_64-linux-gnu.so",
+        "bytes": 41098784
+      },
+      {
+        "path": "runtime/norish/node_modules/.bun/@napi-rs+canvas-linux-x64-gnu@1.2.1/node_modules/@napi-rs/canvas-linux-x64-gnu/skia.linux-x64-gnu.node",
+        "bytes": 35780512
+      },
+      {
+        "path": "runtime/python/lib/libpython3.15.so",
+        "bytes": 35467536
+      },
+      {
+        "path": "runtime/python/lib/libpython3.15.so.1.0",
+        "bytes": 35467536
+      },
+      {
+        "path": "runtime/python/bin/python",
+        "bytes": 33871032
+      },
+      {
+        "path": "runtime/python/bin/python3",
+        "bytes": 33871032
+      },
+      {
+        "path": "runtime/python/bin/python3.15.bin",
+        "bytes": 33871032
+      },
+      {
+        "path": "runtime/postgres/lib/libicudata.so",
+        "bytes": 26907568
+      },
+      {
+        "path": "runtime/postgres/lib/libicudata.so.60",
+        "bytes": 26907568
+      },
+      {
+        "path": "runtime/postgres/lib/libicudata.so.60.2",
+        "bytes": 26907568
+      },
+      {
+        "path": "runtime/valkey/bin/valkey-check-aof",
+        "bytes": 24036080
+      }
+    ]
+  },
+  "norishBreakdown": {
+    "entries": [
+      {
+        "name": "node_modules",
+        "path": "runtime/norish/node_modules",
+        "type": "dir",
+        "bytes": 724169827,
+        "files": 42437,
+        "symlinksSkipped": 993
+      },
+      {
+        "name": "apps",
+        "path": "runtime/norish/apps",
+        "type": "dir",
+        "bytes": 43458534,
+        "files": 903,
+        "symlinksSkipped": 22
+      },
+      {
+        "name": "packages",
+        "path": "runtime/norish/packages",
+        "type": "dir",
+        "bytes": 22131086,
+        "files": 4368,
+        "symlinksSkipped": 142
+      },
+      {
+        "name": "package.json",
+        "path": "runtime/norish/package.json",
+        "type": "file",
+        "bytes": 4674,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "pnpm-workspace.yaml",
+        "path": "runtime/norish/pnpm-workspace.yaml",
+        "type": "file",
+        "bytes": 3027,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "compiled-workspace-hooks.mjs",
+        "path": "runtime/norish/compiled-workspace-hooks.mjs",
+        "type": "file",
+        "bytes": 1076,
+        "files": 1,
+        "symlinksSkipped": 0
+      }
+    ],
+    "nextEntries": [
+      {
+        "name": "server",
+        "path": "runtime/norish/apps/web/.next/server",
+        "type": "dir",
+        "bytes": 16314677,
+        "files": 456,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "static",
+        "path": "runtime/norish/apps/web/.next/static",
+        "type": "dir",
+        "bytes": 10493530,
+        "files": 322,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "trace",
+        "path": "runtime/norish/apps/web/.next/trace",
+        "type": "file",
+        "bytes": 7343236,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "next-server.js.nft.json",
+        "path": "runtime/norish/apps/web/.next/next-server.js.nft.json",
+        "type": "file",
+        "bytes": 243334,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "react-loadable-manifest.json",
+        "path": "runtime/norish/apps/web/.next/react-loadable-manifest.json",
+        "type": "file",
+        "bytes": 20955,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "next-minimal-server.js.nft.json",
+        "path": "runtime/norish/apps/web/.next/next-minimal-server.js.nft.json",
+        "type": "file",
+        "bytes": 13568,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "required-server-files.js",
+        "path": "runtime/norish/apps/web/.next/required-server-files.js",
+        "type": "file",
+        "bytes": 11596,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "required-server-files.json",
+        "path": "runtime/norish/apps/web/.next/required-server-files.json",
+        "type": "file",
+        "bytes": 11567,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "routes-manifest.json",
+        "path": "runtime/norish/apps/web/.next/routes-manifest.json",
+        "type": "file",
+        "bytes": 8733,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "prerender-manifest.json",
+        "path": "runtime/norish/apps/web/.next/prerender-manifest.json",
+        "type": "file",
+        "bytes": 4749,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "app-path-routes-manifest.json",
+        "path": "runtime/norish/apps/web/.next/app-path-routes-manifest.json",
+        "type": "file",
+        "bytes": 1903,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "trace-build",
+        "path": "runtime/norish/apps/web/.next/trace-build",
+        "type": "file",
+        "bytes": 1355,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "images-manifest.json",
+        "path": "runtime/norish/apps/web/.next/images-manifest.json",
+        "type": "file",
+        "bytes": 1192,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "build-manifest.json",
+        "path": "runtime/norish/apps/web/.next/build-manifest.json",
+        "type": "file",
+        "bytes": 511,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "export-marker.json",
+        "path": "runtime/norish/apps/web/.next/export-marker.json",
+        "type": "file",
+        "bytes": 111,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "BUILD_ID",
+        "path": "runtime/norish/apps/web/.next/BUILD_ID",
+        "type": "file",
+        "bytes": 21,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "package.json",
+        "path": "runtime/norish/apps/web/.next/package.json",
+        "type": "file",
+        "bytes": 20,
+        "files": 1,
+        "symlinksSkipped": 0
+      }
+    ],
+    "topBunPackages": [
+      {
+        "name": "next@16.4.6+2dd3b6066f61492e",
+        "path": "runtime/norish/node_modules/.bun/next@16.4.6+2dd3b6066f61492e",
+        "type": "dir",
+        "bytes": 192293410,
+        "files": 8711,
+        "symlinksSkipped": 15
+      },
+      {
+        "name": "@next+swc-linux-x64-gnu@16.4.6",
+        "path": "runtime/norish/node_modules/.bun/@next+swc-linux-x64-gnu@16.4.6",
+        "type": "dir",
+        "bytes": 100917895,
+        "files": 3,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "pdfjs-dist@6.5.438",
+        "path": "runtime/norish/node_modules/.bun/pdfjs-dist@6.5.438",
+        "type": "dir",
+        "bytes": 37616588,
+        "files": 570,
+        "symlinksSkipped": 1
+      },
+      {
+        "name": "@napi-rs+canvas-linux-x64-gnu@1.2.1",
+        "path": "runtime/norish/node_modules/.bun/@napi-rs+canvas-linux-x64-gnu@1.2.1",
+        "type": "dir",
+        "bytes": 35875603,
+        "files": 4,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "typescript@6.0.3",
+        "path": "runtime/norish/node_modules/.bun/typescript@6.0.3",
+        "type": "dir",
+        "bytes": 24346827,
+        "files": 140,
+        "symlinksSkipped": 2
+      },
+      {
+        "name": "openai@7.60.0+6bacdecf6b5bfa4c",
+        "path": "runtime/norish/node_modules/.bun/openai@7.60.0+6bacdecf6b5bfa4c",
+        "type": "dir",
+        "bytes": 24137609,
+        "files": 4107,
+        "symlinksSkipped": 3
+      },
+      {
+        "name": "@rolldown+binding-linux-x64-gnu@1.3.4",
+        "path": "runtime/norish/node_modules/.bun/@rolldown+binding-linux-x64-gnu@1.3.4",
+        "type": "dir",
+        "bytes": 22310704,
+        "files": 3,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "@img+sharp-libvips-linux-x64@1.3.5",
+        "path": "runtime/norish/node_modules/.bun/@img+sharp-libvips-linux-x64@1.3.5",
+        "type": "dir",
+        "bytes": 18903077,
+        "files": 6,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "playwright-core@1.65.2",
+        "path": "runtime/norish/node_modules/.bun/playwright-core@1.65.2",
+        "type": "dir",
+        "bytes": 13973206,
+        "files": 116,
+        "symlinksSkipped": 1
+      },
+      {
+        "name": "@esbuild+linux-x64@0.28.2",
+        "path": "runtime/norish/node_modules/.bun/@esbuild+linux-x64@0.28.2",
+        "type": "dir",
+        "bytes": 11428465,
+        "files": 3,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "date-fns@4.4.0",
+        "path": "runtime/norish/node_modules/.bun/date-fns@4.4.0",
+        "type": "dir",
+        "bytes": 10902084,
+        "files": 5136,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "drizzle-orm@0.45.4+7baceb739d642164",
+        "path": "runtime/norish/node_modules/.bun/drizzle-orm@0.45.4+7baceb739d642164",
+        "type": "dir",
+        "bytes": 10517974,
+        "files": 2690,
+        "symlinksSkipped": 3
+      },
+      {
+        "name": "@esbuild+linux-x64@0.25.12",
+        "path": "runtime/norish/node_modules/.bun/@esbuild+linux-x64@0.25.12",
+        "type": "dir",
+        "bytes": 10359450,
+        "files": 3,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "ai-sdk-ollama@4.6.5+2d7bc77733b47c68",
+        "path": "runtime/norish/node_modules/.bun/ai-sdk-ollama@4.6.5+2d7bc77733b47c68",
+        "type": "dir",
+        "bytes": 10309742,
+        "files": 78,
+        "symlinksSkipped": 6
+      },
+      {
+        "name": "drizzle-kit@0.31.11",
+        "path": "runtime/norish/node_modules/.bun/drizzle-kit@0.31.11",
+        "type": "dir",
+        "bytes": 10267562,
+        "files": 13,
+        "symlinksSkipped": 7
+      }
+    ]
+  },
+  "postgresBreakdown": {
+    "entries": [
+      {
+        "name": "lib",
+        "path": "runtime/postgres/lib",
+        "type": "dir",
+        "bytes": 111942356,
+        "files": 137,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "bin",
+        "path": "runtime/postgres/bin",
+        "type": "dir",
+        "bytes": 9806276,
+        "files": 5,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "share",
+        "path": "runtime/postgres/share",
+        "type": "dir",
+        "bytes": 2244734,
+        "files": 879,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "LICENSE-Apache-2.0.txt",
+        "path": "runtime/postgres/LICENSE-Apache-2.0.txt",
+        "type": "file",
+        "bytes": 11324,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "COPYRIGHT",
+        "path": "runtime/postgres/COPYRIGHT",
+        "type": "file",
+        "bytes": 1198,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "pg-symlinks.json",
+        "path": "runtime/postgres/pg-symlinks.json",
+        "type": "file",
+        "bytes": 1100,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "LICENSE-embedded-postgres.md",
+        "path": "runtime/postgres/LICENSE-embedded-postgres.md",
+        "type": "file",
+        "bytes": 1068,
+        "files": 1,
+        "symlinksSkipped": 0
+      }
+    ],
+    "materializedSymlinks": {
+      "entries": 14,
+      "materializedFiles": 14,
+      "duplicateBytes": 65292384
+    }
+  },
+  "valkeyBreakdown": {
+    "entries": [
+      {
+        "name": "bin",
+        "path": "runtime/valkey/bin",
+        "type": "dir",
+        "bytes": 111993011,
+        "files": 8,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "lib",
+        "path": "runtime/valkey/lib",
+        "type": "dir",
+        "bytes": 5127688,
+        "files": 2,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "share",
+        "path": "runtime/valkey/share",
+        "type": "dir",
+        "bytes": 15438,
+        "files": 3,
+        "symlinksSkipped": 0
+      }
+    ],
+    "binEntries": [
+      {
+        "name": "valkey-check-aof",
+        "path": "runtime/valkey/bin/valkey-check-aof",
+        "type": "file",
+        "bytes": 24036080,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-check-rdb",
+        "path": "runtime/valkey/bin/valkey-check-rdb",
+        "type": "file",
+        "bytes": 24036080,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-sentinel",
+        "path": "runtime/valkey/bin/valkey-sentinel",
+        "type": "file",
+        "bytes": 24036080,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-server.bin",
+        "path": "runtime/valkey/bin/valkey-server.bin",
+        "type": "file",
+        "bytes": 24036080,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-cli",
+        "path": "runtime/valkey/bin/valkey-cli",
+        "type": "file",
+        "bytes": 8282688,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-benchmark",
+        "path": "runtime/valkey/bin/valkey-benchmark",
+        "type": "file",
+        "bytes": 7563704,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-benchmark-dataset.h",
+        "path": "runtime/valkey/bin/valkey-benchmark-dataset.h",
+        "type": "file",
+        "bytes": 1705,
+        "files": 1,
+        "symlinksSkipped": 0
+      },
+      {
+        "name": "valkey-server",
+        "path": "runtime/valkey/bin/valkey-server",
+        "type": "file",
+        "bytes": 594,
+        "files": 1,
+        "symlinksSkipped": 0
+      }
+    ]
+  },
+  "acdeBuildDir": null
+}

@@ -16,3 +16,5 @@
 PostgreSQL 发行物附带的共享库已通过导出版本符号或 ELF 内版本字符串核对：OpenSSL 1.1.1、ICU 60.2、libxml2 2.9.4、libxslt 1.1.29、zlib 1.2.11、xz/liblzma 5.2.2、OSSP uuid 1.6.2。对应版权原文及来源存于 third_party/licenses/、third_party/native-licenses.json，构建时校验并复制到 runtime/notices/native/。Python 发行物遗漏的 jstyleson 0.0.2 MIT 原文也从发布者项目补齐。
 
 计时器 WAV 由固定上游 timer-done.mp3 转换，保留原项目许可，转换指令与摘要见 src/assets/README.md。构建导出仅包含明确配置的运行目录，不分发下载缓存、测试账号数据、失败日志或构建工具缓存。
+
+2026-12-04补充核对：最新7f5ab54完整包中记录的386项摘要一致，92份Python许可路径存在。25个Node发行包自身顶层没有匹配LICENSE/NOTICE文本，不能据声明字段认定全文已齐备；精确包名与版本见[服务与许可复核](docs/gemini/service-inventory.md)。此为本轮识别的分发清单缺口，未伪造或用通用模板补齐署名。

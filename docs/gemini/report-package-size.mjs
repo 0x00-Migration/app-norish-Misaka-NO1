@@ -241,7 +241,11 @@ const postgresEntries = listImmediateChildren(join(runtimeDir, 'postgres'));
 const valkeyEntries = listImmediateChildren(join(runtimeDir, 'valkey'));
 const valkeyBinEntries = listImmediateChildren(join(runtimeDir, 'valkey/bin'));
 
-const configuredBackendFiles = ['runtime/norish', 'runtime/postgres', 'runtime/valkey', 'runtime/target.json'];
+// Keep this inventory aligned with acde.config.jsonc backend.files. --root can
+// point at an installed package's backend directory; never measure user data.
+const configuredBackendFiles = ['runtime/norish', 'runtime/postgres', 'runtime/valkey',
+  'runtime/python', 'runtime/obscura', 'runtime/media', 'runtime/notices',
+  'runtime/import-services.json', 'runtime/target.json'];
 const configuredBackendStats = configuredBackendFiles.map((rel) => {
   const scanned = scanPath(join(repoRoot, rel));
   return { path: rel, exists: scanned.exists, bytes: scanned.bytes, files: scanned.files, symlinksSkipped: scanned.symlinksSkipped };

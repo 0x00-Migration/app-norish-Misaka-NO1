@@ -1,5 +1,7 @@
 # Dopame OS 移植验证记录
 
+本轮原 Gemini 分工已由 Codex接手，四项文档与实际包审计完成，最新包30图逐图核查和BBC在线导入通过；追加动作跨窗阶段发现一次CSS未附着空白，后续三次探针正常但该偶发故障未解决。另有25个Node依赖自身顶层未匹配许可文本，清单核对不能写成许可全文齐全。[最新补测报告](gemini/validation-report.md)。
+
 0022 将导航栏改为左右边界居中，修复最大化后恢复普通窗口时 Logo 被裁切的问题。局部候选在菜谱库、购物页和滚动后的长详情页三个实际鼠标场景中通过；生产构建含类型检查、格式检查和云端 CI 均通过。[缩放复验证据](codex-evidence/navbar-resize-20261204.json)。上述三场景使用 9db59a8 全包加本地 0021+0022 前端。随后 VM2 安装同一已核验完整云端包，真实鼠标再次确认最大化/恢复不裁切、导航可用，登录、3 条菜谱和已购的 4 eggs 保留；证据包含两个阶段。完整包的独立断网回归另见[成品证据](codex-evidence/ci-7f5ab54-acceptance.json)。
 
 > 2026-12-04 最新进展：0021 编辑器修复 7f5ab54 已推送，CI 47272489117 成功，实际云端包独立断网安装复验通过。真实鼠标闭环通过；官方总管纯界面限制仍存在，导航栏缩放错位已通过三场景修复复验。[最新构建状态](codex-build-status.md)、[成品证据](codex-evidence/ci-7f5ab54-acceptance.json)。
@@ -58,7 +60,7 @@ Codex 在独立账号和目录，保持 **1.2.3 runtime** 不变，明确加载�
 
 保留原版 PostgreSQL、Valkey、队列与实时服务，均使用私有 Unix socket。NixOS 兼容分支使用 nix-ld 和持久化目录回退；1.2.3 直接路径已复验，未为新版实验升级正式 SDK 或运行时。
 
-随包提供 Python 3.15、Obscura 与 FFmpeg 7.0.2-static，来源和许可证见 README、THIRD_PARTY_NOTICES 及 runtime/notices。计时器采用由原音效转换的 PCM WAV；视频播放仍依赖目标系统解码器。BBC Good Food（1.2.3）和 Allrecipes（26.11）导入曾成功，但本轮新后端的在线导入尚未重跑，不能套用旧包结果。
+随包提供 Python 3.15、Obscura 与 FFmpeg 7.0.2-static，来源和许可证见 README、THIRD_PARTY_NOTICES 及 runtime/notices。计时器采用由原音效转换的 PCM WAV；视频播放仍依赖目标系统解码器。BBC Good Food（1.2.3）和 Allrecipes（26.11）导入曾成功，后续已在7f5ab54实际完整包通过BBC公开网址导入，见本页最新补测报告；未扩展为任意网站均通过。
 
 本阶段 a8a6a52 的云端 CI、下载摘要和独立断网安装复验均已通过；未发布 Release。最新归档身份和实际覆盖范围见[构建状态](codex-build-status.md)，旧本地归档仍保留历史身份。
 

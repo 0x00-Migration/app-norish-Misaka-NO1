@@ -1,47 +1,33 @@
-# Norish 迁移阶段性验收报告（P0 诊断 + P1 前置与阻塞汇总）
+# 原 Gemini 工作接手结果（2026-12-04）
 
-- **评估时间**：2026-12-03T09:29:00+08:00
-- **测试环境**：Dopame OS QEMU 虚拟机（`acdevd 0.5.0`、`acdev 1.2.3` guest `/opt/acdev/guest-cli-matched.sh`）与 Windows 宿主机（`E:\project\OS比赛\app-norish-Misaka-NO1`）
-- **总体结论**：
-  - **P0（双窗口变白 & `accept-sync.mjs` 失败诊断）**：**已完成**。已精确定位根因并给出可通过 `git apply --check` 的最小候选补丁。
-  - **P1（核心 4 流程端到端全量验收）**：**部分通过，其余被同一产品缺陷阻塞（`BLOCKED`）**。非页面跳转类基础设施项（纯 Unix socket、末窗口退出清理、重启保留、Valkey 单测、`/` 双窗口共享登录、`winA -> winB` SSE 无刷新同步 `129 ms`/`107 ms`）均已实测通过；跨页客户端路由跳转后的完整流程（注册重登、离线新建、排餐、可视 `B -> A` 点击同步）需待 Codex 修复 `<ViewTransition>` 并同步 VM 后复测。
+Codex 直接执行原分工的报告、许可来源、可访问名称复审、包体分析和补测；没有启动 Gemini。四项文档交付与最新包补测已完成，发现的问题如实保留，不能把交付完成写成应用全部测试通过。
 
----
+## 对象与结果
 
-## 1. 已实测通过项（PASS）
+对象为实际云端完整包源码 7f5ab54、CI47272489117、artifact15811873074，529075712bytes，SHA256 7a8fa46d0dc724584c7b52d2176f77cf39b5590d86335e5652af5c0597db0e80，前端qreIfYKcl_PTYfwhcjto9。未重建或更改该程序包。VM1独立norish-ci-accept（1003），CLI/SDK/runtime1.2.3，headless软件Vulkan；doctor无错误，3项警告为无宿主显示、软件GPU、未安装全局agent skill。这个工具组合不等于已核实Dopame1.2.3稳定镜像。
 
-| 核查项 | 执行命令 / 脚本 | 实测结果 | 证据 |
-|---|---|---|---|
-| Valkey Socket 单元测试 | `node --test scripts/valkey-socket.test.mjs` | `4/4` 用例全部通过 | 本次终端输出（`pass 4, fail 0`） |
-| PostgreSQL / Valkey 纯 Unix Socket 校验 | VM `ss -tlnp` + `ls -la /run/user/1000/acde/*/norish/` + `ps -ef` | 无 `5432` / `6379` TCP 监听；仅存 `80.sock`、`.s.PGSQL.5432`、`v.sock`；PostgreSQL `-c listen_addresses=`，Valkey `unixsocket:...v.sock` | VM 实测日志 |
-| 末窗口关闭服务完全退出与重开保留 | 关闭全部 Norish 窗口等待 4s 后 `ps -ef` + `acdev open norish` | 后端 `server.js`、`postgres`、`valkey-server` 与 socket 目录全部退出清理；重开后 `Misaka` 登录态与 `"番茄炒蛋"` 数据完整保留 | VM 实测日志 |
-| 双窗口 `/` 共享登录会话 | 点击 `Open another window` 并验证 `w10` / `w11` | 新窗口无需重新登录即进入 `/` 并显示 `Misaka`、`Today` 与菜谱库 | [two-window-shared-session.png](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/evidence/p1-pre-fix/two-window-shared-session.png) |
-| 对照验证：禁用 `startViewTransition` 后跳转可见 | [verify-vt-hypothesis.mjs](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/scripts/verify-vt-hypothesis.mjs) | `winA` 从 `/` 点击 `<Link>` 至 `/groceries` 后 `opacity: "1"`、`pointerEvents: "auto"`，无 `[transparent]` | [01-winA-groceries-visible.png](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/evidence/p0-sync-verify/01-winA-groceries-visible.png) |
-| 对照验证：双窗口购物清单实时同步（A → B 无刷新） | [verify-vt-hypothesis.mjs](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/scripts/verify-vt-hypothesis.mjs) | `winA` 勾选 `"个 鸡蛋"` 后 `winB` 于 `129 ms` 自动变为 `Unsorted 1 item` + `1 done`；展开取消勾选后于 `107 ms` 还原 `Unsorted 2 items` | [03-winA-after-check.png](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/evidence/p0-sync-verify/03-winA-after-check.png)、[winB-inspect-after-check.txt](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/evidence/p0-sync-verify/winB-inspect-after-check.txt)、[winB-inspect-after-uncheck.txt](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/evidence/p0-sync-verify/winB-inspect-after-uncheck.txt) |
-| VM `acdev check --platform linux` | `/opt/acdev/guest-cli-matched.sh check --platform linux` | 退出码 `0`（`ok: norish-dopame, app`、`every required capability is there`） | VM 实测输出 |
+| 工作 | 本轮结果与证据 |
+|---|---|
+| README与审核操作清单 | 已重写[草稿](README-draft.md)和[清单](acceptance-checklist.md)，删除早期“功能未随包/动作待开发/未授权推送”等过时状态 |
+| 服务与许可来源 | 已重写[清单](service-inventory.md)，实际378个Node、46个Python依赖，386份记录摘要一致，92份Python许可文件存在；发现25个Node包自身顶层缺许可文本匹配，名单完整保留 |
+| 可访问名称复审 | [报告](accessibility-review.md)逐项核对原R/C/G/N/L问题与0004/0008补丁；核心名称修复已确认，部分通用英文名称仍未国际化，不宣称所有语言读屏认证 |
+| 包体分析 | [报告](package-size-review.md)及只读脚本已补齐全部9项backend.files；实际runtime逻辑大小1588573989bytes（1514.98MiB），跳过1157软链，没有删除程序文件 |
+| 本轮断网核心/音频/动作/规划 | 核心新账号全流程及1553/769ms双向同步、音频、12次动作和5例规划通过；[本轮原始证据](evidence/retest-7f5ab54/) |
+| 追加动作跨窗同步 | 新第二窗口等待Groceries超时，CSS未附着；本轮该项失败。早先完整包通过的1203/62ms仍是原阶段结果，不能移作本轮通过 |
+| 最新包30场景UI | 健康首窗口采集30图，1100×640/480×640，light/dark，逐图核对，无横向溢出/空白；额外全尺寸核对窄屏验证和深色规划结果。[审计](evidence/retest-7f5ab54/codex-ui-audit.json)、[核查与清理](evidence/retest-7f5ab54/review-and-cleanup.json) |
+| 最新包在线导入 | 用语义定位在搜索框提交BBC scrambled eggs网址一次；菜谱库出现后打开详情，h1和Ingredients可见；没有HTTP/数据库写入注入或原生业务动作替代。[证据](evidence/retest-7f5ab54/online-import-7f5ab54.json) |
+| 后续三窗口探针 | 连续3次新窗均CSS已附着、导航矩形有效，不刷新/不写业务数据；不能抹掉前次失败。[记录](evidence/retest-7f5ab54/window-styles-probe-7f5ab54.json) |
 
----
+原完整9503 Vitest、11 Python、全仓lint/typecheck/i18n属于先前阶段，本轮没有重跑；本轮也不冒充由外部Gemini独立执行。
 
-## 2. 失败 / 阻塞项与精确原因（FAIL / BLOCKED）
+## 新发现和接续建议
 
-1. **宿主机 `acdev check --platform linux`（`FAIL`，`EXIT=1`）**：
-   - `ok: linux (session, desktop, standalone): every required capability is there` 通过，但随后报错缺少 `runtime/python`、`runtime/obscura`、`runtime/import-services.json`（对应 Codex 新加的 `0009-bundled-import-services.patch` 配置在宿主机尚未生成对应 `runtime/` 产物）。
-2. **所有依赖未打补丁版本客户端 SPA 跳转的核心界面流程（`BLOCKED`）**：
-   - **受影响流程**：
-     - 流程 1（注册新账号 / 退出 / 重新登录并跳回 `/`）
-     - 流程 2（从 `/` 点击新建菜谱进入 `/recipes/new`、断网保存与详情核对）
-     - 流程 3（从 `/` 点击 `Calendar` 进入 `/calendar` 排入周三 `Dinner` 并生成清单）
-     - 流程 4（第二窗口点击 `Groceries` 后的可见 UI 双向点击 `B → A`）
-   - **阻塞原因**：详述于 [two-window-diagnosis.md](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/two-window-diagnosis.md)。`PageTransition` 使用 React 19 `<ViewTransition>`，导致任何客户端 `<Link>` 跳转在 `acde-runtime 1.2.3` 中把 `<html>` 锁死为 `opacity: 0; pointer-events: none`（`[transparent]`）。
-3. **测试脚本与平台工具附带发现**：
-   - `.work/accept-sync.mjs` 需同步调整驱动引入路径、使用实际复选框名 `'个 鸡蛋'`，并在取消勾选前展开 `'1 done'`。
-   - `acdev 1.2.3` 的多窗口 `#` web 选择器在 `eval` / `Window.evaluate()` / `Window.reload()` 上存在 `norish#N` 与 `norish#<id>` 校验不一致现象，自动化脚本应避免对第二窗口调用 `Window.reload()`/`Window.evaluate()`。
+[空白故障](evidence/retest-blank-window-7f5ab54.json)：追加动作同步创建的新窗DOM complete、存在完整页面及导航，但CSS link.sheet=false，导航矩形全零，恢复/缩放不恢复。正常窗同一CSS已附着；两个窗口直接只读请求相同CSS均200、text/css、429951字符；根节点无opacity:0。更像原生资源加载/布局问题，但尚不能证明系统根因；不是原ViewTransition隐藏故障，也不能仅靠刷新把同步记为通过。复现脚本[probe-window-styles.mjs](scripts/probe-window-styles.mjs)只开关专用测试窗口并读取布局。下次重点采集该CSS第一次加载的运行时网络/渲染日志，避免凭后续请求成功推断首次也成功。
 
----
+25个依赖顶层许可文本缺口应按精确版本和发布者来源逐一核对署名及父发行物覆盖；当前只完成库存/摘要审计，未用通用MIT模板假补。所有原分发许可声明与已有全文保留，不作法律通过结论。
 
-## 3. 移交 Codex 的待办与恢复计划
+官方总管纯UI仍因跨进程页面核验失败未通过；VM3六种声明动作9次真实业务调用和原规则审批已通过，和本轮页面检查分别记载。人工确认弹窗未验证，未改系统审批策略。[总管状态](../codex-boss-123-status.md)。
 
-1. 请 Codex 审阅 [two-window-diagnosis.md](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/two-window-diagnosis.md) 并将 [candidate-0005-disable-view-transition.patch](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/candidate-0005-disable-view-transition.patch) 正式合入 `patches/0011-disable-view-transition.patch`（注意 `patches/` 当前已有 `0001`～`0010`）。
-2. 同步构建宿主机 `runtime/`（含 `0009` 产物使 `acdev check --platform linux` 通过）并重新部署至 VM `/opt/acdev/norish`。
-3. 同步更新 `.work/accept-sync.mjs`（驱动路径、`'个 鸡蛋'`、展开 `'1 done'`）。
-4. Codex 完成上述步骤后通知恢复，Gemini 将在 VM 中执行完整无注入脚本的流程 1～4 端到端闭环验收并更新本报告与 [acceptance-checklist.md](file:///E:/project/OS%E6%AF%94%E8%B5%9B/app-norish-Misaka-NO1/docs/gemini/acceptance-checklist.md)。
+## 环境释放
+
+只占用VM1专用账号，未操作VM2/VM3或正常Misaka数据。测试会话755497已停止，账号1003本轮产生的后台服务已正常终止；本次临时HOME acceptance-sGru90经核对绝对路径后移除。nft表为空，无测试进程，正常Misaka106685/106687保留。截图、导入、故障及清理证据已保存。未发布Release。

@@ -21,3 +21,21 @@ docs/gemini/evidence/*
 !docs/gemini/evidence/ui-audit-1.2.3.json
 !docs/gemini/evidence/ui-1.2.3/
 !docs/gemini/evidence/ui-1.2.3/*.png
+
+# Reviewed takeover evidence from the downloaded 7f5ab54 package only.
+!docs/gemini/evidence/package-size-7f5ab54.json
+!docs/gemini/evidence/licenses-7f5ab54.json
+!docs/gemini/evidence/retest-blank-window-7f5ab54.json
+!docs/gemini/evidence/retest-7f5ab54/
+docs/gemini/evidence/retest-7f5ab54/*
+!docs/gemini/evidence/retest-7f5ab54/codex-ui-audit.json
+!docs/gemini/evidence/retest-7f5ab54/codex-installed-core.json
+!docs/gemini/evidence/retest-7f5ab54/codex-offline-core.json
+!docs/gemini/evidence/retest-7f5ab54/codex-media-decode.json
+!docs/gemini/evidence/retest-7f5ab54/installed-codex-actions.json
+!docs/gemini/evidence/retest-7f5ab54/installed-codex-kitchen-tools.json
+!docs/gemini/evidence/retest-7f5ab54/online-import-7f5ab54.json
+!docs/gemini/evidence/retest-7f5ab54/window-styles-probe-7f5ab54.json
+!docs/gemini/evidence/retest-7f5ab54/review-and-cleanup.json
+!docs/gemini/evidence/retest-7f5ab54/ui/
+!docs/gemini/evidence/retest-7f5ab54/ui/*.png

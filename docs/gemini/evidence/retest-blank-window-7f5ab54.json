@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "7f5ab540597fc891b51ad9f76df0ece4b8ff3cee",
+  "frontendBuildId": "qreIfYKcl_PTYfwhcjto9",
+  "environment": "VM1, installed CI package, dedicated norish-ci-accept, matched CLI/SDK/runtime 1.2.3, headless software rendering",
+  "attempt": "Extended installed acceptance before the 30-scene audit",
+  "corePassedFirst": true,
+  "coreSyncMs": [1553, 769],
+  "nativeCallsBeforeFailure": 12,
+  "planningCasesBeforeFailure": 5,
+  "failure": "New secondary window(id 1048582) had no visible Groceries link after 20000 ms during the additional native-action synchronization phase.",
+  "observations": {
+    "newWindowDomReadyState": "complete",
+    "newWindowContainedNavbarAndLibraryHtml": true,
+    "newWindowNavigationRectsAllZero": true,
+    "newWindowCssLinkSheetAttached": false,
+    "normalWindowSameCssLinkSheetAttached": true,
+    "sameOriginCssReadInBothWindows": { "status": 200, "contentType": "text/css; charset=UTF-8", "characters": 429951 },
+    "rootOpacityZeroFound": false,
+    "fillRestoreAndResizeRecoveredWindow": false,
+    "noConsoleEntriesReportedByCli": true
+  },
+  "interpretation": "Observed stylesheet attachment/layout failure in one secondary window. The resource was available from the backend; a runtime loading/layout issue is suspected but not proven. Not the prior ViewTransition opacity failure.",
+  "resolved": false,
+  "manualReloadUsedToClaimSynchronization": false,
+  "scope": "Keep this intermittent failure alongside previous successful native synchronization tests. A later audit of the healthy first window does not erase it."
+}

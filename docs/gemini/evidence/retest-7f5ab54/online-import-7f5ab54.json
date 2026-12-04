@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-04T06:19:25.671Z",
+  "sourceCommit": "7f5ab540597fc891b51ad9f76df0ece4b8ff3cee",
+  "url": "https://www.bbcgoodfood.com/recipes/perfect-scrambled-eggs-recipe",
+  "semanticUi": true,
+  "externalNetworkEnabled": true,
+  "businessActionsCalled": false,
+  "pageWritesInjected": false,
+  "importSubmittedOnce": true,
+  "passed": true,
+  "detail": {
+    "path": "/recipes/2adab7bb-7b6d-48eb-a502-7ea3b4321d0f",
+    "title": "Perfect scrambled eggs recipe"
+  }
+}
