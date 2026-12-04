@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-04T20:07:52.838Z",
+  "passed": true,
+  "actualBossAcceptance": false,
+  "manualReload": false,
+  "states": [
+    {
+      "isDone": true,
+      "elapsedMs": 1207
+    },
+    {
+      "isDone": false,
+      "elapsedMs": 46
+    }
+  ]
+}

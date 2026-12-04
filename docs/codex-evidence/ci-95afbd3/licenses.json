@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-04T20:06:19.723Z",
+  "sourceCommit": "95afbd38a2a2bf84cdbd303f30ae1970b63db2b8",
+  "archiveSha256": "c0124de54ba8112bd979c544c17adc698b1383c1d8d0ef1572b6dd9e6f7cb3a1",
+  "frontendBuildId": "kzOCMqXmqye609BCVk_Y8",
+  "method": "Read-only installed inventory: verify recorded hashes; check Python license paths for existence.",
+  "supplementedPackages": 13,
+  "unresolvedLicenseTexts": [],
+  "npmPackages": 277,
+  "pythonPackages": 46,
+  "nativeComponents": 8,
+  "hashedFiles": 415,
+  "pythonLicenseFiles": 92,
+  "npmWithoutDeclaredLicense": [],
+  "npmWithoutLicenseFiles": [],
+  "pythonWithoutLicenseFiles": [],
+  "failures": [],
+  "legalReviewClaimed": false,
+  "passed": true
+}

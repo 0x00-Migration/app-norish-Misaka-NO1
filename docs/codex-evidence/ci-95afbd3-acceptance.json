@@ -1,0 +1,20 @@
+{
+  "installedCorePassed": true,
+  "actionCalls": 12,
+  "planningCases": 6,
+  "audioPassed": true,
+  "actualScreenshotReview": 31,
+  "newWindowsPassed": 3,
+  "npmPackages": 277,
+  "pythonPackages": 46,
+  "licenseHashesChecked": 415,
+  "pythonLicensePathsChecked": 92,
+  "licenseTextsMissing": 0,
+  "realChiefBusinessCalls": 8,
+  "distinctChiefActions": 6,
+  "humanConfirmationVerified": false,
+  "pureChiefUiPassed": false,
+  "firstHistoricalAuthBlankRootCauseEstablished": false,
+  "allIntermittentBlankWindowsResolved": false,
+  "evidenceFolder": "ci-95afbd3"
+}

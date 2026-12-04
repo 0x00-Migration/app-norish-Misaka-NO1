@@ -1,0 +1,8 @@
+12月 05 04:15:35 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000030 request=operate-1 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:15:38 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000031 request=operate-2 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:15:39 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000032 request=operate-3 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:20:54 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000033 request=operate-4 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:20:54 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000034 request=operate-5 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:20:55 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000035 request=operate-6 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:20:58 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000036 request=operate-7 uid=1004 op=app.operate verdict=granted by=rule rule=33
+12月 05 04:20:59 dopame acdes-system-agent[4674]: system_agent::server: audit id=a-2026-12-04-000037 request=operate-8 uid=1004 op=app.operate verdict=granted by=rule rule=33

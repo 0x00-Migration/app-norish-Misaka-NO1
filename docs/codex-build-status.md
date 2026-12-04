@@ -1,21 +1,19 @@
-# 最新构建与验收状态（2026-12-04）
+# 最新构建与验收状态（2026-12-05）
 
-> 2026-12-05 进展：源码阶段 30b7136 与构建修复 0075507 已推送。0075507 的 CI 47382394862 已上传完整制品15865212158，正在下载核验与安装，不能预称已验收。干净生产候选277 Node/46 Python依赖均有许可全文，真实HEIC对照通过，跨日日期输入修复待新包六用例验证。官方ces.8配套策略经用户明确许可已安装，system-agent check通过；新隔离账号模型服务已加密保存并选择deepseek-v4-pro。真实总管两轮纯UI仍失败：最小化restore拒绝；由测试者恢复聚焦后look/look_app仍仅给跨进程占位，无可访问元素。没有更改规则绕过。VM1临时候选/缓存已在保留证据后清理，空余2.9GB，正常Misaka106685/106687保留。03:54:50续办automation norish保持有效。完整进度见repo .work/current-continuation.md及docs/codex-production-adapters.md。 旧阶段结果及原策略描述按其历史范围保留。
+2026-12-05：实际完整成品源码95afbd3，CI47413603795成功；ZIP/tar校验并在VM1/VM3安装。断网核心四流程、12动作、六规划例、音频、三新窗通过；30场景加窄屏日期共31图已核查。277个Node与46个Python依赖无许可全文缺项，415记录摘要及92份Python许可路径通过。真实总管六种声明动作、8次业务调用及系统原有rule33批准通过；纯UI跨进程读取仍失败，人工确认未验证，旧认证空文档根因未证明，未宣称所有要求或加分全部通过。没有启动Gemini。
 
-针对首次认证空文档另做五轮真实退出/登录导航探针，全部通过；遵循上游每10秒登录限制，轮次间隔11秒，未放宽生产限制或重试被拒绝登录。探针样本DOM与CSS均存在，未刷新；首次失败根因仍未证明，不能据此抹掉。[五轮证据](codex-evidence/ci-fbb8445/auth-navigation.json)、[复现脚本](codex-evidence/ci-fbb8445/probe-auth-navigation.mjs)。额外探针临时HOME与进程/nft均已清理，正常会话保留。
+实际应用源码为95afbd38a2a2bf84cdbd303f30ae1970b63db2b8，[完整云端CI](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47413603795)含生产前端和类型检查、15项适配回归、服务/许可准备、Linux check/build、导出与上传，全部成功。后续报告提交不会改变这份实际验收包的源码身份。[归档元数据](codex-linux-artifact.json)、[成品摘要](codex-evidence/ci-95afbd3-acceptance.json)。
 
-源码 fbb8445 的[完整云端构建](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47313441909)通过：生产前端含类型检查、15项适配回归、服务与许可准备、Linux check/build及导出均成功。实际下载ZIP和tar摘要校验后，在VM1独立UID1003安装该完整包，真实断网重新通过四条核心迁移流程：注册/退出/重新登录及共享登录、手工菜谱、周三Dinner和按份数生成购物清单、两窗无刷新双向同步（1641 / 768 ms）。关闭所有窗口重开后数据保留。12次动作调用、动作跨窗同步（1288 / 53 ms）、5个规划用例和音频解码通过。[完整成品证据](codex-evidence/ci-fbb8445-acceptance.json)。
+VM1专用UID1003、CLI/SDK/runtime1.2.3、headless软件Vulkan，在真实阻断该UID外网下完成注册/退出/登录、共享登录、手工菜谱、周三Dinner和按份数生成清单、双窗无刷新同步与关窗重开持久化。同步1571/766ms；12次动作及动作跨窗同步1207/46ms通过。六个厨房规划用例与音频通过。[核心](codex-evidence/ci-95afbd3/codex-installed-core.json)、[规划](codex-evidence/ci-95afbd3/installed-codex-kitchen-tools.json)。
 
-新增原生样式恢复适配：仅对未附着的同源Next CSS最多重试两次，保留页面和未保存输入，不刷新或重放业务写入。真实运行时HTTP503夹具的健康、首次失败恢复、永久失败停止三例全部通过；最终完整包连续三次新窗口CSS与导航布局有效。首次完整包验收在认证导航阶段失败，诊断时document.body为空，原断言被诊断异常遮蔽；仅修正测试诊断后，全新隔离数据重跑通过，应用和断言未改。该首次失败原因尚未证明，不能据重跑通过或CSS恢复宣称空白已全部解决。[首次失败](codex-evidence/ci-fbb8445/first-attempt-failure.json)、[样式实现与故障注入](codex-style-recovery.md)。旧7f5ab54偶发空白记录继续保留。
+原type=date在目标运行时fill后值不变且无input/change事件，onInput修复未生效。改为带格式提示和校验的ISO文本框后，两次不同起始日期及无效日历日期拒绝均实测通过。补充窄屏语义点击未触发生成，滚动露出按钮并核对命中后的实际鼠标点击通过；未修改产品代码或放宽断言掩盖这次探针失败。[诊断与修复](codex-date-input.md)、[窄屏鼠标结果](codex-evidence/ci-95afbd3/date-input-ui.json)。
 
-最终包实际补入19项精确版本的发布者原许可/署名，378个Node和46个Python包的清单已在安装后复核：409项记录摘要一致，92份Python许可路径存在。原25项中仍有6项全文来源或许可范围未确认，逐项保留；不宣称许可全文齐全或法律审查通过。[来源与缺口](codex-npm-license-supplements.md)、[实际包核对](codex-evidence/ci-fbb8445/licenses.json)。
+当前完整包采集30个1100/480像素、明暗主题场景，逐图核查并追加480像素日期表单，共31图，无观察到的空白或横向溢出。三次新窗口CSS已附着、导航几何有效。[视觉核查](codex-evidence/ci-95afbd3/visual-review.json)、[窗口](codex-evidence/ci-95afbd3/window-styles-probe-95afbd3.json)。这不替代所有语言的可访问性认证；BBC联网导入、旧9503 Vitest/11 Python属于原阶段，未在本轮重复。
 
-固定OpenSSL3.0.2发行物被Ubuntu滚动池移除造成CI404，现使用Ubuntu官方20261203T000000Z快照，原版本和SHA256不变，最终完整CI通过。本地Next生产构建曾被内存不足终止，不冒充本地构建成功；云端完整生产构建和类型检查成功。CI宿主缺GStreamer，不能运行原生runtime；实际窗口验收在VM1执行。
+生产排除构建peer、三个独立AGPL运行适配器及精确libvips原始许可使实际库存无缺项。415项摘要一致、92份Python许可路径存在。真实HEIC的PNG像素与原包装器一致，JPEG平均绝对误差1.8814；重复与非法输入、React条件导出通过。[许可](codex-evidence/ci-95afbd3/licenses.json)、[转换](codex-evidence/ci-95afbd3/runtime-adapters.json)。不宣称完成法律审查。
 
-UI的0021份数与底部保存、0022导航居中修复保留。真实鼠标闭环、最大化/恢复、30张宽窄明暗截图和BBC在线导入是先前对应包的实测，本次没有重复全部视觉和联网导入验证；参见[鼠标证据](codex-evidence/direct-mouse-editor-20261204.json)、[缩放](codex-evidence/navbar-resize-20261204.json)、[7f5ab54补测](gemini/validation-report.md)。原9503 Vitest、11 Python及全仓检查是历史阶段结果，本次云端执行的是15项适配回归。
+VM3为原Arch镜像加校验过的20261204官方ISO配套ces.8组件；用户明确许可官方73→77策略升级，system-agent check通过。不是完整NixOS或已认证的Dopame1.2.3镜像。独立UID1004及加密模型服务下，真实总管完成唯一创建两人份番茄200克/鸡蛋2个菜谱、12月9日周三Dinner、四人份400克/4个清单及鸡蛋已购，8次调用覆盖6种声明动作；独立UI读回和8条系统rule33审计吻合。[业务及读回](codex-evidence/ci-95afbd3/chief.json)、[审计](codex-evidence/ci-95afbd3/chief-system-audit.txt)。模型最初把没有应用内审批按钮误说成审批不可用，已据真实系统审计澄清，没有绕过审批。
 
-真实总管六种声明动作、9次业务调用与系统原有rule33审批在VM3已通过；纯界面look/act仍被系统跨进程页面校验拒绝，人工确认弹窗未验证，没有绕过系统策略或预认定加分。用户要求acdev尽量最新版、Dopame尽量1.2.3稳定版；本次构建与VM1驱动实测1.2.3，新官方VM生命周期使用2.0.7，实际镜像/native acdes/桌面版本分别见[总管状态](codex-boss-123-status.md)，不把工具版本当OS版本。
+仍保留边界：同一官方组件组合的总管look/look_app跨进程只返回占位，纯UI失败；人工确认未验证。[复现](codex-native-ui-repro.md)。旧fbb首次认证空文档根因未证明，不能据本轮通过写成所有偶发空白已根治。[历史失败](codex-evidence/ci-fbb8445/first-attempt-failure.json)。
 
-本次测试进程、临时nft表和经核对的临时HOME均已清理，正常Misaka106685/106687保留，VM2/VM3及其用户数据未改。上游gitlink仍为0f147fe5cff3b49b763a602da36fcc0d935387e0，没有启动Gemini。
-
-核心迁移交付四项已在最终完整包通过；上述许可来源缺口与总管加分边界仍需单独处理，不能写成所有要求/加分全部通过。当前实际已验收包源码为fbb8445；后续验收文档提交不会自动改变其身份。未创建Release。
+测试进程和临时nft表已退出；专用验收数据保留供复核。正常Misaka106685/106687、原tester数据和加密钥匙环保留。仅清理已核对完整主机归档可恢复的旧程序备份与传输缓存，未删除用户业务数据；VM2未改，上游gitlink未改，未创建Release。

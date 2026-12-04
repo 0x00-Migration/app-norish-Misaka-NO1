@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-04T10:14:52.528Z",
+  "time": "2026-12-04T20:00:35.258Z",
   "file": "norish-dopame-linux-x64.tar.gz",
-  "bytes": 529085442,
-  "sha256": "9f46b0d5078ccca0d68ed11018a94f49f146de05a877f3729f0285bece7ab9e3",
+  "bytes": 538536355,
+  "sha256": "c0124de54ba8112bd979c544c17adc698b1383c1d8d0ef1572b6dd9e6f7cb3a1",
   "platform": "linux",
   "arch": "x64",
   "version": "0.0.0",
   "upstream": "0f147fe5cff3b49b763a602da36fcc0d935387e0",
-  "frontendBuildId": "NjZ4sBYWSY99Y759wYTnk",
+  "frontendBuildId": "kzOCMqXmqye609BCVk_Y8",
   "entries": [
     "package.json",
     "backend",
@@ -38,63 +38,36 @@
     "docs/gemini/evidence/ui-audit-1.2.3.json",
     "docs/gemini/evidence/ui-1.2.3"
   ],
-  "note": "Downloaded GitHub Actions artifact, SHA256 verified, independently installed and tested offline. Embedded reports are historical build inputs; current acceptance is external and linked in origin.",
-  "origin": {
-    "commit": "fbb84456125910511490afe9ada2057221e78590",
-    "runId": 47313441909,
-    "artifactId": 15828969827,
-    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47313441909",
-    "conclusion": "success",
-    "zipSha256": "4a208a83a39ec17dfb4c3e43d9ce418988c89eb270ccc8fc009e1dc40d914cc4",
-    "archiveSha256": "9f46b0d5078ccca0d68ed11018a94f49f146de05a877f3729f0285bece7ab9e3",
-    "archiveBytes": 529085442,
-    "downloadVerified": true,
-    "installedOfflineAcceptancePassed": true,
-    "coreSyncMs": [
-      1641,
-      768
-    ],
-    "nativeActionCalls": 12,
-    "nativeActionSyncMs": [
-      1288,
-      53
-    ],
-    "planningCases": 5,
-    "audioDecoded": true,
-    "newWindowProbes": 3,
-    "newWindowProbesPassed": true,
-    "stylesheetFaultInjectionPassed": true,
-    "licenseSupplements": 19,
-    "unresolvedLicenseTexts": [
-      "@img/sharp-libvips-linux-x64@1.3.5",
-      "client-only@0.0.1",
-      "drizzle-kit@0.31.11",
-      "heic-convert@2.1.0",
-      "heic-decode@2.1.0",
-      "server-only@0.0.1"
-    ],
-    "cleanup": {
-      "passed": true,
-      "temporaryHomesRemoved": [
-        "/home/norish-ci-accept/acceptance-lnjAAU",
-        "/home/norish-ci-accept/acceptance-oa8dVg"
-      ],
-      "testProcessesRemaining": 0,
-      "temporaryFirewallTablesRemaining": 0,
-      "normalMisakaSessionPreserved": true,
-      "previousProgramBackupPreserved": true,
-      "additionalAuthProbeHomesRemoved": [
-        "/home/norish-ci-accept/acceptance-qxHOto",
-        "/home/norish-ci-accept/acceptance-hWEsM5",
-        "/home/norish-ci-accept/acceptance-4JW65D"
-      ]
-    },
-    "evidenceFolder": "ci-fbb8445",
-    "scope": "Headless installed runtime 1.2.3. Prior real mouse, 30 screenshots and online import retain their original package identities. Not certification of Dopame OS 1.2.3 or all Chief bonus tests.",
-    "firstAttemptFailed": true,
-    "firstAttemptRootCauseEstablished": false,
+  "note": "Local validation candidate; see docs/codex-validation-report.md for passed checks and remaining limitations.",
+  "sourceCommit": "95afbd38a2a2bf84cdbd303f30ae1970b63db2b8",
+  "ciRunId": 47413603795,
+  "ciUrl": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47413603795",
+  "artifactId": 15883433689,
+  "download": {
+    "runId": 47413603795,
+    "artifactId": 15883433689,
+    "sha256": "d003e4986f100627e6e1ef0d3011412a021cd876d049ce2f525fc818b1100837",
+    "bytes": 536048156
+  },
+  "localPath": "E:/project/OS比赛/app-norish-Misaka-NO1/.work/ci-artifact-95afbd3/extracted/norish-dopame-linux-x64.tar.gz",
+  "verification": {
+    "installedCorePassed": true,
+    "actionCalls": 12,
+    "planningCases": 6,
+    "audioPassed": true,
+    "actualScreenshotReview": 31,
+    "newWindowsPassed": 3,
+    "npmPackages": 277,
+    "pythonPackages": 46,
+    "licenseHashesChecked": 415,
+    "pythonLicensePathsChecked": 92,
+    "licenseTextsMissing": 0,
+    "realChiefBusinessCalls": 8,
+    "distinctChiefActions": 6,
+    "humanConfirmationVerified": false,
+    "pureChiefUiPassed": false,
+    "firstHistoricalAuthBlankRootCauseEstablished": false,
     "allIntermittentBlankWindowsResolved": false,
-    "authNavigationCycles": 5,
-    "authNavigationPassed": true
+    "evidenceFolder": "ci-95afbd3"
   }
 }

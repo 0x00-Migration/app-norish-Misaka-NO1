@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "95afbd38a2a2bf84cdbd303f30ae1970b63db2b8",
+  "reviewedBy": "Codex",
+  "actualScreenshotsReviewed": 31,
+  "method": "Five contact sheets covering all thirty scenarios; full-size dark narrow planning, narrow validation and added date input reviewed.",
+  "horizontalOverflow": false,
+  "blankScreenshots": false,
+  "wideAndNarrow": true,
+  "lightAndDark": true,
+  "scope": "Visual inspection and actual UI interactions; no claim of exhaustive accessibility or every feature certification.",
+  "additionalDateProbe": {
+    "firstSemanticClickGeneratedResult": false,
+    "fieldValidityPassed": true,
+    "scrollThenObservedMouseClickPassed": true,
+    "productCodeChangedForThisProbe": false
+  }
+}

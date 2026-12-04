@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-04T20:07:48.500Z",
+  "semanticUiOnly": true,
+  "results": {
+    "burners": "20 minutes elapsed; 33 minutes sequentially. Burner 1 · minute 0–20: Rice Burner 2 · minute 0–8: Eggs Burner 2 · minute 8–13: Vegetables",
+    "prep": "2026-12-04: start preparing Curry (meal 2026-12-06)",
+    "prepBounded": "2026-12-05: start preparing Curry (meal 2026-12-06)",
+    "budget": "Budget: CN¥40.00 Menu A: CN¥42.50 — CN¥2.50 over budget Menu B: CN¥33.00 — CN¥7.00 remaining Menu B saves CN¥9.50.",
+    "people": "Alex (20/20 min): Rice 20 Sam (13/15 min): Eggs 8, Vegetables 5 All tasks assigned.",
+    "peopleCapacity": "Alex (5/5 min): Vegetables 5 Sam (0/5 min): No tasks Unassigned: adjust available time or split these tasks: Rice: 20 min Eggs: 8 min"
+  }
+}
