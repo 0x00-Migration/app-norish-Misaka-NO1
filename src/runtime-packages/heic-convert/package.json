@@ -1,0 +1,8 @@
+{
+  "name": "heic-convert",
+  "version": "2.1.0-dopame.1",
+  "description": "Norish Dopame's HEIF conversion adapter using libheif-js and sharp",
+  "license": "AGPL-3.0-only",
+  "main": "index.cjs",
+  "dependencies": { "libheif-js": "1.23.5", "sharp": "0.35.6" }
+}

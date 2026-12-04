@@ -49,6 +49,21 @@ for (const row of readdirSync(store, { withFileTypes: true })) {
   }
 }
 const pythonRoot = join(runtime, 'python');
+// file: overrides may be linked straight to vendor instead of copied into .bun.
+// Inventory their own identities and the full project license they carry as well.
+const localRuntimeAdapters = [];
+const vendor = join(runtime, 'norish/vendor');
+if (existsSync(vendor)) {
+  for (const row of readdirSync(vendor, { withFileTypes: true })) {
+    if (!row.isDirectory()) continue;
+    const directory = join(vendor, row.name);
+    inspectPackage(directory);
+    const metadata = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
+    localRuntimeAdapters.push({ name: metadata.name, version: metadata.version,
+      license: metadata.license, source: `src/runtime-packages/${row.name}`,
+      note: 'Independent Norish Dopame implementation; not the original npm release.' });
+  }
+}
 const pythonSource = String.raw`
 import importlib.metadata as metadata, json, pathlib
 root = pathlib.Path(__import__('sys').prefix)
@@ -81,6 +96,7 @@ copyFileSync(join(runtime, 'obscura/LICENSE'), join(runtime, 'valkey/share/LICEN
 copyFileSync(join(runtime, 'obscura/LICENSE'), join(runtime, 'postgres/LICENSE-Apache-2.0.txt'));
 copyFileSync(join(root, 'LICENSE'), join(output, 'LICENSE-Norish'));
 const supplementSources = JSON.parse(readFileSync(join(root, 'third_party/npm-license-supplements.json'), 'utf8'));
+copyFileSync(join(root, 'third_party/sharp-libvips-sources.json'), join(output, 'sharp-libvips-sources.json'));
 const appliedSupplements = [];
 mkdirSync(join(output, 'npm'), { recursive: true });
 for (const row of supplementSources.supplements) {
@@ -104,7 +120,7 @@ for (const row of supplementSources.supplements) {
 const nativeFiles = ['postgres/COPYRIGHT', 'postgres/LICENSE-embedded-postgres.md',
   'postgres/LICENSE-Apache-2.0.txt', 'valkey/share/LICENSE', 'valkey/share/OpenSSL-COPYRIGHT',
   'valkey/share/LICENSE-Apache-2.0.txt', 'python/lib/python3.15/LICENSE.txt', 'obscura/LICENSE',
-  'media/LICENSE-GPL-3.0.txt', 'media/README-ffmpeg.txt'];
+  'media/LICENSE-GPL-3.0.txt', 'media/README-ffmpeg.txt', 'notices/sharp-libvips-sources.json'];
 const result = {
   upstream: '0f147fe5cff3b49b763a602da36fcc0d935387e0',
   nativeComponents: nativeSources.components.map(row => ({ ...row,
@@ -115,6 +131,7 @@ const result = {
   nativeLicenseFiles: nativeFiles.map(path => ({ path, sha256: digest(join(runtime, path)) })),
   npm: [...npm.values()].sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version)), python,
   npmLicenseSupplements: appliedSupplements,
+  localRuntimeAdapters,
   npmUnresolvedLicenseTexts: [...npm.values()].filter(item => !item.licenseFiles.length).map(item => ({
     name: item.name, version: item.version,
     reason: supplementSources.supplements.find(row => row.name === item.name && row.version === item.version)?.reason || 'No original license text identified in this distribution.',

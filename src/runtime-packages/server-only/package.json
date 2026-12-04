@@ -1,0 +1,8 @@
+{
+  "name": "server-only",
+  "version": "0.0.1-dopame.1",
+  "description": "Norish Dopame's independent implementation of the React server marker contract",
+  "license": "AGPL-3.0-only",
+  "main": "error.cjs",
+  "exports": { ".": { "react-server": "./empty.cjs", "default": "./error.cjs" } }
+}

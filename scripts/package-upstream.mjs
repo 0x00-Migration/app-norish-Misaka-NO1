@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepareProductionOverrides } from './prepare-production-overrides.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, '.work/upstream');
@@ -11,6 +12,7 @@ mkdirSync(target, { recursive: true });
 const manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
 manifest.workspaces = { ...manifest.workspaces, packages: ['apps/web', 'packages/*'] };
 delete manifest.devDependencies;
+prepareProductionOverrides(root, target, manifest);
 writeFileSync(join(target, 'package.json'), JSON.stringify(manifest, null, 2));
 cpSync(join(source, 'pnpm-workspace.yaml'), join(target, 'pnpm-workspace.yaml'));
 const include = path => !['node_modules', '.next', 'dist', '__tests__', '.turbo'].includes(path.split(/[\\/]/).pop());
@@ -26,7 +28,10 @@ for (const item of readdirSync(join(source, 'apps/web/.next'))) {
   cpSync(join(source, 'apps/web/.next', item), join(nextRoot, item), { recursive: true });
 }
 const bun = process.env.BUN_EXECUTABLE || 'bun';
-const install = spawnSync(bun, ['install', '--production', '--ignore-scripts', '--os=linux', '--cpu=x64', '--libc=glibc'], { cwd: target, stdio: 'inherit' });
+// All required application dependencies are declared by the workspaces. Auto-installed
+// peer integrations (for example better-auth's schema-generation CLI) are build tools,
+// not services used by the installed application. Keep native optional packages.
+const install = spawnSync(bun, ['install', '--production', '--omit=peer', '--ignore-scripts', '--os=linux', '--cpu=x64', '--libc=glibc'], { cwd: target, stdio: 'inherit' });
 if (install.status !== 0) throw new Error('运行依赖安装失败');
 const compile = spawnSync(bun, [join(root, 'scripts/transpile-server.ts')], { cwd: root, stdio: 'inherit' });
 if (compile.status !== 0) throw new Error('自定义后端编译失败');

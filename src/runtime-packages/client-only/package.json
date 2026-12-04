@@ -1,0 +1,8 @@
+{
+  "name": "client-only",
+  "version": "0.0.1-dopame.1",
+  "description": "Norish Dopame's independent implementation of the React client marker contract",
+  "license": "AGPL-3.0-only",
+  "main": "empty.cjs",
+  "exports": { ".": { "react-server": "./error.cjs", "default": "./empty.cjs" } }
+}

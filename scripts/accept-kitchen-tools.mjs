@@ -27,6 +27,8 @@ try {
   await app.getByLabel('Planning start date', { exact: true }).fill('2026-12-03');
   await app.getByRole('textbox', { name: 'Prep plan (dish | meal date | storage days)', exact: true }).fill('Curry | 2026-12-06 | 2');
   await generate('prep', [/2026-12-04: start preparing Curry/, /meal 2026-12-06/]);
+  await app.getByLabel('Planning start date', { exact: true }).fill('2026-12-05');
+  await generate('prepBounded', [/2026-12-05: start preparing Curry/, /meal 2026-12-06/]);
   await choose.selectOption('budget');
   await app.getByRole('textbox', { name: 'Budget', exact: true }).fill('40');
   await app.getByRole('textbox', { name: 'Menu A (dish | estimated cost)', exact: true }).fill('Eggs | 12.50\nFish | 30.00');
