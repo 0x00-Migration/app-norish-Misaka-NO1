@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "95afbd38a2a2bf84cdbd303f30ae1970b63db2b8",
+  "trial": 4,
+  "priorPassed": 3,
+  "phase": "signin",
+  "error": "Error: Native React mount not ready",
+  "page": {
+    "path": "/",
+    "ready": "complete",
+    "bodyPresent": true,
+    "bodyTextLen": 141,
+    "nativeMounted": null,
+    "css": [
+      {
+        "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+        "attached": true
+      }
+    ]
+  },
+  "mainDocument": {
+    "seq": 304,
+    "time": 14009.719455,
+    "at": 1796442656993.7195,
+    "kind": "fetch",
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "done": true,
+    "ms": 61.243,
+    "responseBytes": 247258,
+    "error": null
+  },
+  "unfinishedScript": {
+    "seq": 312,
+    "time": 14078.790864,
+    "at": 1796442657062.7908,
+    "kind": "fetch",
+    "method": "GET",
+    "path": "/_next/static/chunks/4256-3840a346698429ad.js",
+    "status": 200,
+    "done": false,
+    "ms": null,
+    "responseBytes": null,
+    "error": null
+  },
+  "verifiedScriptFileBytes": 299075,
+  "privateHtmlSha256": "1a457c787698d6a68d177912077e3f6861ba3988092929d5556cb655ef74b37c",
+  "underlyingRuntimeCauseProven": false
+}

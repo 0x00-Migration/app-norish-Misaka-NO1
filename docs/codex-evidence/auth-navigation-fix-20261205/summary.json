@@ -1,0 +1,1045 @@
+{
+  "sourceCommit": "0e68ec620e247f078ea145e05edde6381623c31e",
+  "equivalentApplicationSource": "9f76b15a1581b5e30a056bc5c3e2fdc128ab00a4",
+  "frontendBuildId": "xJ8PsVWskQ8KB7bKFWTz8",
+  "authHelperSha256NormalizedLf": "1350844441eaebcbdc52675d49d8ee4083834bb493b252778ee76273f91844f0",
+  "environment": "VM1 UID1003, CLI/SDK/runtime1.2.3, headless software Vulkan, isolated data, external network blocked",
+  "validationMethod": "Source development frontend with existing unchanged runtime services; no submission package created or downloaded",
+  "coldStartsPassed": 16,
+  "accountIsolationPassed": true,
+  "wrongPasswordRejected": true,
+  "coreRoundsPassed": 2,
+  "syncMs": [
+    [
+      1538,
+      752
+    ],
+    [
+      1551,
+      747
+    ]
+  ],
+  "nativeDeveloperActionCalls": 6,
+  "duplicateActionWrite": false,
+  "actualNewChiefAcceptance": false,
+  "manualReload": false,
+  "approvalPolicyChanged": false,
+  "temporaryOfflineFirewallRemoved": true,
+  "originalInstallationReplaced": false,
+  "privateCredentialsPublished": false,
+  "sourceCi": {
+    "id": 47482924115,
+    "conclusion": "success",
+    "url": "https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47482924115"
+  },
+  "coldTrials": [
+    {
+      "trial": 1,
+      "passed": true,
+      "rawEvidenceSha256": "3ac35570d5967d5ece294e893e6b322a51c66da01d2975660d1cd79ce328b6ba",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446307627,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-1",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "M7tJcuUmHiP1ULc0lPtHBABf1R0cFcV5",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446308616,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-1",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 210
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446310156,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-1",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "M7tJcuUmHiP1ULc0lPtHBABf1R0cFcV5",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446310174,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-1",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "M7tJcuUmHiP1ULc0lPtHBABf1R0cFcV5",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "passed": true,
+      "rawEvidenceSha256": "5a350848fc5abbd3b85dc94d3b3794f4ea0889af59bcf06625136861537d47d3",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446321076,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-2",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "GpM2RxnF2LSiR8ei9NqY0Tpx9gYIvybP",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 192
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446322053,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-2",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 207
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446323475,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-2",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "GpM2RxnF2LSiR8ei9NqY0Tpx9gYIvybP",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 226
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446323496,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-2",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "GpM2RxnF2LSiR8ei9NqY0Tpx9gYIvybP",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 228
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "passed": true,
+      "rawEvidenceSha256": "c14297acf6eff537f6e809657edcaed43b6305c664b11df9d9ba4e91fcc939e7",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446334048,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-3",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "DVUEsaq23tjUQQof1qUPcdJMMc6jVfvX",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 193
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446334926,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-3",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 208
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446336483,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-3",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "DVUEsaq23tjUQQof1qUPcdJMMc6jVfvX",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 225
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446336501,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-3",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "DVUEsaq23tjUQQof1qUPcdJMMc6jVfvX",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "passed": true,
+      "rawEvidenceSha256": "1379604f9baa34774c59033691bc94e2940975704921cbfa92f8762ad5a3bde7",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446347047,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-4",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "G0WgPjucjeP4UIQXr1ykm7GwDN6LZMRD",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446348078,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-4",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 211
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446349505,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-4",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "G0WgPjucjeP4UIQXr1ykm7GwDN6LZMRD",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446349523,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-4",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "G0WgPjucjeP4UIQXr1ykm7GwDN6LZMRD",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 231
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "passed": true,
+      "rawEvidenceSha256": "df435858d5ee065caae57d878aa917b0f1be0c256b21509df68f5db3682113e4",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446359763,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-5",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "oHHDwmVCmKKHMReXCuSWoWO7sxWswVkf",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446360661,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-5",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 210
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446362100,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-5",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "oHHDwmVCmKKHMReXCuSWoWO7sxWswVkf",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 228
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446362117,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-5",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "oHHDwmVCmKKHMReXCuSWoWO7sxWswVkf",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 230
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "passed": true,
+      "rawEvidenceSha256": "46c9aa03c695ef7e430b9e527612215d11f340d079914ae44469f906464f6f08",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446373026,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-6",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "7fVWg0fG25YnrSWxwudRn4ymzU4FGDx3",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 193
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446373935,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-6",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 209
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446375531,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-6",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "7fVWg0fG25YnrSWxwudRn4ymzU4FGDx3",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 226
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446375557,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-6",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "7fVWg0fG25YnrSWxwudRn4ymzU4FGDx3",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 228
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "passed": true,
+      "rawEvidenceSha256": "49adcbcb0e7a984767894690eb0c515a1012ce054eed3d6fcc497d46a9d30a61",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446386912,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-7",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "uqZRf4YybLB5lfxQJdV7IXMZjtNv03kH",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446387805,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-7",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 209
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446389266,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-7",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "uqZRf4YybLB5lfxQJdV7IXMZjtNv03kH",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446389285,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-7",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "uqZRf4YybLB5lfxQJdV7IXMZjtNv03kH",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        }
+      ]
+    },
+    {
+      "trial": 8,
+      "passed": true,
+      "rawEvidenceSha256": "497fe9db7e45267ae6898e323de6fc6597b5efe0c7256f74261e4579453b5858",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446399902,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-8",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "JEoo2g1YvbtB3rCcVaw8KYxGGDO9WGSz",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446400795,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-8",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 210
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446402278,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-8",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "JEoo2g1YvbtB3rCcVaw8KYxGGDO9WGSz",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 228
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446402296,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-8",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "JEoo2g1YvbtB3rCcVaw8KYxGGDO9WGSz",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 230
+        }
+      ]
+    },
+    {
+      "trial": 9,
+      "passed": true,
+      "rawEvidenceSha256": "8ef154ff2a279a3d672186ee3515ea1e3d6bd826454ec9ba4d15c837bde46e06",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446412986,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-9",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "WZEdmiiV43OqhIsHOR5OttQ4K9Uyclye",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 196
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446413869,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-9",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 212
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446415087,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-9",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "WZEdmiiV43OqhIsHOR5OttQ4K9Uyclye",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 230
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446415113,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-9",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "WZEdmiiV43OqhIsHOR5OttQ4K9Uyclye",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 232
+        }
+      ]
+    },
+    {
+      "trial": 10,
+      "passed": true,
+      "rawEvidenceSha256": "244d1c162afa269ada8296a22c57f75a4e98db74a702e549a2e6865968648785",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446425876,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-10",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "xkC3JwvOxb1yN9MWhKZmuPx8rCJO050c",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446426736,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-10",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 207
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446428179,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-10",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "xkC3JwvOxb1yN9MWhKZmuPx8rCJO050c",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 226
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446428197,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-10",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "xkC3JwvOxb1yN9MWhKZmuPx8rCJO050c",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 228
+        }
+      ]
+    },
+    {
+      "trial": 11,
+      "passed": true,
+      "rawEvidenceSha256": "594706810c770b77c88c54411be42998f12525c2cbb3cbd766fa8164cd0c35bb",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446439044,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-11",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "7lk9YcOjVJKUb9Hn4bSlDCNRmg16DnC6",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446439913,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-11",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 207
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446441390,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-11",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "7lk9YcOjVJKUb9Hn4bSlDCNRmg16DnC6",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 225
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446441409,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-11",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "7lk9YcOjVJKUb9Hn4bSlDCNRmg16DnC6",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        }
+      ]
+    },
+    {
+      "trial": 12,
+      "passed": true,
+      "rawEvidenceSha256": "10448ef9bb6eb788699bbf3f931b685d7454923da6ace375c5c083e157fe8af3",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446452102,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-12",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "mSjMwn2LzWOnLNBPbCHRSwxbDGYDUfzC",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446453004,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-12",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 210
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446454511,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-12",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "mSjMwn2LzWOnLNBPbCHRSwxbDGYDUfzC",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446454529,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-12",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "mSjMwn2LzWOnLNBPbCHRSwxbDGYDUfzC",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        }
+      ]
+    },
+    {
+      "trial": 13,
+      "passed": true,
+      "rawEvidenceSha256": "111653fd1fbda90c428b6f5c564e9a2a8e7ac1518917555125af8f51e6ca5401",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446465011,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-13",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "O6HC0fB35M2n7po7OKL9nB8MSnyhJ8CX",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 191
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446465914,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-13",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 208
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446467101,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-13",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "O6HC0fB35M2n7po7OKL9nB8MSnyhJ8CX",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446467121,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-13",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "O6HC0fB35M2n7po7OKL9nB8MSnyhJ8CX",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        }
+      ]
+    },
+    {
+      "trial": 14,
+      "passed": true,
+      "rawEvidenceSha256": "9c62832f262927944a428f1cfd942c736d5161770a14577dd83baac5335b6526",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446478268,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-14",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "Dq6UEfB9NvwsWgIr1TYXBMGk5V38lEkM",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446479330,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-14",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 211
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446480818,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-14",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "Dq6UEfB9NvwsWgIr1TYXBMGk5V38lEkM",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446480837,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-14",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "Dq6UEfB9NvwsWgIr1TYXBMGk5V38lEkM",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 231
+        }
+      ]
+    },
+    {
+      "trial": 15,
+      "passed": true,
+      "rawEvidenceSha256": "990bccc33315e2f419ecde27bb1fb7969d01364428fa174c29df4e41df5db7a7",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446491909,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-15",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "LEdRpiZkMpNwIek5XSe9oNKgHQPQChgq",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 194
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446492792,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-15",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 210
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446494213,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-15",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "LEdRpiZkMpNwIek5XSe9oNKgHQPQChgq",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 228
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446494242,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-15",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "LEdRpiZkMpNwIek5XSe9oNKgHQPQChgq",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 230
+        }
+      ]
+    },
+    {
+      "trial": 16,
+      "passed": true,
+      "rawEvidenceSha256": "99dee9a29bb7b0eb46ababed07967546fc178a1d21790beb985a133b7d235060",
+      "samples": [
+        {
+          "stage": "signed-up",
+          "at": 1796446505098,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-16",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "K787Alaz8GEUBsUKK6rDem7tubxefLqD",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 193
+        },
+        {
+          "stage": "signed-out",
+          "at": 1796446505992,
+          "path": "/login",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-16",
+          "allCssAttached": true,
+          "auth": {
+            "userId": null,
+            "protectedStatus": 401
+          },
+          "recordedRequestCount": 209
+        },
+        {
+          "stage": "after-signin-click",
+          "at": 1796446507438,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-16",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "K787Alaz8GEUBsUKK6rDem7tubxefLqD",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 227
+        },
+        {
+          "stage": "signed-in",
+          "at": 1796446507457,
+          "path": "/",
+          "bodyPresent": true,
+          "nativeMounted": "true",
+          "documentMarker": "trial-16",
+          "allCssAttached": true,
+          "auth": {
+            "userId": "K787Alaz8GEUBsUKK6rDem7tubxefLqD",
+            "protectedStatus": 200
+          },
+          "recordedRequestCount": 229
+        }
+      ]
+    }
+  ]
+}

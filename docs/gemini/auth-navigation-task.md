@@ -21,4 +21,4 @@
 
 保留VM1正常Misaka106685/106687及其业务数据；不得清空整个HOME。UID1003的95afbd3验收数据 acceptance-rBeYDw 保留，旧程序备份仍可回滚；只处理有路径与来源核对的自建临时目录。临时nft规则和进程结束后清理。不要使用VM3新版cli vm start（会误建overlay），不要改VM3官方审批策略、原tester钥匙环或模型配置，不读取旧密钥。用户授权的源码改动放src/或patches/，上游gitlink保持只读。
 
-状态：Gemini 已交付调查；Codex 已核对失败证据及实际环境，并修正文档、补齐证据入库和清理残留。调查阶段可接收，登录空白仍未修复，不能据此标记产品最终验收通过。详见 [独立验收](auth-navigation-review.md)。
+状态：Gemini调查已由Codex验收；随后Codex完成原生认证路由及公开会话刷新修复，16次冷启动、账号隔离、两轮完整核心与认证后动作回归通过。见[后续代码修复与验收](../codex-auth-navigation-fix.md)。Gemini当时未修复的历史结论保留在原独立验收中，不冒称其提交了修复。

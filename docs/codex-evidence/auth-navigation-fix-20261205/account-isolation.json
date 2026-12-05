@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "developmentSource": true,
+  "frontendBuildId": "xJ8PsVWskQ8KB7bKFWTz8",
+  "resumedOriginalFailedFixture": true,
+  "states": [
+    {
+      "step": "logout-Isolation A",
+      "id": null,
+      "protectedStatus": 401
+    },
+    {
+      "step": "login-Isolation B",
+      "id": "3QQ01cGqA2W9gBjsyxaDRSwadDOVRMte",
+      "protectedStatus": 200
+    },
+    {
+      "step": "logout-Isolation B",
+      "id": null,
+      "protectedStatus": 401
+    },
+    {
+      "step": "login-Isolation A",
+      "id": "M9GLcoMtMwg7NIoAOVbpDwvleMWuANnB",
+      "protectedStatus": 200
+    }
+  ],
+  "wrongPasswordRejected": true,
+  "ownerOnlyPolicy": true,
+  "accountBRecipeIds": [],
+  "accountARecipeRestored": true,
+  "manualReload": false
+}

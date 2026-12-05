@@ -1,0 +1,59 @@
+{
+  "passed": false,
+  "phase": "restore-A",
+  "error": "Error: window(id 1048576).getByRole(\"button\", { name: \"Isolation A\", exact: true }): still no visible element after 20000 ms",
+  "states": [
+    {
+      "step": "signup-Isolation Owner",
+      "id": "LJ287gAsDbe3QNigjfZt24h3MFa2dcBm",
+      "protectedStatus": 200
+    },
+    {
+      "step": "registration-enabled-by-admin-ui",
+      "saved": true
+    },
+    {
+      "step": "owner-only-policy-by-admin-ui",
+      "saved": true
+    },
+    {
+      "step": "logout-Isolation Owner",
+      "id": null,
+      "protectedStatus": 401
+    },
+    {
+      "step": "signup-Isolation B",
+      "id": "3QQ01cGqA2W9gBjsyxaDRSwadDOVRMte",
+      "protectedStatus": 200
+    },
+    {
+      "step": "logout-Isolation B",
+      "id": null,
+      "protectedStatus": 401
+    },
+    {
+      "step": "signup-Isolation A",
+      "id": "M9GLcoMtMwg7NIoAOVbpDwvleMWuANnB",
+      "protectedStatus": 200
+    },
+    {
+      "step": "logout-Isolation A",
+      "id": null,
+      "protectedStatus": 401
+    },
+    {
+      "step": "login-Isolation B",
+      "id": "3QQ01cGqA2W9gBjsyxaDRSwadDOVRMte",
+      "protectedStatus": 200
+    },
+    {
+      "step": "logout-Isolation B",
+      "id": null,
+      "protectedStatus": 401
+    }
+  ],
+  "live": {
+    "id": "M9GLcoMtMwg7NIoAOVbpDwvleMWuANnB",
+    "protectedStatus": 200
+  }
+}

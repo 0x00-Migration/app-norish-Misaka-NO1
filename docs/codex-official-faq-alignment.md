@@ -1,5 +1,7 @@
 # 按主办方FAQ校正版本与总管验收范围
 
+后续交付顺序已执行：交付说明、源码核查、核心复核及最后的认证修复均有记录，当前见[最终认证回归](codex-auth-navigation-fix.md)。下文历史分工不再表示仍待Gemini修复。正式以最后main由主办方构建。
+
 2026-12-05，依据用户提供的[Agent迁移赛FAQ](https://xcnv4iceks69.feishu.cn/wiki/AAzswuConiBvCRkBSimc2ZXynpf)（页面显示12月4日更新），通过实际浏览器逐条读取Q7、Q8、Q10及Q15至Q20。下面为要点转述，不是评分保证。
 
 ## 版本（第一项）
