@@ -31,6 +31,7 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
     await expect(heading).toBeVisible({ timeout: 10000 });
   };
   await app.getByRole('link', { name: 'Sign up', exact: true }).waitFor({ timeout: 30000 });
+  console.log('CORE_STEP signup');
   await app.getByRole('link', { name: 'Sign up', exact: true }).click();
   await app.getByLabel('Name', { exact: true }).fill(userName);
   await app.getByLabel('Email', { exact: true }).fill(email);
@@ -43,18 +44,21 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
     const menu = app.getByRole('menu', { name: 'User menu', exact: true });
     for (let attempt = 0; attempt < 5; attempt++) {
       await trigger.click();
-      if (await menu.isVisible()) return;
+      // Allow the portal to mount before another click can toggle it closed.
+      if (await menu.waitFor({ timeout: 1500 }).then(() => true).catch(() => false)) return;
       await new Promise(resolve => setTimeout(resolve, 400));
     }
     await expect(menu).toBeVisible({ timeout: 5000 });
   };
   await openUserMenu();
+  console.log('CORE_STEP signout-signin');
   await app.getByRole('menuitem', { name: 'Sign out', exact: true }).click();
   await app.getByLabel('Email', { exact: true }).fill(email);
   await app.getByLabel('Password', { exact: true }).fill(password);
   await app.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(app.getByRole('heading', { name: 'Your library', exact: true })).toBeVisible({ timeout: 20000 });
   await openUserMenu();
+  console.log('CORE_STEP create-recipe');
   await app.getByRole('menuitem', { name: /^New recipe/ }).click();
   await app.getByLabel('Recipe Name', { exact: true }).fill(recipeName);
   await app.getByRole('textbox', { name: 'Description', exact: true }).fill('断网手动录入的验收菜谱');
@@ -66,6 +70,7 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   await app.getByRole('form').getByRole('button', { name: /^Create recipe$/i }).first().click();
   await expect(app.getByRole('heading', { name: recipeName, exact: true })).toBeVisible({ timeout: 20000 });
   await app.getByRole('link', { name: 'Calendar', exact: true }).click();
+  console.log('CORE_STEP calendar-groceries');
   await app.getByRole('button', { name: new RegExp(`^Add to .* ${wednesday.getDate()}$`) }).click();
   await app.getByRole('menuitem', { name: 'Dinner', exact: true }).click();
   await app.getByRole('textbox', { name: 'Search recipes or add a note', exact: true }).fill(recipeName);
@@ -79,6 +84,7 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   await expect(app.getByRole('checkbox', { name: /番茄/ })).toBeVisible({ timeout: 15000 });
   await expect(app.getByRole('checkbox', { name: /鸡蛋/ })).toBeVisible();
   // Reopen after the final application window exits, retaining this test's private data.
+  console.log('CORE_STEP reopen-persistence');
   await app.close();
   await windowCount(0);
   app = await acde.open('norish');
@@ -99,6 +105,7 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
     await app.getByRole('button', { name: /Norish tools|Norish 工具/ }).click();
   }
   await app.getByRole('button', { name: /Open another window|打开另一个窗口/ }).click();
+  console.log('CORE_STEP two-window-sync');
   await windowCount(2);
   const rows = (await acde.windows()).filter(row => row.app === 'norish');
   const second = acde.window({ id: rows[1].id });

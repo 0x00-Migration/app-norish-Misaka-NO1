@@ -1,0 +1,12 @@
+{
+  "round": 1,
+  "passed": false,
+  "error": "AssertionError: expected window(id 1048576).getByRole(\"menu\", { name: \"User menu\", exact: true }) to be visible within 5000 ms; saw no element",
+  "page": {
+    "path": "/",
+    "ready": "complete",
+    "bodyPresent": true,
+    "bodyTextLen": 141,
+    "cssAttached": true
+  }
+}

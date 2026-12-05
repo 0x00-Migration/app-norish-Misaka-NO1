@@ -10,6 +10,7 @@
 | 正式交付对象 | 最后一次提交的 main，由主办方打包 | 不另行提交安装包；95afbd3 归档及265645a下载检查仅为已有验证记录 |
 | 依赖随包 | 数据库、缓存、解析服务、媒体工具已打包 | 目标机无需手工安装这些服务；联网导入和模型请求仍需网络 |
 | 核心迁移流程 | 隔离断网实测通过 | 注册登录、手工菜谱、晚餐与清单、双窗同步及重开持久化：[核心记录](codex-evidence/ci-95afbd3/codex-installed-core.json) |
+| 两轮核心复核 | 同一1.2.3环境连续两轮通过 | main应用代码相对95afbd3未变，使用已有安装；[新结果及首次菜单失败](codex-core-two-rounds.md)，没有自行打包 |
 | UI 与新增功能 | 31 图核查、六规划用例、音频通过 | [视觉核查](codex-evidence/ci-95afbd3/visual-review.json)、[规划](codex-evidence/ci-95afbd3/installed-codex-kitchen-tools.json)；不等于所有功能全面认证 |
 | 总管入口 | 六个 Actions 已声明实现 | README 已列核心任务、测试数据、预期结果；[接口](codex-actions-handoff.md) |
 | 原生动作与真实总管 | 1.2.3 原生调用 12 次；VM3 真实总管 8 次覆盖六动作 | [实际总管证据](codex-evidence/ci-95afbd3/chief.json)；两个环境分别记录，不自认加分 |
@@ -17,7 +18,7 @@
 | 许可材料 | 已验包无许可全文缺项 | 277 Node、46 Python；415 摘要与92 Python许可路径核对：[库存](codex-evidence/ci-95afbd3/licenses.json)；不宣称完成法律审查 |
 | 构建可追溯 | CI 构建、检查、导出随提交执行 | [工作流](../.github/workflows/check.yml)；提交成功不代替成品运行测试 |
 | 认证偶发空白 | 未解决，按用户要求后排 | [独立验收](gemini/auth-navigation-review.md)；[重启后十轮通过](codex-auth-reboot.md)不覆盖历史失败 |
-| 最终稳定性 | 尚不能宣称全部通过 | 官方要求核心连续两遍无空白；已知偶发风险保留，正式清洁评测镜像也需如实对应 |
+| 最终稳定性 | 本轮两遍通过，历史风险保留 | [连续复核](codex-core-two-rounds.md)不消除认证偶发空白，也不替代正式清洁评测镜像验收 |
 
 ## 演示顺序
 
