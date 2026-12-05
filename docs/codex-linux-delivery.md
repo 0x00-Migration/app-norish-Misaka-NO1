@@ -1,5 +1,7 @@
 # Linux完整包交付（2026-12-05）
 
+当前正式交付方式：主办方按最后一次提交的 main 统一打包，不需要自行制作或提交安装包。本页为已有 Linux 包的历史验证及本地预览说明，不再将新候选包打包、下载或安装列为剩余交付项。
+
 实际成品源码95afbd38a2a2bf84cdbd303f30ae1970b63db2b8，[CI47413603795](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/47413603795)成功，完整包已校验安装和复验。结果与未解决边界见[最新验收](codex-build-status.md)。
 
 - tar：538536355 bytes，SHA256 c0124de54ba8112bd979c544c17adc698b1383c1d8d0ef1572b6dd9e6f7cb3a1。
