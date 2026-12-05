@@ -58,9 +58,17 @@ async function command(program: string, args: string[]) {
   }
 }
 
-function shutdown() {
+function shutdown(signal?: NodeJS.Signals) {
   if (stopping) return;
   stopping = true;
+  // The imported Norish server registers its own signal handler after startup.
+  // Keep its databases alive while that handler drains HTTP, workers and queues.
+  // Native services are stopped by our synchronous exit handler afterwards.
+  // Killing PostgreSQL here first raises uncaught errors on its live pool clients.
+  if (signal && process.listenerCount(signal) > 0) {
+    setTimeout(() => process.exit(process.exitCode || 0), 2500).unref();
+    return;
+  }
   // Hold the directory lock until the native services have flushed and exited.
   const services = [...children].filter(child => child !== dataLock);
   for (const child of services) child.kill(stopSignals.get(child) || 'SIGTERM');
@@ -70,8 +78,8 @@ function shutdown() {
   }))).then(() => dataLock?.kill('SIGTERM'));
   setTimeout(() => process.exit(process.exitCode || 0), 2500).unref();
 }
-process.once('SIGTERM', shutdown);
-process.once('SIGINT', shutdown);
+process.once('SIGTERM', () => shutdown('SIGTERM'));
+process.once('SIGINT', () => shutdown('SIGINT'));
 // The runtime preload can exit directly when its control channel closes.
 // exit handlers must remain synchronous; native children finish their own flush.
 process.once('exit', () => {
