@@ -1,0 +1,294 @@
+acde_dev: 2026-12-05T02:11:50.888Z devrequest snapshot id=159 answer ready in 6 ms, sending 3381 bytes
+acde_dev: 2026-12-05T02:11:50.888Z devrequest snapshot id=159 answered ok in 6 ms
+acde_dev: 2026-12-05T02:11:50.888Z devrequest act id=160 received
+8520.211 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436710944,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        config.localeConfig               5ms anon"}
+8599.688 I acde acde_host: input method: a text field takes it (host)
+acde_dev: 2026-12-05T02:11:51.281Z devrequest act id=160 answer ready in 393 ms, sending 734 bytes
+acde_dev: 2026-12-05T02:11:51.281Z devrequest act id=160 answered ok in 393 ms
+acde_dev: 2026-12-05T02:11:51.282Z devrequest snapshot id=161 received
+acde_dev: 2026-12-05T02:11:51.282Z devrequest snapshot id=161 answer ready in 0 ms, sending 1165 bytes
+acde_dev: 2026-12-05T02:11:51.282Z devrequest snapshot id=161 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:51.284Z devrequest snapshot id=162 received
+acde_dev: 2026-12-05T02:11:51.284Z devrequest snapshot id=162 answer ready in 0 ms, sending 3579 bytes
+acde_dev: 2026-12-05T02:11:51.284Z devrequest snapshot id=162 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:51.285Z devrequest act id=163 received
+acde_dev: 2026-12-05T02:11:51.618Z devrequest act id=163 answer ready in 333 ms, sending 786 bytes
+acde_dev: 2026-12-05T02:11:51.618Z devrequest act id=163 answered ok in 333 ms
+acde_dev: 2026-12-05T02:11:51.619Z devrequest snapshot id=164 received
+acde_dev: 2026-12-05T02:11:51.619Z devrequest snapshot id=164 answer ready in 0 ms, sending 1165 bytes
+acde_dev: 2026-12-05T02:11:51.619Z devrequest snapshot id=164 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:51.620Z devrequest snapshot id=165 received
+acde_dev: 2026-12-05T02:11:51.622Z devrequest snapshot id=165 answer ready in 2 ms, sending 3651 bytes
+acde_dev: 2026-12-05T02:11:51.622Z devrequest snapshot id=165 answered ok in 2 ms
+acde_dev: 2026-12-05T02:11:51.623Z devrequest act id=166 received
+acde_dev: 2026-12-05T02:11:51.950Z devrequest act id=166 answer ready in 327 ms, sending 748 bytes
+acde_dev: 2026-12-05T02:11:51.950Z devrequest act id=166 answered ok in 327 ms
+acde_dev: 2026-12-05T02:11:51.951Z devrequest snapshot id=167 received
+acde_dev: 2026-12-05T02:11:51.952Z devrequest snapshot id=167 answer ready in 1 ms, sending 1165 bytes
+acde_dev: 2026-12-05T02:11:51.954Z devrequest snapshot id=167 answered ok in 3 ms
+acde_dev: 2026-12-05T02:11:51.956Z devrequest snapshot id=168 received
+acde_dev: 2026-12-05T02:11:51.958Z devrequest snapshot id=168 answer ready in 2 ms, sending 3657 bytes
+acde_dev: 2026-12-05T02:11:51.959Z devrequest snapshot id=168 answered ok in 3 ms
+acde_dev: 2026-12-05T02:11:51.959Z devrequest act id=169 received
+acde_dev: 2026-12-05T02:11:52.292Z devrequest act id=169 answer ready in 333 ms, sending 726 bytes
+acde_dev: 2026-12-05T02:11:52.292Z devrequest act id=169 answered ok in 333 ms
+acde_dev: 2026-12-05T02:11:52.292Z devrequest snapshot id=170 received
+acde_dev: 2026-12-05T02:11:52.293Z devrequest snapshot id=170 answer ready in 1 ms, sending 1165 bytes
+acde_dev: 2026-12-05T02:11:52.293Z devrequest snapshot id=170 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:52.293Z devrequest snapshot id=171 received
+acde_dev: 2026-12-05T02:11:52.298Z devrequest snapshot id=171 answer ready in 5 ms, sending 3630 bytes
+acde_dev: 2026-12-05T02:11:52.298Z devrequest snapshot id=171 answered ok in 5 ms
+acde_dev: 2026-12-05T02:11:52.300Z devrequest act id=172 received
+10005.334 I acde acde_host: input method: no text field holds it
+10044.438 I acde-child-out acde::host::child: [norish#backend] 2026-12-05T02:11:52.469Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+10048.833 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436712474,"pid":985162,"hostname":"dopame","module":"valkey","msg":"Valkey publisher connected"}
+10154.514 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436712578,"pid":985162,"hostname":"dopame","module":"auth","email":"[REDACTED]","msg":"First user registered, set as server owner/admin"}
+10154.525 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436712578,"pid":985162,"hostname":"dopame","module":"auth","msg":"Disabling registration after first user"}
+acde_dev: 2026-12-05T02:11:52.637Z run loop woke 14 time(s) on 14 event notice(s) in the last 5 s
+10234.962 I acde acde_host: startup: page load started ms=10235
+[dopame.assistant] frontends.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] frontends.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: frontends.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] frontends.requests: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] frontends.requests: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: frontends.requests could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] relogin.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] relogin.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: relogin.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] state.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] state.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: state.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] chat.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] chat.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: chat.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] commands.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] commands.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: commands.watch could not subscribe: the program failed just now and is tried again shortly
+10261.459 W acde js: frontends: dopame-backend is gone; trying again in 4000 ms
+10261.520 W acde js: plugin frontend requests: Error: dopame-backend is gone; trying again in 4000 ms
+10261.539 W acde js: relogin: dopame-backend is gone; trying again in 4000 ms
+10261.565 W acde js: desks: dopame-backend is gone; trying again in 4000 ms
+10261.582 W acde js: chat queue: dopame-backend is gone; trying again in 4000 ms
+10261.597 W acde js: commands: dopame-backend is gone; trying again in 4000 ms
+acde_dev: 2026-12-05T02:11:52.816Z run loop woke 62 time(s) on 62 event notice(s) in the last 5 s
+10456.925 I acde-host-1048576 acde::vello::vello_scene: vello: full GPU pipelines ready after 119.4ms
+acde_dev: 2026-12-05T02:11:53.016Z devrequest act id=172 answer ready in 716 ms, sending 2025 bytes
+acde_dev: 2026-12-05T02:11:53.016Z devrequest act id=172 answered ok in 716 ms
+acde_dev: 2026-12-05T02:11:53.021Z devrequest snapshot id=173 received
+acde_dev: 2026-12-05T02:11:53.021Z devrequest snapshot id=173 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:53.021Z devrequest snapshot id=173 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:53.021Z devrequest snapshot id=174 received
+[dopame.store] backend connection: unsupported: this desktop names no backend.program, so its backend runs only where acdes starts it (systemd)
+[dopame.store] dopame-backend exited (signal null)
+[dopame.store] warn dopame-backend: failed 4 time(s) in a row, trying again in 8000 ms
+[dopame.store] warn dopame-backend: store.watch could not subscribe: the program exited unexpectedly
+acde_dev: 2026-12-05T02:11:53.191Z devrequest snapshot id=174 answer ready in 169 ms, sending 5524 bytes
+acde_dev: 2026-12-05T02:11:53.191Z devrequest snapshot id=174 answered ok in 169 ms
+acde_dev: 2026-12-05T02:11:53.192Z devrequest snapshot id=175 received
+acde_dev: 2026-12-05T02:11:53.192Z devrequest snapshot id=175 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:53.192Z devrequest snapshot id=175 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:53.193Z devrequest eval id=177 received
+acde_dev: 2026-12-05T02:11:53.197Z devrequest eval id=177 answer ready in 4 ms, sending 206 bytes
+acde_dev: 2026-12-05T02:11:53.197Z devrequest eval id=177 answered ok in 4 ms
+acde_dev: 2026-12-05T02:11:53.199Z devrequest snapshot id=178 received
+acde_dev: 2026-12-05T02:11:53.199Z devrequest snapshot id=178 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:53.199Z devrequest snapshot id=178 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:53.200Z devrequest snapshot id=179 received
+acde_dev: 2026-12-05T02:11:53.203Z devrequest snapshot id=179 answer ready in 3 ms, sending 5524 bytes
+acde_dev: 2026-12-05T02:11:53.203Z devrequest snapshot id=179 answered ok in 3 ms
+acde_dev: 2026-12-05T02:11:53.203Z devrequest act id=180 received
+10895.858 I acde acde_host: startup: loaded ms=10896
+10895.922 I acde acde_host: startup: shell running ms=10896
+10896.986 I acde acde_host: startup: first frame ms=10897
+11099.325 W acde js: [sw] Service workers not supported in this browser.
+11115.115 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713539,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        healthReady                       3ms anon"}
+11308.801 I acde js: [trpc] WebSocket connected
+11345.254 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713770,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        config.localeConfig               9ms user:LSW19UZ3"}
+11361.322 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713786,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        permissions.get                  26ms user:LSW19UZ3"}
+11371.487 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713795,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        library.list                     34ms user:LSW19UZ3"}
+11374.319 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713797,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        households.get                   36ms user:LSW19UZ3"}
+11374.327 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713797,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        favorites.list                   36ms user:LSW19UZ3"}
+11374.329 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713797,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        config.timersEnabled             36ms user:LSW19UZ3"}
+11376.171 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713801,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        user.getDevicePreferences        40ms user:LSW19UZ3"}
+11376.941 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713802,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        user.getAllergies                41ms user:LSW19UZ3"}
+11377.195 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713802,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        user.get                         41ms user:LSW19UZ3"}
+11377.462 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713802,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        calendar.listItems               41ms user:LSW19UZ3"}
+11377.540 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713802,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        recipes.getPending               41ms user:LSW19UZ3"}
+11392.653 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713817,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        healthReady                       2ms anon"}
+11523.562 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713948,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        admin.aiKeyRejections             1ms user:LSW19UZ3"}
+11545.267 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713970,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        recipes.getPending                6ms user:LSW19UZ3"}
+11547.691 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713972,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        library.list                      8ms user:LSW19UZ3"}
+11553.095 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713977,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        stores.list                       5ms user:LSW19UZ3"}
+11553.959 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713979,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        stores.aisleLinks                 7ms user:LSW19UZ3"}
+11554.386 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713979,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        groceries.list                    7ms user:LSW19UZ3"}
+11554.661 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713979,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        calendar.listItems                7ms user:LSW19UZ3"}
+11555.748 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436713980,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        pantry.list                       8ms user:LSW19UZ3"}
+11575.981 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714001,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        cookbooks.list                    4ms user:LSW19UZ3"}
+11590.541 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714015,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        cookbooks.editable                2ms user:LSW19UZ3"}
+11595.144 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714020,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        config.localeConfig               3ms user:LSW19UZ3"}
+11596.826 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714021,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        config.timersEnabled              4ms user:LSW19UZ3"}
+11596.861 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714022,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        households.get                    5ms user:LSW19UZ3"}
+11596.899 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714022,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        permissions.get                   5ms user:LSW19UZ3"}
+11597.538 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714022,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        user.get                          5ms user:LSW19UZ3"}
+11598.092 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714023,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        recipes.getPending                6ms user:LSW19UZ3"}
+11598.528 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714023,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        calendar.listItems                6ms user:LSW19UZ3"}
+11599.039 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436714024,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        library.list                      7ms user:LSW19UZ3"}
+acde_dev: 2026-12-05T02:11:54.163Z devrequest act id=180 answer ready in 960 ms, sending 2182 bytes
+acde_dev: 2026-12-05T02:11:54.163Z devrequest act id=180 answered ok in 960 ms
+acde_dev: 2026-12-05T02:11:54.163Z devrequest snapshot id=181 received
+acde_dev: 2026-12-05T02:11:54.163Z devrequest snapshot id=181 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:54.163Z devrequest snapshot id=181 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:54.164Z devrequest snapshot id=182 received
+acde_dev: 2026-12-05T02:11:54.165Z devrequest snapshot id=182 answer ready in 1 ms, sending 6360 bytes
+acde_dev: 2026-12-05T02:11:54.165Z devrequest snapshot id=182 answered ok in 1 ms
+12118.116 W acde js: acde-dom: GET https://api.github.com/repos/norish-recipes/norish/tags: Failed to connect to host: Connector has been disconnected
+acde_dev: 2026-12-05T02:11:54.565Z devrequest snapshot id=183 received
+acde_dev: 2026-12-05T02:11:54.565Z devrequest snapshot id=183 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:54.565Z devrequest snapshot id=183 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:54.566Z devrequest snapshot id=184 received
+acde_dev: 2026-12-05T02:11:54.567Z devrequest snapshot id=184 answer ready in 1 ms, sending 6360 bytes
+acde_dev: 2026-12-05T02:11:54.567Z devrequest snapshot id=184 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:54.567Z devrequest act id=185 received
+12218.117 W acde-audio acde::host::audio::output: PipeWire error -2 (object 2): no target node available
+12219.890 W acde-audio acde::host::audio::output: PipeWire error -2 (object 2): no target node available
+acde_dev: 2026-12-05T02:11:54.842Z devrequest act id=185 answer ready in 275 ms, sending 1233 bytes
+acde_dev: 2026-12-05T02:11:54.842Z devrequest act id=185 answered ok in 275 ms
+acde_dev: 2026-12-05T02:11:54.843Z devrequest snapshot id=186 received
+acde_dev: 2026-12-05T02:11:54.843Z devrequest snapshot id=186 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:54.843Z devrequest snapshot id=186 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:54.843Z devrequest snapshot id=187 received
+acde_dev: 2026-12-05T02:11:54.843Z devrequest snapshot id=187 answer ready in 0 ms, sending 3065 bytes
+acde_dev: 2026-12-05T02:11:54.843Z devrequest snapshot id=187 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:54.844Z devrequest snapshot id=188 received
+acde_dev: 2026-12-05T02:11:54.844Z devrequest snapshot id=188 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:54.844Z devrequest snapshot id=188 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:54.844Z devrequest snapshot id=189 received
+acde_dev: 2026-12-05T02:11:54.845Z devrequest snapshot id=189 answer ready in 1 ms, sending 3065 bytes
+acde_dev: 2026-12-05T02:11:54.845Z devrequest snapshot id=189 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:54.845Z devrequest snapshot id=190 received
+acde_dev: 2026-12-05T02:11:54.845Z devrequest snapshot id=190 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:54.845Z devrequest snapshot id=190 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:54.845Z devrequest snapshot id=191 received
+acde_dev: 2026-12-05T02:11:54.846Z devrequest snapshot id=191 answer ready in 1 ms, sending 3065 bytes
+acde_dev: 2026-12-05T02:11:54.846Z devrequest snapshot id=191 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:54.846Z devrequest act id=192 received
+12746.191 I acde acde_host: startup: page load started ms=12746
+12974.192 I acde-host-1048576 acde::vello::vello_scene: vello: full GPU pipelines ready after 103.0ms
+13019.219 I acde acde_host: startup: loaded ms=13019
+13019.416 I acde acde_host: startup: shell running ms=13019
+13020.469 I acde acde_host: startup: first frame ms=13020
+13047.827 W acde js: [sw] Service workers not supported in this browser.
+acde_dev: 2026-12-05T02:11:55.515Z devrequest act id=192 answer ready in 669 ms, sending 1048 bytes
+acde_dev: 2026-12-05T02:11:55.515Z devrequest act id=192 answered ok in 669 ms
+acde_dev: 2026-12-05T02:11:55.515Z devrequest snapshot id=193 received
+acde_dev: 2026-12-05T02:11:55.515Z devrequest snapshot id=193 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:55.516Z devrequest snapshot id=193 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:55.516Z devrequest snapshot id=194 received
+acde_dev: 2026-12-05T02:11:55.530Z devrequest snapshot id=194 answer ready in 14 ms, sending 2477 bytes
+acde_dev: 2026-12-05T02:11:55.532Z devrequest snapshot id=194 answered ok in 16 ms
+acde_dev: 2026-12-05T02:11:55.533Z devrequest snapshot id=195 received
+acde_dev: 2026-12-05T02:11:55.533Z devrequest snapshot id=195 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:55.533Z devrequest snapshot id=195 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:55.533Z devrequest eval id=197 received
+acde_dev: 2026-12-05T02:11:55.537Z devrequest eval id=197 answer ready in 3 ms, sending 223 bytes
+acde_dev: 2026-12-05T02:11:55.537Z devrequest eval id=197 answered ok in 3 ms
+acde_dev: 2026-12-05T02:11:55.537Z devrequest snapshot id=198 received
+acde_dev: 2026-12-05T02:11:55.537Z devrequest snapshot id=198 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:55.537Z devrequest snapshot id=198 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:55.538Z devrequest snapshot id=199 received
+acde_dev: 2026-12-05T02:11:55.538Z devrequest snapshot id=199 answer ready in 0 ms, sending 2477 bytes
+acde_dev: 2026-12-05T02:11:55.538Z devrequest snapshot id=199 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:55.541Z devrequest act id=200 received
+13120.879 I acde-child-out acde::host::child: [norish#backend] {"level":30,"time":1796436715546,"pid":985162,"hostname":"dopame","module":"trpc","msg":"Success:  query        config.localeConfig               4ms anon"}
+13243.696 I acde acde_host: input method: a text field takes it (host)
+acde_dev: 2026-12-05T02:11:55.871Z devrequest act id=200 answer ready in 330 ms, sending 784 bytes
+acde_dev: 2026-12-05T02:11:55.871Z devrequest act id=200 answered ok in 330 ms
+acde_dev: 2026-12-05T02:11:55.873Z devrequest snapshot id=201 received
+acde_dev: 2026-12-05T02:11:55.874Z devrequest snapshot id=201 answer ready in 1 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:55.874Z devrequest snapshot id=201 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:55.874Z devrequest snapshot id=202 received
+acde_dev: 2026-12-05T02:11:55.876Z devrequest snapshot id=202 answer ready in 2 ms, sending 2723 bytes
+acde_dev: 2026-12-05T02:11:55.876Z devrequest snapshot id=202 answered ok in 2 ms
+acde_dev: 2026-12-05T02:11:55.876Z devrequest act id=203 received
+acde_dev: 2026-12-05T02:11:56.211Z devrequest act id=203 answer ready in 335 ms, sending 784 bytes
+acde_dev: 2026-12-05T02:11:56.211Z devrequest act id=203 answered ok in 335 ms
+acde_dev: 2026-12-05T02:11:56.212Z devrequest snapshot id=204 received
+acde_dev: 2026-12-05T02:11:56.212Z devrequest snapshot id=204 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:56.212Z devrequest snapshot id=204 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:56.213Z devrequest snapshot id=205 received
+acde_dev: 2026-12-05T02:11:56.213Z devrequest snapshot id=205 answer ready in 0 ms, sending 2696 bytes
+acde_dev: 2026-12-05T02:11:56.213Z devrequest snapshot id=205 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:56.214Z devrequest act id=206 received
+13919.087 I acde acde_host: input method: no text field holds it
+14155.528 I acde acde_host: startup: page load started ms=14156
+[dopame.assistant] frontends.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] frontends.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: frontends.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] frontends.requests: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] frontends.requests: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: frontends.requests could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] relogin.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] relogin.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: relogin.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] state.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] state.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: state.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] chat.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] chat.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: chat.watch could not subscribe: the program failed just now and is tried again shortly
+[dopame.assistant] commands.watch: a page listener was replaced under the same id and was dropped (0 left)
+[dopame.assistant] commands.watch: a page listener joined (1 now)
+[dopame.assistant] warn dopame-backend: commands.watch could not subscribe: the program failed just now and is tried again shortly
+14262.031 W acde js: frontends: dopame-backend is gone; trying again in 8000 ms
+14262.098 W acde js: plugin frontend requests: Error: dopame-backend is gone; trying again in 8000 ms
+14262.117 W acde js: relogin: dopame-backend is gone; trying again in 8000 ms
+14262.132 W acde js: desks: dopame-backend is gone; trying again in 8000 ms
+14262.149 W acde js: chat queue: dopame-backend is gone; trying again in 8000 ms
+14262.389 W acde js: commands: dopame-backend is gone; trying again in 8000 ms
+14352.360 I acde-host-1048576 acde::vello::vello_scene: vello: full GPU pipelines ready after 113.7ms
+14373.520 I acde acde_host: startup: loaded ms=14374
+14373.694 I acde acde_host: startup: shell running ms=14374
+14374.378 I acde acde_host: startup: first frame ms=14374
+acde_dev: 2026-12-05T02:11:56.924Z devrequest act id=206 answer ready in 710 ms, sending 1042 bytes
+acde_dev: 2026-12-05T02:11:56.924Z devrequest act id=206 answered ok in 710 ms
+acde_dev: 2026-12-05T02:11:56.926Z devrequest snapshot id=207 received
+acde_dev: 2026-12-05T02:11:56.927Z devrequest snapshot id=207 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:56.927Z devrequest snapshot id=207 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:56.927Z devrequest snapshot id=208 received
+acde_dev: 2026-12-05T02:11:56.929Z devrequest snapshot id=208 answer ready in 2 ms, sending 1184 bytes
+acde_dev: 2026-12-05T02:11:56.929Z devrequest snapshot id=208 answered ok in 2 ms
+acde_dev: 2026-12-05T02:11:57.032Z devrequest snapshot id=209 received
+acde_dev: 2026-12-05T02:11:57.032Z devrequest snapshot id=209 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:57.032Z devrequest snapshot id=209 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:57.037Z devrequest snapshot id=210 received
+acde_dev: 2026-12-05T02:11:57.038Z devrequest snapshot id=210 answer ready in 1 ms, sending 1184 bytes
+acde_dev: 2026-12-05T02:11:57.038Z devrequest snapshot id=210 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:57.139Z devrequest snapshot id=211 received
+acde_dev: 2026-12-05T02:11:57.139Z devrequest snapshot id=211 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:57.139Z devrequest snapshot id=211 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:57.139Z devrequest snapshot id=212 received
+acde_dev: 2026-12-05T02:11:57.140Z devrequest snapshot id=212 answer ready in 1 ms, sending 1184 bytes
+acde_dev: 2026-12-05T02:11:57.140Z devrequest snapshot id=212 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:57.242Z devrequest snapshot id=213 received
+acde_dev: 2026-12-05T02:11:57.242Z devrequest snapshot id=213 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:57.242Z devrequest snapshot id=213 answered ok in 0 ms
+acde_dev: 2026-12-05T02:11:57.242Z devrequest snapshot id=214 received
+acde_dev: 2026-12-05T02:11:57.243Z devrequest snapshot id=214 answer ready in 1 ms, sending 1184 bytes
+acde_dev: 2026-12-05T02:11:57.243Z devrequest snapshot id=214 answered ok in 1 ms
+acde_dev: 2026-12-05T02:11:57.345Z devrequest snapshot id=215 received
+acde_dev: 2026-12-05T02:11:57.345Z devrequest snapshot id=215 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:11:57.345Z devrequest snapshot id=215 answered ok in 0 ms
+acde_dev: 2026-12-05T02:12:16.914Z devrequest snapshot id=600 received
+acde_dev: 2026-12-05T02:12:16.914Z devrequest snapshot id=600 answer ready in 0 ms, sending 1184 bytes
+acde_dev: 2026-12-05T02:12:16.914Z devrequest snapshot id=600 answered ok in 0 ms
+acde_dev: 2026-12-05T02:12:16.926Z devrequest snapshot id=601 received
+acde_dev: 2026-12-05T02:12:16.926Z devrequest snapshot id=601 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:12:16.926Z devrequest snapshot id=601 answered ok in 0 ms
+acde_dev: 2026-12-05T02:12:16.926Z devrequest snapshot id=602 received
+acde_dev: 2026-12-05T02:12:16.927Z devrequest snapshot id=602 answer ready in 1 ms, sending 1184 bytes
+acde_dev: 2026-12-05T02:12:16.927Z devrequest snapshot id=602 answered ok in 1 ms
+acde_dev: 2026-12-05T02:12:16.927Z devrequest snapshot id=603 received
+acde_dev: 2026-12-05T02:12:16.927Z devrequest snapshot id=603 answer ready in 0 ms, sending 1166 bytes
+acde_dev: 2026-12-05T02:12:16.927Z devrequest snapshot id=603 answered ok in 0 ms
+acde_dev: 2026-12-05T02:12:16.928Z devrequest eval id=605 received
+acde_dev: 2026-12-05T02:12:16.929Z devrequest eval id=605 answer ready in 1 ms, sending 212 bytes

@@ -1,0 +1,301 @@
+{
+  "packageCommit": "95afbd38a2a2bf84cdbd303f30ae1970b63db2b8",
+  "runtime": "1.2.3 headless / software Vulkan",
+  "generatedAt": "2026-12-05T02:49:42.220Z",
+  "runs": [
+    {
+      "name": "bounded-10-trials (task-1049)",
+      "trialsRequested": 10,
+      "trialsCompleted": 8,
+      "reproduced": true,
+      "passedTrials": [
+        {
+          "trial": 1,
+          "elapsedMs": 15376
+        },
+        {
+          "trial": 2,
+          "elapsedMs": 15100
+        },
+        {
+          "trial": 3,
+          "elapsedMs": 15157
+        },
+        {
+          "trial": 4,
+          "elapsedMs": 15291
+        },
+        {
+          "trial": 5,
+          "elapsedMs": 15388
+        },
+        {
+          "trial": 6,
+          "elapsedMs": 15436
+        },
+        {
+          "trial": 7,
+          "elapsedMs": 14644
+        }
+      ],
+      "failedTrial": {
+        "trial": 8,
+        "stage": "signin",
+        "elapsedMs": 34851,
+        "error": "Error: window(id 1048576).getByRole(\"heading\", { name: \"Your library\", exact: true }): still no visible element after 20000 ms",
+        "steps": [
+          {
+            "step": "before-signup",
+            "ms": 8203,
+            "page": {
+              "href": "/",
+              "ready": "complete",
+              "bodyPresent": true,
+              "bodyTextLen": 102,
+              "cssLinks": [
+                {
+                  "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+                  "attached": true
+                }
+              ],
+              "allCssAttached": true,
+              "recovery": null,
+              "alerts": []
+            }
+          },
+          {
+            "step": "after-signup",
+            "ms": 11112,
+            "page": {
+              "href": "/",
+              "ready": "loading",
+              "bodyPresent": true,
+              "bodyTextLen": 141,
+              "cssLinks": [
+                {
+                  "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+                  "attached": true
+                }
+              ],
+              "allCssAttached": true,
+              "recovery": null,
+              "alerts": []
+            }
+          },
+          {
+            "step": "after-signout",
+            "ms": 13453,
+            "page": {
+              "href": "/login?logout=true",
+              "ready": "complete",
+              "bodyPresent": true,
+              "bodyTextLen": 69,
+              "cssLinks": [
+                {
+                  "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+                  "attached": true
+                }
+              ],
+              "allCssAttached": true,
+              "recovery": null,
+              "alerts": []
+            }
+          }
+        ],
+        "diag": {
+          "href": "/",
+          "ready": "complete",
+          "bodyPresent": true,
+          "bodyTextLen": 109087,
+          "cssLinks": [
+            {
+              "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+              "attached": false
+            }
+          ],
+          "allCssAttached": false,
+          "recovery": null,
+          "alerts": []
+        },
+        "navEvents": [
+          "10234.962 I acde acde_host: startup: page load started ms=10235",
+          "10895.858 I acde acde_host: startup: loaded ms=10896",
+          "10895.922 I acde acde_host: startup: shell running ms=10896",
+          "10896.986 I acde acde_host: startup: first frame ms=10897",
+          "12746.191 I acde acde_host: startup: page load started ms=12746",
+          "13019.219 I acde acde_host: startup: loaded ms=13019",
+          "13019.416 I acde acde_host: startup: shell running ms=13019",
+          "13020.469 I acde acde_host: startup: first frame ms=13020",
+          "14155.528 I acde acde_host: startup: page load started ms=14156",
+          "14373.520 I acde acde_host: startup: loaded ms=14374",
+          "14373.694 I acde acde_host: startup: shell running ms=14374",
+          "14374.378 I acde acde_host: startup: first frame ms=14374"
+        ],
+        "runtimeErrors": []
+      }
+    },
+    {
+      "name": "detail-16-trials (task-1170)",
+      "trialsRun": 16,
+      "reproduced": false,
+      "elapsedMsRange": [
+        15154,
+        25036
+      ],
+      "trial1AuthDurationsSnapshot": [
+        {
+          "step": "before-signup",
+          "ms": 9635,
+          "href": "http://acde.local/",
+          "ready": "complete",
+          "outerHtmlLen": 134754,
+          "bodyTextLen": 102,
+          "scriptsCount": 57,
+          "cssLinks": [
+            {
+              "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+              "disabled": false,
+              "media": "",
+              "attached": true,
+              "rules": 192
+            }
+          ],
+          "bodyDisplay": "block",
+          "scriptDisplay": "none"
+        },
+        {
+          "step": "after-signup",
+          "ms": 12858,
+          "href": "http://acde.local/",
+          "ready": "loading",
+          "outerHtmlLen": 252564,
+          "bodyTextLen": 141,
+          "scriptsCount": 91,
+          "cssLinks": [
+            {
+              "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+              "disabled": false,
+              "media": "",
+              "attached": true,
+              "rules": 192
+            }
+          ],
+          "bodyDisplay": "block",
+          "scriptDisplay": "none"
+        },
+        {
+          "step": "after-signout",
+          "ms": 15199,
+          "href": "http://acde.local/login?logout=true",
+          "ready": "complete",
+          "outerHtmlLen": 136086,
+          "bodyTextLen": 69,
+          "scriptsCount": 57,
+          "cssLinks": [
+            {
+              "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+              "disabled": false,
+              "media": "",
+              "attached": true,
+              "rules": 192
+            }
+          ],
+          "bodyDisplay": "block",
+          "scriptDisplay": "none"
+        },
+        {
+          "step": "after-signin",
+          "ms": 16596,
+          "href": "http://acde.local/",
+          "ready": "loading",
+          "outerHtmlLen": 252093,
+          "bodyTextLen": 141,
+          "scriptsCount": 85,
+          "cssLinks": [
+            {
+              "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+              "disabled": false,
+              "media": "",
+              "attached": true,
+              "rules": 192
+            }
+          ],
+          "bodyDisplay": "block",
+          "scriptDisplay": "none"
+        }
+      ]
+    },
+    {
+      "name": "detail-35-trials-aborted-at-signup (task-1206)",
+      "trialsRun": 20,
+      "reproducedBlankSignin": false,
+      "abortedTrial": {
+        "trial": 20,
+        "stage": "signup",
+        "elapsedMs": 16283,
+        "error": "Error: window(id 1048576).getByRole(\"button\", { name: \"Create account\", exact: true }): button \"Create account\" [disabled] [w1.226] is disabled (waited 5000 ms)\n    at _0x19777a.until (file:///opt/acdev/matched-tools/versions/1.2.3/lib/acdev/dist/chunk-tdaep9mv.js:1:60655)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async #a (file:///opt/acdev/matched-tools/versions/1.2.3/lib/acdev/dist/chunk-tdaep9mv.js:1:138967)\n    at async _0x5022fa.step (file:///opt/acdev/matched-tools/versions/1.2.3/lib/acdev/dist/chunk-tdaep9mv.js:1:61323)\n    at async file:///tmp/probe-auth-detail.mjs:165:5",
+        "failDomSummary": {
+          "href": "http://acde.local/signup",
+          "ready": "complete",
+          "bodyPresent": true,
+          "bodyTextLen": 167,
+          "outerHtmlLen": 138157,
+          "cssLinks": [
+            {
+              "href": "/_next/static/css/7a4a53c69f6a71f7.css",
+              "disabled": false,
+              "media": "",
+              "attached": true,
+              "rules": 192
+            }
+          ]
+        },
+        "failConsole": {
+          "entries": [
+            {
+              "seq": 1,
+              "time": 6603.627923,
+              "web": "norish#1",
+              "app": "norish",
+              "kind": "console",
+              "level": "warn",
+              "text": "[sw] Service workers not supported in this browser.",
+              "at": 1796437961676.628
+            },
+            {
+              "seq": 2,
+              "time": 8538.829383999999,
+              "web": "norish#1",
+              "app": "norish",
+              "kind": "console",
+              "level": "warn",
+              "text": "[sw] Service workers not supported in this browser.",
+              "at": 1796437963611.8293
+            }
+          ],
+          "next": 3,
+          "dropped": 0,
+          "skipped": 0,
+          "more": false,
+          "origin": 1796437955073
+        }
+      }
+    },
+    {
+      "name": "detail-30-trials-with-signup-ready-wait (task-1247)",
+      "trialsRun": 30,
+      "passedCount": 30,
+      "reproduced": false
+    },
+    {
+      "name": "reload-60-cycles (task-1268)",
+      "cyclesRequested": 60,
+      "cyclesCompleted": 60,
+      "reproduced": false,
+      "msRange": [
+        723,
+        1053
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-12-05T02:57:09Z",
+  "before": [
+    {
+      "pid": 990016,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-uDj8OX/t11/r"
+    },
+    {
+      "pid": 993993,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-RAxku6/t5/r"
+    },
+    {
+      "pid": 994612,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-RAxku6/t7/r"
+    },
+    {
+      "pid": 999418,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-hxOnQ7/t1/r"
+    },
+    {
+      "pid": 1001310,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-hxOnQ7/t7/r"
+    },
+    {
+      "pid": 1002246,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-hxOnQ7/t10/r"
+    },
+    {
+      "pid": 1003508,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-hxOnQ7/t14/r"
+    },
+    {
+      "pid": 1004462,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-hxOnQ7/t17/r"
+    },
+    {
+      "pid": 1009353,
+      "uid": 1003,
+      "parent": 1,
+      "runtimeDir": "/home/norish-ci-accept/ap-DPtMaK/r"
+    }
+  ],
+  "signal": "SIGTERM followed by SIGKILL for non-exiting verified orphan test services",
+  "forcedPids": [
+    990016,
+    993993,
+    994612,
+    999418,
+    1001310,
+    1002246,
+    1003508,
+    1004462,
+    1009353
+  ],
+  "remainingLiveUid1003": [],
+  "remainingZombieUid1003": [],
+  "buildId": "kzOCMqXmqye609BCVk_Y8",
+  "normalSessionPidsPreserved": [
+    106685,
+    106687
+  ],
+  "originalAcceptancePreserved": true,
+  "rollbackPreserved": true
+}

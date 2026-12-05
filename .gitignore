@@ -39,3 +39,10 @@ docs/gemini/evidence/retest-7f5ab54/*
 !docs/gemini/evidence/retest-7f5ab54/review-and-cleanup.json
 !docs/gemini/evidence/retest-7f5ab54/ui/
 !docs/gemini/evidence/retest-7f5ab54/ui/*.png
+
+# Individually reviewed, redacted authentication investigation evidence.
+!docs/gemini/evidence/auth-navigation/
+docs/gemini/evidence/auth-navigation/*
+!docs/gemini/evidence/auth-navigation/bounded-trials-95afbd3.json
+!docs/gemini/evidence/auth-navigation/repro-trial8-redacted.log
+!docs/gemini/evidence/auth-navigation/codex-environment-review.json

@@ -1,6 +1,13 @@
 # 当前新增分工
 
-用户2026-12-05新分工：认证导航偶发空文档交给Gemini；当前任务单位于 [认证任务单](auth-navigation-task.md)。实际验收包95afbd3，main报告ee6f3f2，两次CI均成功。此次仅更新交接，没有启动Gemini。Codex负责核实1.2.3镜像及总管纯UI，人工确认准备后叫用户一起操作；提交材料最后收口。Gemini只负责认证空文档定位与最小修复，不改VM3审批策略、不访问旧模型密钥，不重复无关的已通过测试。
+> **Codex 独立验收更新（2026-12-05）**：Gemini 的调查已接收，认证空白未修复，根因未证实。原文的运行时归因、冷启动统计及“无残留进程”不能直接采信；Codex 已修正文档、将脱敏证据纳入 Git，并清理现场发现的 9 个孤立测试后台服务，保留正常 Misaka 和原验收数据。下方 Gemini 原交付描述保留历史含义，当前结论以 [独立验收](auth-navigation-review.md) 为准。人工确认已由用户授权完成，纯 UI 边界已按官方 FAQ 澄清，具体见 Codex 专项记录。
+
+用户2026-12-05新分工：认证导航偶发空文档交给Gemini；当前任务单位于 [认证任务单](auth-navigation-task.md)。实际验收包95afbd3，main报告ee6f3f2，两次CI均成功。Codex负责核实1.2.3镜像及总管纯UI，人工确认准备后叫用户一起操作；提交材料最后收口。Gemini只负责认证空文档定位与最小修复，不改VM3审批策略、不访问旧模型密钥，不重复无关的已通过测试。
+
+> **2026-12-05 Gemini 阶段交付状态（`completed / released`）**：Gemini 已完成 `95afbd3` 在 VM1 UID `1003`（`1.2.3` headless / software Vulkan）上的多轮认证导航复现探针与运行时链路排查，产出报告 [认证导航定位报告](auth-navigation-diagnosis.md) 及脱敏证据 [evidence/auth-navigation/](evidence/auth-navigation/)。
+> - 复现情况：在 `task-1049` 第 8 轮（`stage=signin`）复现 `Sign in` 空白故障（`href="/"`、`ready="complete"`、`bodyPresent=true`、`bodyTextLen=109087`、`cssLinks[0].attached=false`、`recovery=null`，无 `[sw]`/`[trpc]` 执行且无报错）；后续加测探针 `task-1170`（16/16）、`task-1247`（30/30）、`task-1268`（60/60 `location.href="/"`）未再次触发（另有 `task-1206` 第 20 轮因 `/signup` 水合前 ~58 ms 填写触发 `Create account [disabled]`）。
+> - 代码与产物：对照 `fbb8445`（`task 807572` `document.body === null`）与 `95afbd3` 第 8 轮及 `/opt/acdev/matched-tools/versions/1.2.3/libexec/acdev`（`#reload` -> `#thread?.terminate()` -> `#respawn` -> `PageSource.served` / `loadPage` / `loadResource` / `classicSource`），未证明 Norish 应用或适配层存在代码缺陷，按任务单约束未改动 `src/`、`patches/`、`upstream/`，亦未以自动重刷掩盖问题。
+> - 环境释放确认：VM1（`V:\.tools\dopame-vm`）Misaka 正常会话 `106685`/`106687` 保留；`norish-ci-accept`（UID `1003`）`acceptance-rBeYDw` 与 `.package-before-95afbd3` 保留；临时探针目录、`/tmp` 临时文件、`nftables` 测试表均已清理，VM2/VM3 未动。
 
 # Gemini 分工接手与环境状态
 
