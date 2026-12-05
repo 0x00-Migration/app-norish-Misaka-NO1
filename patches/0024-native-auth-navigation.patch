@@ -1,8 +1,8 @@
 diff --git a/apps/web/features/auth/components/email-password-form.tsx b/apps/web/features/auth/components/email-password-form.tsx
-index 270cb88..52bda69 100644
+index 270cb88..3b1a5d2 100644
 --- a/apps/web/features/auth/components/email-password-form.tsx
 +++ b/apps/web/features/auth/components/email-password-form.tsx
-@@ -1,6 +1,9 @@
+@@ -1,13 +1,16 @@
  "use client";
  
  import { useState } from "react";
@@ -12,15 +12,24 @@ index 270cb88..52bda69 100644
  import { usePending } from "@/hooks/use-pending";
  import { ArrowRightEndOnRectangleIcon } from "@heroicons/react/16/solid";
  import { EnvelopeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
-@@ -21,6 +24,7 @@ export function EmailPasswordForm({
+ import { Button, FieldError, InputGroup, Label, Link, TextField } from "@heroui/react";
+ import { useTranslations } from "next-intl";
+ 
+-import { signIn } from "@norish/shared/lib/auth/client";
++import { signIn, useSession } from "@norish/shared/lib/auth/client";
+ import { APP_ROOT } from "@norish/shared/lib/base-path";
+ 
+ import { AuthAlert } from "./auth-alert";
+@@ -21,6 +24,8 @@ export function EmailPasswordForm({
    registrationEnabled = false,
  }: EmailPasswordFormProps) {
    const t = useTranslations("auth.emailPassword");
 +  const router = useRouter();
++  const { refetch } = useSession();
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
    const [isLoading, whileLoading] = usePending();
-@@ -30,17 +34,21 @@ export function EmailPasswordForm({
+@@ -30,19 +35,23 @@ export function EmailPasswordForm({
    const handleSubmit = async (e: React.SubmitEvent) => {
      e.preventDefault();
      setError(null);
@@ -33,20 +42,24 @@ index 270cb88..52bda69 100644
 -          callbackURL: callbackUrl,
 +          callbackURL: native ? undefined : callbackUrl,
          })
-         .then((result) => {
+-        .then((result) => {
 -          // On success Better Auth's redirect plugin sets `location.href` to `callbackURL`.
++        .then(async (result) => {
 +          // Native navigation reuses the loaded client; browsers keep Better Auth redirects.
            if (result.error) setError(result.error.message || t("errors.invalidCredentials"));
 -          else setIsLeaving(true);
 +          else {
 +            setIsLeaving(true);
-+            if (native) completeNativeAuthentication(router, safeOrigin(callbackUrl) ?? APP_ROOT);
++            if (native) await completeNativeAuthentication(router, safeOrigin(callbackUrl) ?? APP_ROOT, () => refetch({ query: { disableCookieCache: true } }));
 +          }
          })
-         .catch(() => setError(t("errors.generic")))
+-        .catch(() => setError(t("errors.generic")))
++        .catch(() => { setIsLeaving(false); setError(t("errors.generic")); })
      );
+   };
+ 
 diff --git a/apps/web/features/auth/components/signup-form.tsx b/apps/web/features/auth/components/signup-form.tsx
-index c812081..b015dc1 100644
+index c812081..f8624d1 100644
 --- a/apps/web/features/auth/components/signup-form.tsx
 +++ b/apps/web/features/auth/components/signup-form.tsx
 @@ -1,6 +1,8 @@
@@ -58,15 +71,25 @@ index c812081..b015dc1 100644
  import { usePending } from "@/hooks/use-pending";
  import { safeOrigin } from "@/lib/back-destination";
  import { UserPlusIcon } from "@heroicons/react/16/solid";
-@@ -19,6 +21,7 @@ interface SignupFormProps {
+@@ -8,7 +10,7 @@ import { EnvelopeIcon, LockClosedIcon, UserIcon } from "@heroicons/react/24/outl
+ import { Button, Description, FieldError, InputGroup, Label, Link, TextField } from "@heroui/react";
+ import { useTranslations } from "next-intl";
+ 
+-import { signUp } from "@norish/shared/lib/auth/client";
++import { signUp, useSession } from "@norish/shared/lib/auth/client";
+ import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@norish/shared/lib/auth/password";
+ import { APP_ROOT } from "@norish/shared/lib/base-path";
+ 
+@@ -19,6 +21,8 @@ interface SignupFormProps {
  }
  export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
    const t = useTranslations("auth.signup");
 +  const router = useRouter();
++  const { refetch } = useSession();
    const [name, setName] = useState("");
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
-@@ -42,21 +45,23 @@ export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
+@@ -42,24 +46,26 @@ export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
    const handleSubmit = async (e: React.SubmitEvent) => {
      e.preventDefault();
      setError(null);
@@ -80,7 +103,8 @@ index c812081..b015dc1 100644
 -          callbackURL: callbackUrl,
 +          callbackURL: native ? undefined : callbackUrl,
          })
-         .then((result) => {
+-        .then((result) => {
++        .then(async (result) => {
            if (result.error) {
              setError(result.error.message || t("errors.createFailed"));
            } else {
@@ -89,10 +113,14 @@ index c812081..b015dc1 100644
              setIsLeaving(true);
 -            location.assign(safeOrigin(callbackUrl) ?? APP_ROOT);
 +            const destination = safeOrigin(callbackUrl) ?? APP_ROOT;
-+            if (!completeNativeAuthentication(router, destination)) location.assign(destination);
++            if (!(await completeNativeAuthentication(router, destination, () => refetch({ query: { disableCookieCache: true } })))) location.assign(destination);
            }
          })
-         .catch(() => setError(t("errors.generic")))
+-        .catch(() => setError(t("errors.generic")))
++        .catch(() => { setIsLeaving(false); setError(t("errors.generic")); })
+     );
+   };
+ 
 diff --git a/apps/web/app/providers/platform-provider.tsx b/apps/web/app/providers/platform-provider.tsx
 index 2a3e94d..592c8f4 100644
 --- a/apps/web/app/providers/platform-provider.tsx

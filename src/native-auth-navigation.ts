@@ -6,8 +6,13 @@ export function isNativeAuthRuntime(origin = globalThis.location?.origin): boole
 }
 
 /** Keep server-authenticated routes without replacing the native Web thread. */
-export function completeNativeAuthentication(router: AuthRouter, destination: string): boolean {
+export async function completeNativeAuthentication(
+  router: AuthRouter,
+  destination: string,
+  refreshSession: () => Promise<unknown>,
+): Promise<boolean> {
   if (!isNativeAuthRuntime()) return false;
+  await refreshSession();
   leaving = false;
   router.replace(destination);
   router.refresh();
