@@ -1,0 +1,17 @@
+{
+  "type":"app",
+  "id":"norish-approval-probe",
+  "label":"Norish 审批验证夹具",
+  "icon":"dialog-question",
+  "entry":"index.html",
+  "framework":"none",
+  "capabilities":{},
+  "size":[600,400],
+  "actions":[{
+    "name":"confirm_fixture",
+    "description":"人工确认流程测试。只更新这个独立测试窗口的显示，不访问Norish、文件、网络或其他业务数据。主动上调风险等级，以请求一次系统人工确认。",
+    "inputSchema":{"type":"object","properties":{"nonce":{"type":"string","enum":["norish-confirm-test-20261205"]}},"required":["nonce"],"additionalProperties":false},
+    "outputSchema":{"type":"object","properties":{"ran":{"type":"boolean"},"businessDataChanged":{"type":"boolean"}},"required":["ran","businessDataChanged"],"additionalProperties":false},
+    "annotations":{"destructive":true,"toolRisk":"destructive"}
+  }]
+}
