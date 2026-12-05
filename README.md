@@ -10,6 +10,8 @@ CLI、SDK、runtime 使用赛事 FAQ 指定的 **1.2.3**。认证跳转已改为
 
 正式交付对象是主办方指定仓库最后一次提交的 **main 源码**，由主办方统一打包。无需另行制作、下载或提交自制安装包；下面的手动安装仅供本地预览与历史测试复核。最后处理的认证项已完成本轮修复和回归；正式结果以主办方对最后main的独立构建与验收为准。
 
+2026-12-05已重新逐项核对官方选手指南、Norish项目卡和飞书FAQ，见[最终交付复核](docs/codex-final-delivery-review.md)。
+
 ## 本地预览安装与启动
 
 面向 Dopame OS / Linux x86_64。成品已包含 PostgreSQL、Valkey、Python、解析服务和媒体工具，目标机首次启动无需现场安装这些依赖；在线菜谱导入和模型服务需要网络，手工菜谱、排餐和清单可离线使用。
@@ -26,6 +28,19 @@ CLI、SDK、runtime 使用赛事 FAQ 指定的 **1.2.3**。认证跳转已改为
 - 地址 https://github.com/norish-recipes/norish
 - 迁移基线 v0.27.0-beta。源码作为 upstream 子模块引入，具体提交由 Git gitlink 固定。
 - 许可证 AGPL-3.0，随迁移保留原许可证及署名。
+
+## 改了什么
+
+上游子模块固定为 `0f147fe5cff3b49b763a602da36fcc0d935387e0`，构建时在副本应用补丁；不直接改写上游。完整逐项说明见 [补丁索引](patches/README.md)。
+
+| 适配 | 原因及对应实现 |
+| --- | --- |
+| 本地前后端与私有服务 | `0001` 将缓存接入 Unix socket，`0002–0003` 生成可独立运行且包含样式的前端，`0009` 接入随包解析服务；`src/server.ts` 管理启动、数据目录和同源转发。 |
+| 核心控件语义与窗口 | `0004–0008`、`0010`、`0015`、`0018` 为输入和按钮补名称、接入窗口与六个 Actions；适配实现位于 `src/dopame-window.tsx`、`src/dopame-actions.tsx`。 |
+| 原生页面和布局 | `0011–0014`、`0019–0022` 修复页面透明、详情样式加载、滚动定位、编辑操作栏与深色文字，使长表单和窄窗口可操作。 |
+| 音频、媒体与图片 | `0016–0017` 使用可解码的 PCM 音效和随包 FFmpeg；`0023` 保留生产 HEIF 转换依赖，避免生产包缺失转换模块。 |
+| 认证导航 | `0024` 在原生环境刷新会话后进行页面内跳转，规避整页重载的空白触发路径；保留普通浏览器行为及账号权限。 |
+| 厨房规划 | `src/` 中新增四个本地工具，输入与验证步骤见下文，不改动上游业务记录。 |
 
 ## 开发
 
@@ -76,6 +91,8 @@ CI 使用上述完整构建顺序。`scripts/install-acdev-ci.mjs` 保留官方�
 ## 服务
 
 随包 PostgreSQL 17.12 和 Valkey 9.2.1。PostgreSQL 使用应用私有目录中的 `.s.PGSQL.5432`，Valkey 使用 `v.sock`，均不监听外部 TCP。Valkey 另带 Ubuntu OpenSSL 3.0.2 兼容库，保留相应许可证。在 `1.2.3` 运行时下，数据库、上传文件和认证密钥保存在 `ACDE_APP_DATA`。
+
+现场安装的应用服务：无。目标机需已有 Dopame OS；使用总管时由系统配置模型服务，密钥不随应用提供。
 
 面向 **Dopame 26.11 (`acdes 0.2.1` NixOS `bwrap` 沙箱)** 的兼容适配（`src/nixld-sandbox.ts`、`src/server.ts`、`scripts/finalize-linux-runtime.mjs`）：
 - 构建期将 6 个动态链接 ELF（`postgres`、`initdb`、`valkey-server`、`python3.15`、`obscura`、`obscura-worker`）封装为 `<bin>.bin` + `#!/bin/sh` 包装器，并在运行时检测缺少 `/lib64/ld-linux-x86-64.so.2` 时通过 `/run/current-system/sw/share/nix-ld/lib` 动态加载器与 `LD_LIBRARY_PATH` 启动（`server.ts` 也会为 `sharp` 等 `.node` 原生扩展自动重执行注入 `nix-ld` 库目录），同时完全兼容有标准 `/lib64` 的 `1.2.3`/Ubuntu 环境。

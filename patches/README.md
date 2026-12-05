@@ -29,3 +29,5 @@
 - 0020-native-dark-accent-text.patch 在原生深色界面使用既有 accent-text 变量，提高绿色文字的可读性。
 - 0021-editor-servings-and-footer-actions.patch 为菜谱份数字段设置明确高度与字号，并在长表单末尾复用创建/保存控件；修复真实点击验收发现的份数显示被压缩及原生环境 sticky 保存栏不可见的问题。既有表单回归分别覆盖顶部和底部入口，未修改保存业务逻辑。
 - 0022-navbar-inset-centering.patch 将桌面导航栏改为左右边界和自动外边距居中，去掉百分比平移，针对原生窗口最大化/恢复后横向位置未更新的问题；保留滚动偏移补偿、最大宽度和自动隐藏动画。
+- 0023-production-heif-external.patch 将 HEIF 转换模块保留为生产外部依赖，由打包脚本带入实际依赖，避免打包后图片转换缺模块；实际 HEIC 对照记录见交付清单。
+- 0024-native-auth-navigation.patch 接入 `src/native-auth-navigation.ts`，在原生注册、登录和退出时先刷新会话再进行页面内导航，规避整页重载的空白触发路径。16 次冷启动、账号隔离和两轮核心回归见 `docs/codex-auth-navigation-fix.md`；不宣称修复系统底层加载器。
