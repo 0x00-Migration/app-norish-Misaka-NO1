@@ -25,6 +25,7 @@ for (const name of ['dopame-window.tsx', 'native-styles.ts', 'dopame-actions.tsx
   cpSync(resolve(root, 'src', name), resolve(source, 'apps/web/components', name));
 }
 cpSync(resolve(root, 'src/parser-transport.ts'), resolve(source, 'packages/shared-server/src/parser-transport.ts'));
+cpSync(resolve(root, 'src/native-auth-navigation.ts'), resolve(source, 'apps/web/lib/native-auth-navigation.ts'));
 cpSync(resolve(root, 'src/use-dopame-actions.ts'), resolve(source, 'packages/shared-react/src/native-actions.ts'));
 cpSync(resolve(root, 'src/assets/timer-done.wav'), resolve(source, 'apps/web/public/sounds/timer-done.wav'));
 console.log('构建副本已同步。依赖声明有变化时，请在 .work/upstream 执行 bun install --ignore-scripts 后再构建。');

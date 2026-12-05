@@ -1,0 +1,122 @@
+diff --git a/apps/web/features/auth/components/email-password-form.tsx b/apps/web/features/auth/components/email-password-form.tsx
+index 270cb88..52bda69 100644
+--- a/apps/web/features/auth/components/email-password-form.tsx
++++ b/apps/web/features/auth/components/email-password-form.tsx
+@@ -1,6 +1,9 @@
+ "use client";
+ 
+ import { useState } from "react";
++import { useRouter } from "next/navigation";
++import { safeOrigin } from "@/lib/back-destination";
++import { isNativeAuthRuntime, completeNativeAuthentication } from "@/lib/native-auth-navigation";
+ import { usePending } from "@/hooks/use-pending";
+ import { ArrowRightEndOnRectangleIcon } from "@heroicons/react/16/solid";
+ import { EnvelopeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
+@@ -21,6 +24,7 @@ export function EmailPasswordForm({
+   registrationEnabled = false,
+ }: EmailPasswordFormProps) {
+   const t = useTranslations("auth.emailPassword");
++  const router = useRouter();
+   const [email, setEmail] = useState("");
+   const [password, setPassword] = useState("");
+   const [isLoading, whileLoading] = usePending();
+@@ -30,17 +34,21 @@ export function EmailPasswordForm({
+   const handleSubmit = async (e: React.SubmitEvent) => {
+     e.preventDefault();
+     setError(null);
++    const native = isNativeAuthRuntime();
+     await whileLoading(() =>
+       signIn
+         .email({
+           email,
+           password,
+-          callbackURL: callbackUrl,
++          callbackURL: native ? undefined : callbackUrl,
+         })
+         .then((result) => {
+-          // On success Better Auth's redirect plugin sets `location.href` to `callbackURL`.
++          // Native navigation reuses the loaded client; browsers keep Better Auth redirects.
+           if (result.error) setError(result.error.message || t("errors.invalidCredentials"));
+-          else setIsLeaving(true);
++          else {
++            setIsLeaving(true);
++            if (native) completeNativeAuthentication(router, safeOrigin(callbackUrl) ?? APP_ROOT);
++          }
+         })
+         .catch(() => setError(t("errors.generic")))
+     );
+diff --git a/apps/web/features/auth/components/signup-form.tsx b/apps/web/features/auth/components/signup-form.tsx
+index c812081..b015dc1 100644
+--- a/apps/web/features/auth/components/signup-form.tsx
++++ b/apps/web/features/auth/components/signup-form.tsx
+@@ -1,6 +1,8 @@
+ "use client";
+ 
+ import { useState } from "react";
++import { useRouter } from "next/navigation";
++import { isNativeAuthRuntime, completeNativeAuthentication } from "@/lib/native-auth-navigation";
+ import { usePending } from "@/hooks/use-pending";
+ import { safeOrigin } from "@/lib/back-destination";
+ import { UserPlusIcon } from "@heroicons/react/16/solid";
+@@ -19,6 +21,7 @@ interface SignupFormProps {
+ }
+ export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
+   const t = useTranslations("auth.signup");
++  const router = useRouter();
+   const [name, setName] = useState("");
+   const [email, setEmail] = useState("");
+   const [password, setPassword] = useState("");
+@@ -42,21 +45,23 @@ export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
+   const handleSubmit = async (e: React.SubmitEvent) => {
+     e.preventDefault();
+     setError(null);
++    const native = isNativeAuthRuntime();
+     await whileLoading(() =>
+       signUp
+         .email({
+           name,
+           email,
+           password,
+-          callbackURL: callbackUrl,
++          callbackURL: native ? undefined : callbackUrl,
+         })
+         .then((result) => {
+           if (result.error) {
+             setError(result.error.message || t("errors.createFailed"));
+           } else {
+-            // A full page load, like sign-in's redirect, so app/layout.tsx types it `sign-in`.
++            // Keep the native client alive; retain the upstream browser navigation.
+             setIsLeaving(true);
+-            location.assign(safeOrigin(callbackUrl) ?? APP_ROOT);
++            const destination = safeOrigin(callbackUrl) ?? APP_ROOT;
++            if (!completeNativeAuthentication(router, destination)) location.assign(destination);
+           }
+         })
+         .catch(() => setError(t("errors.generic")))
+diff --git a/apps/web/app/providers/platform-provider.tsx b/apps/web/app/providers/platform-provider.tsx
+index 2a3e94d..592c8f4 100644
+--- a/apps/web/app/providers/platform-provider.tsx
++++ b/apps/web/app/providers/platform-provider.tsx
+@@ -3,6 +3,7 @@
+ import type { ReactNode } from "react";
+ import { useState } from "react";
+ import { useRouter } from "next/navigation";
++import { isNativeAuthRuntime, leaveNativeAuthentication } from "@/lib/native-auth-navigation";
+ import { browserStorage } from "@/lib/browser-storage";
+ import { offlineEngine } from "@/lib/offline/engine";
+ import { showActionToast } from "@/lib/ui/action-toast";
+@@ -111,7 +112,13 @@ export function WebPlatformProvider({
+     deviceKind: kind,
+     session,
+     endSession: endWebSession,
+-    leave: leaveToLogin,
++    leave: (reason) => {
++      if (!isNativeAuthRuntime()) return leaveToLogin(reason);
++      const url = new URL(addBasePath("/login"), window.location.origin);
++      if (reason === "sign-out") url.searchParams.set("logout", "true");
++      else url.searchParams.set("callbackUrl", window.location.pathname + window.location.search);
++      leaveNativeAuthentication(router, url.pathname + url.search);
++    },
+     offlineEngine,
+   };
+ 

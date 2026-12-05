@@ -48,7 +48,7 @@ jobs:
           NODE_ENV: production
           DATABASE_URL: postgresql://build:build@localhost:5432/build
           NEXT_TELEMETRY_DISABLED: "1"
-      - run: node --test scripts/valkey-socket.test.mjs scripts/parser-transport.test.ts scripts/kitchen-planning.test.ts scripts/nixld-sandbox.test.ts scripts/socket-relay.test.ts
+      - run: node --test scripts/valkey-socket.test.mjs scripts/parser-transport.test.ts scripts/kitchen-planning.test.ts scripts/nixld-sandbox.test.ts scripts/socket-relay.test.ts scripts/native-auth-navigation.test.ts
       - run: node scripts/prepare-services.mjs
       - run: node scripts/prepare-media.mjs
       - run: node scripts/package-upstream.mjs
