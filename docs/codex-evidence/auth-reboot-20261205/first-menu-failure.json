@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "95afbd38a2a2bf84cdbd303f30ae1970b63db2b8",
+  "passed": false,
+  "phase": "1:open-user-menu",
+  "error": "Error: window(id 1048576).getByRole(\"menu\", { name: \"User menu\", exact: true }): still no visible element after 5000 ms",
+  "page": {
+    "href": "/",
+    "ready": "complete",
+    "bodyPresent": true,
+    "cssAttached": true,
+    "recovery": null,
+    "alerts": []
+  },
+  "samples": [],
+  "priorFailureErased": false
+}
