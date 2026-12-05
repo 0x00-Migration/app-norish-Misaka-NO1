@@ -9,10 +9,10 @@ export function isNativeAuthRuntime(origin = globalThis.location?.origin): boole
 export async function completeNativeAuthentication(
   router: AuthRouter,
   destination: string,
-  refreshSession: () => Promise<unknown>,
+  refreshSession: () => Promise<boolean>,
 ): Promise<boolean> {
   if (!isNativeAuthRuntime()) return false;
-  await refreshSession();
+  if (!(await refreshSession())) throw new Error("The authenticated session could not be confirmed");
   leaving = false;
   router.replace(destination);
   router.refresh();

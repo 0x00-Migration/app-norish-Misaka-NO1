@@ -1,5 +1,5 @@
 diff --git a/apps/web/features/auth/components/email-password-form.tsx b/apps/web/features/auth/components/email-password-form.tsx
-index 270cb88..3b1a5d2 100644
+index 270cb88..4d580bb 100644
 --- a/apps/web/features/auth/components/email-password-form.tsx
 +++ b/apps/web/features/auth/components/email-password-form.tsx
 @@ -1,13 +1,16 @@
@@ -16,7 +16,7 @@ index 270cb88..3b1a5d2 100644
  import { useTranslations } from "next-intl";
  
 -import { signIn } from "@norish/shared/lib/auth/client";
-+import { signIn, useSession } from "@norish/shared/lib/auth/client";
++import { signIn, useSession, authClient } from "@norish/shared/lib/auth/client";
  import { APP_ROOT } from "@norish/shared/lib/base-path";
  
  import { AuthAlert } from "./auth-alert";
@@ -29,7 +29,7 @@ index 270cb88..3b1a5d2 100644
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
    const [isLoading, whileLoading] = usePending();
-@@ -30,19 +35,23 @@ export function EmailPasswordForm({
+@@ -30,19 +35,24 @@ export function EmailPasswordForm({
    const handleSubmit = async (e: React.SubmitEvent) => {
      e.preventDefault();
      setError(null);
@@ -50,7 +50,8 @@ index 270cb88..3b1a5d2 100644
 -          else setIsLeaving(true);
 +          else {
 +            setIsLeaving(true);
-+            if (native) await completeNativeAuthentication(router, safeOrigin(callbackUrl) ?? APP_ROOT, () => refetch({ query: { disableCookieCache: true } }));
++            const expectedUserId = result.data.user.id;
++            if (native) await completeNativeAuthentication(router, safeOrigin(callbackUrl) ?? APP_ROOT, async () => { await refetch({ query: { disableCookieCache: true } }); const current = authClient.$store.atoms.session?.get(); return Boolean(current && !current.error && current.data?.user?.id === expectedUserId); });
 +          }
          })
 -        .catch(() => setError(t("errors.generic")))
@@ -59,7 +60,7 @@ index 270cb88..3b1a5d2 100644
    };
  
 diff --git a/apps/web/features/auth/components/signup-form.tsx b/apps/web/features/auth/components/signup-form.tsx
-index c812081..f8624d1 100644
+index c812081..5d4d8cf 100644
 --- a/apps/web/features/auth/components/signup-form.tsx
 +++ b/apps/web/features/auth/components/signup-form.tsx
 @@ -1,6 +1,8 @@
@@ -76,7 +77,7 @@ index c812081..f8624d1 100644
  import { useTranslations } from "next-intl";
  
 -import { signUp } from "@norish/shared/lib/auth/client";
-+import { signUp, useSession } from "@norish/shared/lib/auth/client";
++import { signUp, useSession, authClient } from "@norish/shared/lib/auth/client";
  import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@norish/shared/lib/auth/password";
  import { APP_ROOT } from "@norish/shared/lib/base-path";
  
@@ -89,7 +90,7 @@ index c812081..f8624d1 100644
    const [name, setName] = useState("");
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
-@@ -42,24 +46,26 @@ export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
+@@ -42,24 +46,27 @@ export function SignupForm({ callbackUrl = APP_ROOT }: SignupFormProps) {
    const handleSubmit = async (e: React.SubmitEvent) => {
      e.preventDefault();
      setError(null);
@@ -112,8 +113,9 @@ index c812081..f8624d1 100644
 +            // Keep the native client alive; retain the upstream browser navigation.
              setIsLeaving(true);
 -            location.assign(safeOrigin(callbackUrl) ?? APP_ROOT);
++            const expectedUserId = result.data.user.id;
 +            const destination = safeOrigin(callbackUrl) ?? APP_ROOT;
-+            if (!(await completeNativeAuthentication(router, destination, () => refetch({ query: { disableCookieCache: true } })))) location.assign(destination);
++            if (!(await completeNativeAuthentication(router, destination, async () => { await refetch({ query: { disableCookieCache: true } }); const current = authClient.$store.atoms.session?.get(); return Boolean(current && !current.error && current.data?.user?.id === expectedUserId); }))) location.assign(destination);
            }
          })
 -        .catch(() => setError(t("errors.generic")))
