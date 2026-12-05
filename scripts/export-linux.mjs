@@ -22,7 +22,20 @@ const documents = ['LICENSE', 'README.md', 'THIRD_PARTY_NOTICES.md',
   'docs/gemini/evidence/offline-core-1.2.3.json', 'docs/gemini/evidence/installed-actions-1.2.3.json',
   'docs/gemini/evidence/native-action-sync-1.2.3.json', 'docs/gemini/evidence/installed-kitchen-tools-1.2.3.json',
   'docs/gemini/evidence/media-decode-1.2.3.json', 'docs/gemini/evidence/ui-audit-1.2.3.json',
-  'docs/gemini/evidence/ui-1.2.3'];
+  'docs/gemini/evidence/ui-1.2.3',
+  'docs/codex-delivery-checklist.md', 'docs/codex-linux-delivery.md', 'docs/codex-linux-artifact.json',
+  'docs/codex-official-faq-alignment.md', 'docs/codex-date-input.md', 'docs/codex-native-ui-repro.md',
+  'docs/codex-manual-confirmation.md', 'docs/codex-evidence/manual-confirmation-20261205',
+  'docs/codex-auth-reboot.md', 'docs/codex-evidence/auth-reboot-20261205',
+  'docs/codex-evidence/ci-95afbd3', 'docs/codex-evidence/ci-95afbd3-acceptance.json',
+  'docs/gemini/auth-navigation-task.md', 'docs/gemini/auth-navigation-diagnosis.md',
+  'docs/gemini/auth-navigation-review.md',
+  'docs/gemini/evidence/auth-navigation/bounded-trials-95afbd3.json',
+  'docs/gemini/evidence/auth-navigation/repro-trial8-redacted.log',
+  'docs/gemini/evidence/auth-navigation/codex-environment-review.json'];
+// Track the actual checkout producing this archive, separately from historical evidence.
+const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+if (!/^[0-9a-f]{40}$/.test(sourceCommit)) throw new Error('无法确定归档源码提交。');
 const archive = join(output, `${name}.tar.gz`);
 const manifest = JSON.parse(readFileSync(join(build, 'package.json'), 'utf8'));
 if (!manifest.acde?.apps?.some(app => app.id === 'norish')) throw new Error('构建清单中缺少 Norish。');
@@ -38,12 +51,12 @@ const hash = createHash('sha256');
 for await (const chunk of createReadStream(archive)) hash.update(chunk);
 const sha256 = hash.digest('hex');
 const metadata = {
-  time: new Date().toISOString(), file: `${name}.tar.gz`, bytes: statSync(archive).size,
+  time: new Date().toISOString(), sourceCommit, file: `${name}.tar.gz`, bytes: statSync(archive).size,
   sha256, platform: 'linux', arch: 'x64', version: manifest.version,
   upstream: JSON.parse(readFileSync(join(root, 'runtime/target.json'), 'utf8')).upstream,
   frontendBuildId: readFileSync(join(build, 'backend/runtime/norish/apps/web/.next/BUILD_ID'), 'utf8').trim(),
   entries: ['package.json', 'backend', 'web', ...documents],
-  note: 'Local validation candidate; see docs/codex-validation-report.md for passed checks and remaining limitations.',
+  note: 'Build output; see docs/codex-delivery-checklist.md. Bundled historical evidence applies only to its recorded source and archive, not automatically to this build.',
 };
 writeFileSync(join(output, `${name}.json`), JSON.stringify(metadata, null, 2) + '\n');
 writeFileSync(join(output, `${name}.sha256`), `${sha256}  ${name}.tar.gz\n`);

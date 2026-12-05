@@ -1,15 +1,21 @@
 # Norish for Dopame OS
 
-> 2026-12-05：实际完整成品源码95afbd3，CI47413603795成功；ZIP/tar校验并在VM1/VM3安装。断网核心四流程、12动作、六规划例、音频、三新窗通过；30场景加窄屏日期共31图已核查。277个Node与46个Python依赖无许可全文缺项，415记录摘要及92份Python许可路径通过。真实总管六种声明动作、8次业务调用及系统原有rule33批准通过；纯UI跨进程读取仍失败，人工确认未验证，旧认证空文档根因未证明，未宣称所有要求或加分全部通过。没有启动Gemini。 [最新证据](docs/codex-build-status.md)。以下历史阶段保留各自对象与范围。
+将 [Norish](https://github.com/norish-recipes/norish) 迁移到 Dopame OS，保留账号、菜谱、排餐、购物清单和多窗口同步，新增四个本地厨房规划工具，提供六个总管 Actions。上游基线 v0.27.0-beta，AGPL-3.0。
 
-> 2026-12-04 最新进展：完整包fbb8445、CI47313441909成功并独立断网安装复验通过四条核心迁移流程；样式加载恢复三种故障注入及三次新窗通过，补入19项原许可，仍有6项来源/范围缺口。总管纯UI系统限制仍在。[最新状态](docs/codex-build-status.md)、[成品证据](docs/codex-evidence/ci-fbb8445-acceptance.json)。
+已实际安装复验的应用源码为 **95afbd3**；CLI、SDK、runtime 使用赛事 FAQ 指定的 **1.2.3**。后续文档和打包改动不改变该历史验收包身份。核心四流程、12 次原生动作、六个规划用例和 31 张界面截图已验证；真实总管在额外 VM3 官方组件诊断环境完成六种动作、8 次业务调用。证据与环境边界见 [交付清单](docs/codex-delivery-checklist.md)。
 
+**已知问题：认证后存在偶发空白，尚未修复。** 重启后十轮登录通过不能证明根治。当前不宣称已满足“核心流程连续两遍无空白”的最终质量要求。总管跨进程纯界面读取受平台限制，按官方 FAQ 使用 Actions；VM3 诊断组合也不能冒称正式评测镜像。
 
-> 用户于 2026-12-04 澄清：acdev 尽量使用最新版，Dopame 尽量使用 1.2.3 稳定版；每完成一个大阶段提交并推送一次。此前把 acdev / SDK / runtime 全部固定为 1.2.3 属于理解错误。已经完成的 1.2.3 构建和回归仍是有效的版本实测记录；系统镜像、原生 acdes 与工具版本须分别记录。
+## 安装与启动
 
-本轮已完成 **acdev / SDK / runtime 1.2.3** 的稳定工具链回归。最新后端已由独立账号在该版本完成断网成品复验：注册登录、手动创建菜谱、周三晚餐与购物清单、双窗口双向勾选同步（`1680 / 775 ms`，无刷新或调试注入），并核对关闭最后窗口后的持久化。证据见 [1.2.3 独立报告](docs/gemini/validation-report-1.2.3-20261203.md) 和 [实际验证记录](docs/codex-validation-report.md)。26.11 / 2.0.7 的实验仅作兼容性参考。
+面向 Dopame OS / Linux x86_64。成品已包含 PostgreSQL、Valkey、Python、解析服务和媒体工具，目标机首次启动无需现场安装这些依赖；在线菜谱导入和模型服务需要网络，手工菜谱、排餐和清单可离线使用。
 
-完整上游测试（9503 个 Vitest 用例和 11 个 Python 用例）、全仓 lint/typecheck/i18n 已通过；本轮 Linux 后端严格类型检查、**15 项本仓回归**、生产构建、12 次原生动作、规划工具、音频和 30 场景 UI 复验通过。新官方原生 OS 的真实总管业务与系统规则审批已通过；纯界面仍未通过，Dopame 1.2.3 稳定版结果也未认定，不预认定加分。当前阶段已授权提交推送，最终包fbb8445云端及下载包复验已通过，发行归档身份以对应元数据和构建状态为准，旧归档不能代替新构建的验收结果。
+1. 从仓库 [Actions](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions) 选择目标提交的成功构建，下载对应 package artifact；外层 ZIP 中有 Linux tar.gz、SHA256 和元数据。
+2. 在 Linux 校验 tar.gz 的 SHA256，再解压。解压后的 norish-dopame-linux-x64 **目录内容**应放入当前用户的 $XDG_DATA_HOME/acde/packages/norish-dopame/，默认是 ~/.local/share/acde/packages/norish-dopame/；package.json 应直接位于该目录。保留执行位和软链接，不要用 Windows 解压内层 Linux tar。
+3. 在 Dopame 应用列表打开 Norish，在应用内注册自己的账号；应用不内置默认账号。首次启动初始化私有服务，等待登录页面出现。
+4. 更新前关闭所有 Norish 窗口，只备份/替换程序目录，保留应用数据；不要清空 HOME。安装包与业务数据分开管理，详见 [安装和包身份](docs/codex-linux-delivery.md)。
+
+当前已安装验证包的完整 SHA256、BUILD_ID、CI 和下载位置以 [归档元数据](docs/codex-linux-artifact.json) 为准；其他提交的新包应使用其自身附带元数据，不能沿用旧包摘要。
 
 ## 原项目
 
@@ -45,7 +51,7 @@ git submodule update --init --recursive
 bun install --frozen-lockfile
 node scripts/prepare-upstream.mjs
 cd .work/upstream
-bun install --ignore-scripts
+SKIP_PARSER_API_INSTALL=1 bun install --ignore-scripts
 cd apps/web
 SKIP_ENV_VALIDATION=1 NODE_ENV=production DATABASE_URL=postgresql://build:build@localhost:5432/build NEXT_TELEMETRY_DISABLED=1 node --import tsx node_modules/next/dist/bin/next build --webpack
 cd ../../../..
@@ -100,17 +106,28 @@ CI 使用上述完整构建顺序。`scripts/install-acdev-ci.mjs` 保留官方�
 | 菜单预算比较 | 汇总两份菜单的预计费用，比较预算差额和节省金额 | 预算 40；A 输入 `炒蛋 | 12.50`、`蒸鱼 | 30.00`；B 输入 `咖喱 | 25.00`、`青菜 | 8.00` → A 42.50、超支 2.50；B 33、剩余 7；B 少花 9.50。 |
 | 家庭备菜分工 | 按每人可投入的分钟数分配完整任务，列出未分配任务 | 任务 20、8、5 分钟；成员 `小明 | 20`、`小红 | 15` → 小明 20 分钟、小红 13 分钟，所有任务分配。改为每人 5 分钟 → 超出容量的任务单独列出，不能显示全部完成。 |
 
-规划工具都有字段标签、错误文字和可选择复制的结果文本。输入变化后旧结果会清空。排程与分工采用启发式算法，不保证最优；备菜日期只按用户输入的保存天数计算；预算只比较同币种的手动估价。空输入、错误日期、负数、小数分钟和格式错误应显示错误，不能生成伪成功结果。更多边界交 Gemini 检测。
+规划工具都有字段标签、错误文字和可选择复制的结果文本。输入变化后旧结果会清空。排程与分工采用启发式算法，不保证最优；备菜日期只按用户输入的保存天数计算；预算只比较同币种的手动估价。空输入、错误日期、负数、小数分钟和格式错误应显示错误，不能生成伪成功结果。已测范围见 [规划证据](docs/codex-evidence/ci-95afbd3/installed-codex-kitchen-tools.json)。
 
 另有适配入口：**Open app link** 可粘贴打开本应用的菜谱或分享链接；**Open another window** 打开同一用户的第二窗口。它们服务于平台迁移，不作为额外新增功能分申报。
 
-## 总管
+## 总管 Actions
 
-页面语义补丁已补充核心字段、图标按钮、日期按钮、标签和主图名称，核心流程语义操作已在断网 UI 整例通过；真实总管直接操作界面的业务闭环仍待验收。
+先在 Norish 登录，再让总管发现应用并调用声明动作；操作使用当前登录用户权限。按照官方 FAQ，第三方应用由 Actions 提供总管操作入口，不要求总管跨进程读取其页面。系统是否需要人工确认取决于原生策略，不能把应用成功返回等同于用户已审批。
 
-已声明并实现六个动作：`search_recipes`、`create_recipe`、`plan_recipe`、`recipe_to_groceries`、`list_groceries`、`set_grocery_done`。参数和用途见 `acde.config.jsonc`，调用交接见 [总管动作](docs/codex-actions-handoff.md)。沿用当前登录会话和原版服务鉴权；写入只有收到后端成功结果才报告完成，响应中断时应先查询结果，不能直接重试创建或累加购物项。
+测试样例：新建唯一名称的两人份番茄炒蛋（番茄 200 克、鸡蛋 2 个；步骤“切番茄并打散鸡蛋”“炒熟鸡蛋后加入番茄翻炒”），排入 2026-12-09 Dinner，再按四人份生成清单。
 
-六个动作已在 `1.2.3` 配套运行时完成 12 次原生调用与边界验证，调试结果不代表总管审批通过。26.11 参考环境已用真实总管完成六动作调用及页面核对，但未触发系统确认页。1.2.3 的独立兼容诊断已使用官方 stdio 桌面后端打通模型回复；真实业务调用被本地主机会话缺少 `apps.list`、`inspect.snapshot` 等接口阻断，且系统风险审批器不可用，业务与审批未通过。具体版本、官方桌面包差异和证据边界见 [总管诊断](docs/codex-boss-123-status.md)。
+| 动作 | 对应任务及测试数据 | 预期结果 |
+| --- | --- | --- |
+| search_recipes | 用唯一菜谱名作为 search；创建前后各查询一次 | 返回当前用户可见的 ID、名称、份数；创建后找到新菜谱 |
+| create_recipe | 上述 name、servings=2、两项 ingredients 和两条 steps | 只创建一次，成功返回 recipeId，界面能查看食材与步骤 |
+| plan_recipe | recipeId、date=2026-12-09、slot=Dinner | 当天晚餐出现菜谱；此动作不自动生成清单 |
+| recipe_to_groceries | recipeId、servings=4 | 清单得到番茄 400 克、鸡蛋 4 个 |
+| list_groceries | 空对象 | 返回清单 ID、数量、单位和完成状态 |
+| set_grocery_done | 使用查询返回的鸡蛋 groceryId，isDone=true | 鸡蛋为已购；再次查询及 UI 状态一致 |
+
+参数上限、JSON 调用和失败处理见 [动作接口](docs/codex-actions-handoff.md)。创建、排餐、加入清单可能产生累加；响应中断时先查询，不要盲目重试。多窗口状态应无需手动刷新同步。新账号已有数据时以本次新增量核对，不假定清单为空。
+
+12 次原生动作和独立 UI 回归属于稳定 1.2.3 实测；真实总管 8 次业务调用及系统规则批准属于 VM3 诊断环境，两者不混称。另一次用户授权的“只这一次”人工确认使用独立夹具，不是 Norish 删除业务测试，不自行认定赛事加分。
 
 ## AI 工具
 
