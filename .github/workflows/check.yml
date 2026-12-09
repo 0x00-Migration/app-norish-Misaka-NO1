@@ -58,6 +58,11 @@ jobs:
       - run: acdev check --platform linux
       - run: acdev build
       - run: node scripts/export-linux.mjs
+      - name: Verify exported package
+        working-directory: .work/releases
+        run: |
+          sha256sum -c norish-dopame-linux-x64.sha256
+          node -e 'const metadata = require("./norish-dopame-linux-x64.json"); if (metadata.sourceCommit !== process.env.GITHUB_SHA) throw new Error("Package source commit does not match the workflow commit"); console.log(`Verified package source ${metadata.sourceCommit}`);'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ github.sha }}

@@ -1,4 +1,21 @@
-# 交付清单（2026-12-05）
+# 评委验收清单（CES 11）
+
+正式验收以指定仓库 `main` 在截止时的源码为准。当前核对的提交是 `d4848547555b160d861446722917fea53494e84d`，对应 GitHub 构建已通过。验收环境为官方 Dopame OS `20261209-1`，客机 `acdes 0.2.1-ces.15`，构建使用 `acdev 1.2.3-ces.11`。正式赛截止为北京时间 2026 年 12 月 10 日 23:59:59。[公开仓库](https://github.com/0x00-Migration/app-norish-Misaka-NO1/tree/d4848547555b160d861446722917fea53494e84d) · [对应 CI](https://github.com/0x00-Migration/app-norish-Misaka-NO1/actions/runs/48335976292) · [赛事规则](https://0x00.community/zh-CN/events/star-hunter/)
+
+Gemini 在 CES 11 镜像上跑通了根路径 282 项浏览器用例和 `/norish` 10 项用例。完整工作区测试的首次运行有一个任务因 Valkey 未启动而失败；启动后该任务单独复测通过，仍有原有的 6 项跳过。BBC Good Food 炒蛋与 BBC Food 苹果酥粒的成品导入均有通过记录；公开站点拒绝或网络波动可影响重复演示。[本轮修复和日志索引](gemini/ces11-regression-report.md)
+
+## 评委操作顺序
+
+1. 在指定 Dopame 镜像中打开 Norish。用干净的应用账号注册、退出、重新登录，确认进入菜谱库。
+2. 新建两人份番茄炒蛋，录入番茄 200 克、鸡蛋 2 个和两条步骤。保存后关闭窗口并重新打开，确认菜谱和登录仍在。
+3. 把菜谱加入本周晚餐，再生成购物清单。打开第二个 Norish 窗口，分别勾选和取消同一食材，确认另一窗口无需刷新即可同步。
+4. 打开 Norish tools，演示炉灶排程、备菜顺序、预算或分工，并检查无效输入提示。可在浅色和深色主题下检查窄窗口的布局。
+5. 联网时导入 BBC Food 的苹果酥粒，确认菜谱在库内出现。断网验收可独立完成前四步。[公开菜谱样例](https://www.bbc.co.uk/food/recipes/applecrumble_2971)
+6. 如果验收桌面已配置模型服务，按 README 的 Actions 表验证总管入口，并在应用中读回变更。新版镜像的 12 次原生动作测试记录采用开发工具调用，真实总管的记录来自下方历史验收环境。[动作清单](codex-actions-handoff.md)
+
+本地 Linux 预览包的安装方式见仓库 README 的安装步骤。安装前校验归档 SHA-256，解压必须保留可执行位和软链接。正式交付由主办方从指定源码构建。[本地安装说明](../README.md)
+
+## 2026-12-05 历史验收
 
 本轮已重新读取官方选手指南、推荐清单Norish卡片及飞书FAQ，补齐README改动/补丁表和无现场安装服务说明，详见[最终赛事复核](codex-final-delivery-review.md)。
 

@@ -19,6 +19,23 @@
       ]
     },
     {
+      "name": "@ai-sdk/provider-utils",
+      "version": "5.0.90",
+      "declaredLicense": "Apache-2.0",
+      "metadataUrl": "https://registry.npmjs.org/%40ai-sdk%2Fprovider-utils/5.0.90",
+      "publishedIntegrity": "sha512-09F//dlAwT+ButDMb4zRastvb1UOsTpZJqF8vlN4OSif12/nib624vhfGFrVqvsVeCBKAXkLYtYckEHXI/TqYQ==",
+      "status": "publisher-text",
+      "files": [
+        {
+          "file": "ai-sdk_provider-utils-5.0.88-LICENSE.txt",
+          "sha256": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529",
+          "url": "https://raw.githubusercontent.com/vercel/ai/%40ai-sdk%2Fprovider-utils%405.0.90/LICENSE",
+          "ref": "@ai-sdk/provider-utils@5.0.90",
+          "path": "LICENSE"
+        }
+      ]
+    },
+    {
       "name": "@drizzle-team/brocli",
       "version": "0.10.2",
       "declaredLicense": "Apache-2.0",
