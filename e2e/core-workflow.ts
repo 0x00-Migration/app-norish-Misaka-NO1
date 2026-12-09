@@ -15,6 +15,19 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   let app = fixtureApp ?? await acde.open('norish');
   await app.fill();
   const userName = 'Offline Acceptance';
+  const waitForSignedInWindow = async (window: AppWindow) => {
+    const account = window.getByRole('button', { name: 'Open user menu', exact: true });
+    const deadline = Date.now() + 75_000;
+    while (Date.now() < deadline) {
+      try {
+        if (await account.isVisible()) return;
+      } catch (error) {
+        if (!(error instanceof Error) || !error.message.includes('the page went away')) throw error;
+      }
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    await expect(account).toBeVisible({ timeout: 1000 });
+  };
   const email = `offline-${Date.now()}@example.test`;
   const password = randomBytes(18).toString('base64url');
   const wednesday = new Date();
@@ -33,14 +46,19 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   await app.getByRole('link', { name: 'Sign up', exact: true }).waitFor({ timeout: 30000 });
   console.log('CORE_STEP signup');
   await app.getByRole('link', { name: 'Sign up', exact: true }).click();
-  await app.getByLabel('Name', { exact: true }).fill(userName);
-  await app.getByLabel('Email', { exact: true }).fill(email);
-  await app.getByLabel('Password', { exact: true }).fill(password);
-  await app.getByLabel('Confirm password', { exact: true }).fill(password);
-  await app.getByRole('button', { name: 'Create account', exact: true }).click();
+  const createAccount = app.getByRole('button', { name: 'Create account', exact: true });
+  for (let attempt = 0; attempt < 5; attempt++) {
+    await app.getByLabel('Name', { exact: true }).fill(userName);
+    await app.getByLabel('Email', { exact: true }).fill(email);
+    await app.getByLabel('Password', { exact: true }).fill(password);
+    await app.getByLabel('Confirm password', { exact: true }).fill(password);
+    // If the first input arrived before hydration, wait for the controlled form to accept it.
+    if (await expect(createAccount).toBeEnabled({ timeout: 1000 }).then(() => true, () => false)) break;
+  }
+  await createAccount.click();
   await expect(app.getByRole('heading', { name: 'Your library', exact: true })).toBeVisible({ timeout: 20000 });
   const openUserMenu = async () => {
-    const trigger = app.getByRole('button', { name: userName, exact: true });
+    const trigger = app.getByRole('button', { name: 'Open user menu', exact: true });
     const menu = app.getByRole('menu', { name: 'User menu', exact: true });
     for (let attempt = 0; attempt < 5; attempt++) {
       await trigger.click();
@@ -89,14 +107,15 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   await windowCount(0);
   app = await acde.open('norish');
   await app.fill();
-  await expect(app.getByRole('button', { name: userName, exact: true })).toBeVisible({ timeout: 30000 });
+  await waitForSignedInWindow(app);
   await openGroceries(app);
   await expect(app.getByRole('checkbox', { name: /番茄/ })).toBeVisible({ timeout: 15000 });
   await expect(app.getByRole('checkbox', { name: /鸡蛋/ })).toBeVisible();
   await app.getByRole('link', { name: 'Calendar', exact: true }).click();
   await expect(app.getByRole('button', { name: new RegExp(`^${recipeName}`) })).toBeVisible({ timeout: 15000 });
   await app.getByRole('link', { name: 'Recipes', exact: true }).click();
-  await app.getByRole('heading', { name: recipeName, exact: true }).click();
+  // The same saved recipe can appear in more than one library section.
+  await app.getByRole('heading', { name: recipeName, exact: true }).first().click();
   await expect(app.getByRole('heading', { name: recipeName, exact: true, level: 1 })).toBeVisible({ timeout: 15000 });
   await expect(app.getByRole('button', { name: '1 清洗番茄并切片。', exact: true })).toBeVisible();
   await expect(app.getByRole('button', { name: '2 加入鸡蛋炒熟。', exact: true })).toBeVisible();
@@ -113,7 +132,7 @@ export async function runCoreWorkflow({ app: fixtureApp, acde, expect }: { app: 
   const first = acde.window({ id: rows[0].id });
   for (const window of [first, second]) {
     await window.focus();
-    await expect(window.getByRole('button', { name: userName, exact: true })).toBeVisible({ timeout: 30000 });
+    await waitForSignedInWindow(window);
     await window.fill();
     await openGroceries(window);
     await expect(window.getByRole('checkbox', { name: /番茄/ })).toBeVisible({ timeout: 15000 });

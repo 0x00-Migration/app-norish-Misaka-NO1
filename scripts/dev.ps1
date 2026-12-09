@@ -11,7 +11,7 @@ $toolRoot = Join-Path $workspaceRoot '.tools'
 $bunBin = Join-Path $toolRoot 'bun/node_modules/.bin'
 $bunRelease = Join-Path $toolRoot 'bun-release/bun-windows-x64'
 $bunPackage = Join-Path $toolRoot 'bun/node_modules/@oven/bun-windows-x64/bin'
-$acdevBin = Join-Path $toolRoot 'acdev/current/bin'
+$acdevBin = Join-Path $toolRoot 'acdev-ces11/current/bin'
 $env:Path = "$bunRelease;$bunPackage;$bunBin;$acdevBin;$env:Path"
 if (!(Get-Command acdev -ErrorAction SilentlyContinue)) {
     throw 'acdev 未安装。请按 README 的开发环境说明安装。'

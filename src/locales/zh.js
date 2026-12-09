@@ -1,4 +1,5 @@
 export default {
-  intro: '编辑 index.html 和 src/main.js，acdev dev 会自动刷新页面。',
-  status: '语言 {language} · {time}',
+  starting: '正在启动 Norish…',
+  startupTimeout: 'Norish 启动时间超出预期。',
+  retry: '重试',
 }

@@ -2,6 +2,8 @@ type AuthRouter = { replace(href: string): void; refresh(): void };
 let leaving = false;
 
 export function isNativeAuthRuntime(origin = globalThis.location?.origin): boolean {
+  // The native runtime assigns this origin to its embedded webview.
+  // eslint-disable-next-line sonarjs/no-clear-text-protocols
   return origin === "http://acde.local";
 }
 

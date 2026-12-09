@@ -27,14 +27,22 @@ try {
   const app = await acde.open('norish');
   await app.fill();
   // A repeated validation may reuse only this dedicated test account's previous cookie.
-  const account = app.getByRole('button', { name: 'Offline Acceptance', exact: true });
+  const account = app.getByRole('button', { name: 'Open user menu', exact: true });
   const signUp = app.getByRole('link', { name: 'Sign up', exact: true });
-  const ready = Date.now() + 30000;
-  while (!(await signUp.isVisible()) && !(await account.isVisible())) {
+  const ready = Date.now() + 75_000;
+  let signedIn = false;
+  for (;;) {
+    try {
+      signedIn = await account.isVisible();
+      if (signedIn || await signUp.isVisible()) break;
+    } catch (error) {
+      // The native startup page hands off to the app in the same window.
+      if (!(error instanceof Error) || !error.message.includes('the page went away')) throw error;
+    }
     if (Date.now() > ready) throw new Error('Installed application did not show authentication or library: ' + JSON.stringify(await app.evaluate('({ url: location.href, text: document.body?.innerText?.slice(0, 2000) ?? null, ready: document.readyState })')));
     await new Promise(resolve => setTimeout(resolve, 200));
   }
-  if (await account.isVisible()) {
+  if (signedIn) {
     const signOut = app.getByRole('menuitem', { name: 'Sign out', exact: true });
     for (let attempt = 0; attempt < 8 && !(await signOut.isVisible()); attempt++) {
       await account.click();

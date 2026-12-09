@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareProductionOverrides } from './prepare-production-overrides.mjs';
@@ -33,6 +33,7 @@ const bun = process.env.BUN_EXECUTABLE || 'bun';
 // not services used by the installed application. Keep native optional packages.
 const install = spawnSync(bun, ['install', '--production', '--omit=peer', '--ignore-scripts', '--os=linux', '--cpu=x64', '--libc=glibc'], { cwd: target, stdio: 'inherit' });
 if (install.status !== 0) throw new Error('运行依赖安装失败');
+rmSync(join(target, 'node_modules/.bun-cache'), { recursive: true, force: true });
 const compile = spawnSync(bun, [join(root, 'scripts/transpile-server.ts')], { cwd: root, stdio: 'inherit' });
 if (compile.status !== 0) throw new Error('自定义后端编译失败');
 writeFileSync(join(root, 'runtime/target.json'), JSON.stringify({

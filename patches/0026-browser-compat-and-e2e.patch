@@ -1,0 +1,396 @@
+diff --git a/apps/web/__tests__/e2e/ai/household-categories.e2e.ts b/apps/web/__tests__/e2e/ai/household-categories.e2e.ts
+index 532c40e..9e3b1da 100644
+--- a/apps/web/__tests__/e2e/ai/household-categories.e2e.ts
++++ b/apps/web/__tests__/e2e/ai/household-categories.e2e.ts
+@@ -87,7 +87,10 @@ test("a household adds Drinks from the form and filters by it; another is never
+       "aria-pressed",
+       "true"
+     );
+-    await a.page.getByRole("button", { name: "Save Changes" }).click();
++    await a.page
++      .getByTestId("recipe-editor-footer-actions")
++      .getByRole("button", { name: "Save Changes" })
++      .click();
+     await waitForRecipe(aiStack.baseURL, aCookies, mojitoId, (recipe) =>
+       recipe.categories.includes("Drinks")
+     );
+diff --git a/apps/web/__tests__/e2e/ai/ingredient-linking.e2e.ts b/apps/web/__tests__/e2e/ai/ingredient-linking.e2e.ts
+index 8f25caf..417e764 100644
+--- a/apps/web/__tests__/e2e/ai/ingredient-linking.e2e.ts
++++ b/apps/web/__tests__/e2e/ai/ingredient-linking.e2e.ts
+@@ -264,7 +264,10 @@ test("attaching from the picker asks for the amount, and Escape keeps the whole
+   await expect(serveChips.getByText("9 grams pepper")).not.toBeVisible();
+   await expect(serveChips.getByText("pepper", { exact: true })).toBeVisible();
+ 
+-  await page.getByRole("button", { name: "Save Changes" }).click();
++  await page
++    .getByTestId("recipe-editor-footer-actions")
++    .getByRole("button", { name: "Save Changes" })
++    .click();
+   await expect(page).toHaveURL(/\/recipes\/[^/]+$/, { timeout: 30_000 });
+ 
+   // Stored as shares of the line: 2.5 of the 5 g salt is 0.5; the escaped
+diff --git a/apps/web/__tests__/e2e/ai/page-renderers.e2e.ts b/apps/web/__tests__/e2e/ai/page-renderers.e2e.ts
+index e6128ab..65333c9 100644
+--- a/apps/web/__tests__/e2e/ai/page-renderers.e2e.ts
++++ b/apps/web/__tests__/e2e/ai/page-renderers.e2e.ts
+@@ -177,7 +177,13 @@ test.describe("the Chromium browser", () => {
+     await card.scrollIntoViewIfNeeded();
+     // Disabled until the card's query returns, and press() does not wait for enabled.
+     await expect(chromiumSwitch).toBeEnabled();
+-    await submitMutation(page, "admin.testPageRenderer", () => chromiumSwitch.press("Space"));
++    await submitMutation(
++      page,
++      "admin.testPageRenderer",
++      () => chromiumSwitch.press("Space"),
++      // Wait past pageRenderers DEFAULT_TIMEOUT_MS (45 s) when the hostname resolves to a blackhole IP.
++      { timeout: 60_000 }
++    );
+     // eslint-disable-next-line sonarjs/no-clear-text-protocols -- the example compose file's chromium service, without TLS
+     await expect(card.getByLabel("Chromium endpoint")).toHaveValue("http://chromium:9222");
+     // The compose service's name does not resolve on the runner.
+diff --git a/apps/web/__tests__/e2e/ai/recipe-enrichment.e2e.ts b/apps/web/__tests__/e2e/ai/recipe-enrichment.e2e.ts
+index 61c10e5..de3cf55 100644
+--- a/apps/web/__tests__/e2e/ai/recipe-enrichment.e2e.ts
++++ b/apps/web/__tests__/e2e/ai/recipe-enrichment.e2e.ts
+@@ -133,7 +133,10 @@ async function createManuallyAndOpen(name: string): Promise<void> {
+   // parsed ingredient immediately — no debounce window left to outwait.
+   await page.getByPlaceholder("Step 1: Describe the step...").fill("Simmer until tender.");
+ 
+-  await page.getByRole("button", { name: "Create Recipe" }).click();
++  await page
++    .getByTestId("recipe-editor-footer-actions")
++    .getByRole("button", { name: "Create Recipe" })
++    .click();
+ 
+   await expect(page).toHaveURL(/\/recipes\/[^/]+$/, { timeout: 30_000 });
+   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible({ timeout: 30_000 });
+diff --git a/apps/web/__tests__/e2e/ai/recipe-provenance.e2e.ts b/apps/web/__tests__/e2e/ai/recipe-provenance.e2e.ts
+index 94c5e16..9db8952 100644
+--- a/apps/web/__tests__/e2e/ai/recipe-provenance.e2e.ts
++++ b/apps/web/__tests__/e2e/ai/recipe-provenance.e2e.ts
+@@ -434,7 +434,10 @@ test("a manually picked country reaches the dashboard card without a reload", as
+     await expect(country).toHaveValue("Italy", { timeout: 1_000 });
+   }).toPass({ timeout: 60_000, intervals: [1_000, 2_000, 5_000] });
+ 
+-  await page.getByRole("button", { name: "Save Changes" }).click();
++  await page
++    .getByTestId("recipe-editor-footer-actions")
++    .getByRole("button", { name: "Save Changes" })
++    .click();
+ 
+   // The parked dashboard gains the flag purely through the echo.
+   await expect(card.getByTitle("Italy").first()).toBeVisible({ timeout: 30_000 });
+diff --git a/apps/web/__tests__/e2e/ai/unsaved-recipe-changes.e2e.ts b/apps/web/__tests__/e2e/ai/unsaved-recipe-changes.e2e.ts
+index 21d6d31..d8af6fe 100644
+--- a/apps/web/__tests__/e2e/ai/unsaved-recipe-changes.e2e.ts
++++ b/apps/web/__tests__/e2e/ai/unsaved-recipe-changes.e2e.ts
+@@ -68,7 +68,14 @@ test("a reload asks before the edit is thrown away", async () => {
+ test("Cancel asks before the edit is thrown away", async () => {
+   await editTheName();
+ 
+-  const dialog = await answer(() => page.getByRole("button", { name: "Cancel" }).click(), false);
++  const dialog = await answer(
++    () =>
++      page
++        .getByTestId("recipe-editor-footer-actions")
++        .getByRole("button", { name: "Cancel" })
++        .click(),
++    false
++  );
+ 
+   expect(dialog.message()).toBe(DISCARD);
+   await expectStillEditing();
+diff --git a/apps/web/__tests__/e2e/harness/trpc.ts b/apps/web/__tests__/e2e/harness/trpc.ts
+index 646f757..1773787 100644
+--- a/apps/web/__tests__/e2e/harness/trpc.ts
++++ b/apps/web/__tests__/e2e/harness/trpc.ts
+@@ -20,14 +20,15 @@ import type { SessionCookies } from "./auth";
+ export async function submitMutation(
+   page: Page,
+   procedure: string,
+-  act: () => Promise<void>
++  act: () => Promise<void>,
++  options: { timeout?: number } = {}
+ ): Promise<void> {
+   const [response] = await Promise.all([
+     page.waitForResponse(
+       (candidate) =>
+         candidate.request().method() === "POST" &&
+         new URL(candidate.url()).pathname === `/api/trpc/${procedure}`,
+-      { timeout: 30_000 }
++      { timeout: options.timeout ?? 30_000 }
+     ),
+     act(),
+   ]);
+diff --git a/apps/web/app/(app)/app-shell.tsx b/apps/web/app/(app)/app-shell.tsx
+index 098d33e..7e39405 100644
+--- a/apps/web/app/(app)/app-shell.tsx
++++ b/apps/web/app/(app)/app-shell.tsx
+@@ -4,6 +4,7 @@ import { AuthProviders } from "@/app/providers/auth-providers";
+ import { ArrivalScroll } from "@/components/arrival-scroll";
+ import ClipboardImportPrompt from "@/components/imports/clipboard-import-prompt";
+ import { Navbar } from "@/components/navbar/navbar";
++import { NativeRuntimeProvider } from "@/components/native-runtime";
+ import { QuerySeedBoundary } from "@/components/query-seed-boundary";
+ import { ReaderTodayProvider } from "@/components/reader-today";
+ import AIKeyRejectionPrompt from "@/components/shared/ai-key-rejection-prompt";
+@@ -21,6 +22,8 @@ import {
+ type AppSeed = {
+   /** The request's Device Kind, from its user agent. */
+   deviceKind: DeviceKind;
++  /** Whether the request runs inside Dopame native shell (`http://acde.local`). */
++  nativeRuntime?: boolean;
+   /** Drawn until the session answers; the Offline Cache restores this reader's at hydration. */
+   reader: User;
+   /** The reader's date in their time zone. */
+@@ -38,39 +41,41 @@ type AppSeed = {
+  */
+ export function AppShell({ children, seed }: { children: React.ReactNode; seed?: AppSeed }) {
+   return (
+-    <ReaderTodayProvider value={seed?.readerToday}>
+-      <AuthProviders deviceKind={seed?.deviceKind} reader={seed?.reader}>
+-        {/* Above the providers reading these queries, so their first render has them. */}
+-        <QuerySeedBoundary state={seed?.queries}>
+-          <OfflineCacheController seededUserId={seed?.reader.id}>
+-            <div data-app-container className="relative flex min-h-dvh flex-col overflow-x-clip">
+-              {/* The installed app draws under the status bar (viewport-fit:
+-                  cover): a background fade masks it, phones only, below the nav. */}
+-              <div
+-                aria-hidden
+-                className="from-background via-background/80 dark:via-background/80 pointer-events-none fixed inset-x-0 top-0 z-50 bg-gradient-to-b via-35% to-transparent md:hidden dark:via-40%"
+-                style={{
+-                  height: "calc(env(safe-area-inset-top, 0px) + 0.85rem)",
+-                }}
+-              />
+-              <Navbar />
+-              <main
+-                className={`container mx-auto flex max-w-7xl flex-1 flex-col ${APP_MAIN_HORIZONTAL_PADDING_CLASS} ${APP_MAIN_BOTTOM_PADDING_CLASS}`}
+-                style={{
+-                  paddingTop: "calc(1.5rem + env(safe-area-inset-top))",
+-                }}
+-              >
+-                {children}
+-              </main>
+-              <ArrivalScroll />
+-            </div>
+-            <TimerDock />
+-            <ClipboardImportPrompt />
+-            <AIKeyRejectionPrompt />
+-            <ShellSubscriptions />
+-          </OfflineCacheController>
+-        </QuerySeedBoundary>
+-      </AuthProviders>
+-    </ReaderTodayProvider>
++    <NativeRuntimeProvider value={seed?.nativeRuntime}>
++      <ReaderTodayProvider value={seed?.readerToday}>
++        <AuthProviders deviceKind={seed?.deviceKind} reader={seed?.reader}>
++          {/* Above the providers reading these queries, so their first render has them. */}
++          <QuerySeedBoundary state={seed?.queries}>
++            <OfflineCacheController seededUserId={seed?.reader.id}>
++              <div data-app-container className="relative flex min-h-dvh flex-col overflow-x-clip">
++                {/* The installed app draws under the status bar (viewport-fit:
++                    cover): a background fade masks it, phones only, below the nav. */}
++                <div
++                  aria-hidden
++                  className="from-background via-background/80 dark:via-background/80 pointer-events-none fixed inset-x-0 top-0 z-50 bg-gradient-to-b via-35% to-transparent md:hidden dark:via-40%"
++                  style={{
++                    height: "calc(env(safe-area-inset-top, 0px) + 0.85rem)",
++                  }}
++                />
++                <Navbar />
++                <main
++                  className={`container mx-auto flex max-w-7xl flex-1 flex-col ${APP_MAIN_HORIZONTAL_PADDING_CLASS} ${APP_MAIN_BOTTOM_PADDING_CLASS}`}
++                  style={{
++                    paddingTop: "calc(1.5rem + env(safe-area-inset-top))",
++                  }}
++                >
++                  {children}
++                </main>
++                <ArrivalScroll />
++              </div>
++              <TimerDock />
++              <ClipboardImportPrompt />
++              <AIKeyRejectionPrompt />
++              <ShellSubscriptions />
++            </OfflineCacheController>
++          </QuerySeedBoundary>
++        </AuthProviders>
++      </ReaderTodayProvider>
++    </NativeRuntimeProvider>
+   );
+ }
+diff --git a/apps/web/app/(app)/layout.tsx b/apps/web/app/(app)/layout.tsx
+index fcb58c8..c2b8ee6 100644
+--- a/apps/web/app/(app)/layout.tsx
++++ b/apps/web/app/(app)/layout.tsx
+@@ -3,9 +3,11 @@ import { redirect } from "next/navigation";
+ import { AppShell } from "@/app/(app)/app-shell";
+ import { readQuerySeed } from "@/components/query-seed";
+ import { DESTINATION_HEADER, loginPath } from "@/lib/auth/login-redirect";
++import { isNativeAuthRuntime } from "@/lib/native-auth-navigation";
+ import { readReaderToday } from "@/lib/reader-today-server";
+ import { readRequestProfile } from "@/lib/request-profile";
+ 
++import { SERVER_CONFIG } from "@norish/config/env-config-server";
+ import { deviceBlocks } from "@norish/shared/contracts/zod/device-preferences";
+ 
+ /**
+@@ -37,6 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
+     <AppShell
+       seed={{
+         deviceKind: kind,
++        nativeRuntime: isNativeAuthRuntime(SERVER_CONFIG.AUTH_URL),
+         reader: { id, email, name, image, version },
+         readerToday,
+         queries,
+diff --git a/apps/web/components/native-runtime.tsx b/apps/web/components/native-runtime.tsx
+new file mode 100644
+index 0000000..5d8a312
+--- /dev/null
++++ b/apps/web/components/native-runtime.tsx
+@@ -0,0 +1,30 @@
++"use client";
++
++import type { ReactNode } from "react";
++import { createContext, use, useSyncExternalStore } from "react";
++import { isNativeAuthRuntime } from "@/lib/native-auth-navigation";
++
++const NativeRuntimeContext = createContext<boolean | undefined>(undefined);
++const subscribeNoop = () => () => {};
++
++/** Propagates whether the current shell is running inside the native Dopame runtime. */
++export function NativeRuntimeProvider({
++  value,
++  children,
++}: {
++  value?: boolean;
++  children: ReactNode;
++}) {
++  return <NativeRuntimeContext value={value}>{children}</NativeRuntimeContext>;
++}
++
++/** True on both SSR and client only when served inside Dopame OS (`http://acde.local`). */
++export function useNativeRuntime(): boolean {
++  const seeded = use(NativeRuntimeContext);
++
++  return useSyncExternalStore(
++    subscribeNoop,
++    () => seeded ?? isNativeAuthRuntime(),
++    () => seeded ?? false
++  );
++}
+diff --git a/apps/web/components/page-transition.tsx b/apps/web/components/page-transition.tsx
+index 1992d86..16f74e8 100644
+--- a/apps/web/components/page-transition.tsx
++++ b/apps/web/components/page-transition.tsx
+@@ -1,18 +1,34 @@
+ "use client";
+ 
+ import type { ComponentProps, ReactNode } from "react";
++import { ViewTransition } from "react";
+ import Link from "next/link";
+-import { arriveWhereLeft } from "@/lib/scroll-memory";
++import { usePathname } from "next/navigation";
++import { useNativeRuntime } from "@/components/native-runtime";
++import { arrivesBack, arriveWhereLeft } from "@/lib/scroll-memory";
+ 
+ import { APP_PAGE_COLUMN_CLASS } from "@norish/web/config/css-tokens";
+ 
+ /**
+- * The template wrapper of `(app)`, `(library)` and `recipes`.
+- * React <ViewTransition> is omitted because Dopame OS acde-runtime's startViewTransition/animate
++ * The template of `(app)`, `(library)` and `recipes`, so every navigation remounts one and slides
++ * it. In Dopame OS acde-runtime, <ViewTransition> is omitted because its startViewTransition/animate
+  * stubs leave `<html>` stuck with `opacity: 0; pointer-events: none` after client navigation.
+  */
+ export function PageTransition({ children }: { children: ReactNode }) {
+-  return <div className={APP_PAGE_COLUMN_CLASS}>{children}</div>;
++  const isNative = useNativeRuntime();
++  // The link records the direction (lib/scroll-memory.ts), not transitionTypes: React queues types
++  // on the root, and a transition or Suspense retry that commits before the navigation claims them.
++  const slide = arrivesBack(usePathname()) ? "nav-back" : "nav-forward";
++
++  if (isNative) {
++    return <div className={APP_PAGE_COLUMN_CLASS}>{children}</div>;
++  }
++
++  return (
++    <ViewTransition default="none" enter={slide} exit={slide}>
++      <div className={APP_PAGE_COLUMN_CLASS}>{children}</div>
++    </ViewTransition>
++  );
+ }
+ 
+ /**
+diff --git a/apps/web/features/recipes/recipe-editor-screen.tsx b/apps/web/features/recipes/recipe-editor-screen.tsx
+index a63a62a..feadf73 100644
+--- a/apps/web/features/recipes/recipe-editor-screen.tsx
++++ b/apps/web/features/recipes/recipe-editor-screen.tsx
+@@ -2,6 +2,7 @@
+ 
+ import { useState } from "react";
+ import { useRouter } from "next/navigation";
++import { useNativeRuntime } from "@/components/native-runtime";
+ import { ChipButton } from "@/components/shared/chip-button";
+ import TagInput from "@/components/shared/tag-input";
+ import IngredientInput from "@/features/recipes/components/editor/ingredient-input";
+@@ -64,22 +65,25 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+     servings: errorText("servings"),
+     submit: editor.errors.submit,
+   };
++  const isNativeRuntime = useNativeRuntime();
+   const [newCategory, setNewCategory] = useState("");
+   const [lineMoves, setLineMoves] = useState<LineMoves | null>(null);
+   const [nutritionOpen, setNutritionOpen] = useState(
+     () =>
+-      mode === "edit" &&
+-      (form.calories != null || form.fat != null || form.carbs != null || form.protein != null)
++      !isNativeRuntime ||
++      (mode === "edit" &&
++        (form.calories != null || form.fat != null || form.carbs != null || form.protein != null))
+   );
+   const [provenanceOpen, setProvenanceOpen] = useState(
+     () =>
+-      mode === "edit" &&
+-      Boolean(
+-        form.provenance.originCountry ||
+-        form.provenance.originRegion ||
+-        form.provenance.provenanceNote ||
+-        form.provenance.cuisineIds.length
+-      )
++      !isNativeRuntime ||
++      (mode === "edit" &&
++        Boolean(
++          form.provenance.originCountry ||
++          form.provenance.originRegion ||
++          form.provenance.provenanceNote ||
++          form.provenance.cuisineIds.length
++        ))
+   );
+ 
+   const navigateBack = () => router.back();
+@@ -193,7 +197,10 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+ 
+       <form className="min-w-0 space-y-10">
+         {/* Keep Cancel / Create Recipe in a sticky top bar inside the form so they stay visible while scrolling and within the semantic tree limit. */}
+-        <div className="bg-surface border-border sticky top-2 z-20 flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm md:top-24">
++        <div
++          className="bg-surface border-border sticky top-2 z-20 flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm md:top-24"
++          data-testid="recipe-editor-header-actions"
++        >
+           {renderActions()}
+         </div>
+         {/* 1. Photos */}
+@@ -523,7 +530,10 @@ export function RecipeEditorScreen({ mode, initialData }: RecipeEditorScreenProp
+         </section>
+ 
+         {/* A second entry remains reachable when the native runtime does not keep the sticky bar in view. */}
+-        <div className="bg-surface border-border flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm">
++        <div
++          className="bg-surface border-border flex flex-wrap items-center justify-end gap-3 rounded-2xl border px-4 py-3 shadow-sm"
++          data-testid="recipe-editor-footer-actions"
++        >
+           {renderActions()}
+         </div>
+       </form>

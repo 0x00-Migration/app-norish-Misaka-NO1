@@ -5,12 +5,13 @@ const acde = await Acde.attach({ cwd: process.cwd() });
 const row = (await acde.windows()).find(row => row.app === 'norish');
 if (!row) throw new Error('Open Norish first');
 const app = acde.window({ id: row.id });
-const url = 'https://www.bbcgoodfood.com/recipes/perfect-scrambled-eggs-recipe';
+const url = process.env.NORISH_ACCEPT_URL || 'https://www.bbcgoodfood.com/recipes/perfect-scrambled-eggs-recipe';
+const titlePattern = new RegExp(process.env.NORISH_ACCEPT_TITLE || 'Perfect scrambled eggs', 'i');
 await app.focus();
 await app.getByRole('link', { name: 'Recipes', exact: true }).click();
 await app.getByRole('textbox', { name: 'Search or add recipe...', exact: true }).fill(url);
 const end = Date.now() + 120000;
-while (await app.getByRole('heading', { name: /Perfect scrambled eggs/i }).count() < 1) {
+while (await app.getByRole('heading', { name: titlePattern }).count() < 1) {
   if (Date.now() > end) throw new Error('Public URL import did not produce the recipe within 120 seconds');
   await new Promise(resolve => setTimeout(resolve, 500));
 }

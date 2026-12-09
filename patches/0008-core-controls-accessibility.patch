@@ -355,20 +355,11 @@ diff --git a/apps/web/components/navbar/navbar-user-menu.tsx b/apps/web/componen
 index 85bb7e4..3774251 100644
 --- a/apps/web/components/navbar/navbar-user-menu.tsx
 +++ b/apps/web/components/navbar/navbar-user-menu.tsx
-@@ -88,7 +88,7 @@ export default function NavbarUserMenu({
-         {trigger === "avatar" ? (
-           <Button
-             isIconOnly
--            aria-label="Open user menu"
-+            aria-label={user.name || user.email}
-             className={`relative rounded-full p-0 ${size === "sm" ? "h-11 w-11 min-w-11" : "h-13 w-13"}`}
-             variant="ghost"
-           >
 @@ -115,6 +115,7 @@ export default function NavbarUserMenu({
          ) : (
            <Button
              isIconOnly
-+            aria-label={user.name || user.email}
++            aria-label="Open user menu"
              className="bg-surface-secondary text-foreground rounded-full"
              size="sm"
              variant="tertiary"

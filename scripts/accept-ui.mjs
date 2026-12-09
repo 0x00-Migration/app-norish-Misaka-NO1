@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 const { Acde, expect } = await import(process.env.ACDEV_DRIVER || 'file:///opt/acdev/matched-tools/versions/1.2.3/lib/acdev/dist/driver/index.js');
 const cwd = process.env.NORISH_PROJECT;
+const cli = process.env.ACDEV_GUEST_CLI || '/opt/acdev/matched-tools/bin/acdev';
 if (!cwd || process.env.NORISH_INSTALLED_ACCEPTANCE !== '1') throw Error('Run inside the dedicated installed acceptance session');
 const acde = await Acde.attach({ cwd });
 const row = (await acde.windows()).find(row => row.app === 'norish');
@@ -17,14 +18,14 @@ const shots = [];
 let reference;
 function resize(width) {
   // The desktop's resize action measures the frame; its title bar is 32px.
-  const result = spawnSync('/opt/acdev/matched-tools/bin/acdev', ['act', reference, 'resize', width + 'x672'], { cwd, env: process.env, encoding: 'utf8', timeout: 10000 });
+  const result = spawnSync(cli, ['act', reference, 'resize', width + 'x672'], { cwd, env: process.env, encoding: 'utf8', timeout: 10000 });
   if (result.status !== 0) throw Error('Resize failed: ' + result.stderr);
 }
 async function capture(name) {
   await app.focus();
   await new Promise(resolve => setTimeout(resolve, 400));
   const geometry = await app.evaluate(`({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,theme:document.documentElement.className,url:location.pathname})`);
-  const result = spawnSync(process.env.ACDEV_GUEST_CLI || '/opt/acdev/matched-tools/bin/acdev', ['shot', 'norish', '-o', join(output, name + '.png')], { cwd, env: process.env, encoding: 'utf8', timeout: 20000 });
+  const result = spawnSync(cli, ['shot', 'norish', '-o', join(output, name + '.png')], { cwd, env: process.env, encoding: 'utf8', timeout: 20000 });
   if (result.status !== 0) throw Error('Screenshot failed: ' + result.stderr);
   shots.push({ name, ...geometry });
   console.log('Captured ' + name);
@@ -51,7 +52,7 @@ async function setScheme(scheme) {
     }
     const theme = app.getByRole('menuitem', { name: /^Theme/ });
     for (let i = 0; i < 5 && !(await theme.isVisible()); i++) {
-      await app.getByRole('button', { name: 'Offline Acceptance', exact: true }).click();
+      await app.getByRole('button', { name: 'Open user menu', exact: true }).click();
       await new Promise(resolve => setTimeout(resolve, 300));
     }
     await theme.click();
@@ -60,13 +61,14 @@ async function setScheme(scheme) {
 }
 try {
   await app.focus();
-  const inventory = spawnSync('/opt/acdev/matched-tools/bin/acdev', ['inspect', '--all'], { cwd, env: process.env, encoding: 'utf8' });
+  const inventory = spawnSync(cli, ['inspect', '--all'], { cwd, env: process.env, encoding: 'utf8' });
+  if (inventory.status !== 0) throw inventory.error || Error('Could not inspect windows: ' + inventory.stderr);
   const windowLine = inventory.stdout.split('\n').find(line => line.includes('[app=norish]'));
   reference = windowLine?.match(/\[w\d+\]/)?.[0].slice(1, -1);
   if (!reference) throw Error('Could not identify Norish window');
-  const restore = spawnSync('/opt/acdev/matched-tools/bin/acdev', ['act', reference, 'restore'], { cwd, env: process.env, encoding: 'utf8' });
+  const restore = spawnSync(cli, ['act', reference, 'restore'], { cwd, env: process.env, encoding: 'utf8' });
   if (restore.status !== 0) throw Error('Could not restore window: ' + restore.stderr);
-  const move = spawnSync('/opt/acdev/matched-tools/bin/acdev', ['act', reference, 'move', '40,40'], { cwd, env: process.env, encoding: 'utf8' });
+  const move = spawnSync(cli, ['act', reference, 'move', '40,40'], { cwd, env: process.env, encoding: 'utf8' });
   if (move.status !== 0) throw Error('Could not place window within desktop work area');
   const expandedTools = app.getByRole('button', { name: 'Norish tools', exact: true, expanded: true });
   if (await expandedTools.isVisible()) await expandedTools.click();
@@ -78,7 +80,7 @@ try {
       await navigate('Recipes', 'Your library');
       await capture(label + '-library');
       await app.focus();
-      await app.getByRole('heading', { name: core.recipeName, exact: true }).click();
+      await app.getByRole('heading', { name: core.recipeName, exact: true }).first().click();
       await expect(app.getByRole('heading', { name: core.recipeName, exact: true, level: 1 })).toBeVisible({ timeout: 15000 });
       await capture(label + '-recipe');
       await app.getByRole('button', { name: 'Add', exact: true }).click();
@@ -116,7 +118,7 @@ try {
   await new Promise(resolve => setTimeout(resolve, 800));
   await capture('light-1100-empty-search');
   await search.fill('');
-  const user = app.getByRole('button', { name: 'Offline Acceptance', exact: true });
+  const user = app.getByRole('button', { name: 'Open user menu', exact: true });
   const newRecipe = app.getByRole('menuitem', { name: /^New recipe/ });
   for (let i = 0; i < 5 && !(await newRecipe.isVisible()); i++) {
     await user.click();

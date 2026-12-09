@@ -31,3 +31,6 @@
 - 0022-navbar-inset-centering.patch 将桌面导航栏改为左右边界和自动外边距居中，去掉百分比平移，针对原生窗口最大化/恢复后横向位置未更新的问题；保留滚动偏移补偿、最大宽度和自动隐藏动画。
 - 0023-production-heif-external.patch 将 HEIF 转换模块保留为生产外部依赖，由打包脚本带入实际依赖，避免打包后图片转换缺模块；实际 HEIC 对照记录见交付清单。
 - 0024-native-auth-navigation.patch 接入 `src/native-auth-navigation.ts`，在原生注册、登录和退出时先刷新会话再进行页面内导航，规避整页重载的空白触发路径。16 次冷启动、账号隔离和两轮核心回归见 `docs/codex-auth-navigation-fix.md`；不宣称修复系统底层加载器。
+- 0025-native-login-origin.patch 在原生运行期允许 `http://acde.local` 的代理转发与认证请求来源，确保原生登录/注册请求与回跳识别通过。
+- 0026-browser-compat-and-e2e.patch 通过 `NativeRuntimeProvider` 按运行时（`http://acde.local` vs 标准浏览器）区分 `<ViewTransition>` 与菜谱编辑页折叠区的默认展开状态，为编辑器双操作栏补充 `recipe-editor-header-actions` / `recipe-editor-footer-actions` 区域标识并同步修复 Playwright E2E 定位与 `page-renderers.e2e.ts` 的 `submitMutation` 超时参数。
+- 0027-url-import-resilience.patch 为 HTML 菜谱导入中的可选内嵌视频解析（`parseVideos` / `yt-dlp` / `ffmpeg`）增加 `AsyncLocalStorage` 限时预算（20s）与进程超时上限，避免大图完成后因慢速视频下载阻塞配方保存；并将 WAF `406` 纳入解析拒绝状态集以便触发渲染器回退与前端错误提示。

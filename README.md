@@ -2,7 +2,7 @@
 
 将 [Norish](https://github.com/norish-recipes/norish) 迁移到 Dopame OS，保留账号、菜谱、排餐、购物清单和多窗口同步，新增四个本地厨房规划工具，提供六个总管 Actions。上游基线 v0.27.0-beta，AGPL-3.0。
 
-CLI、SDK、runtime 使用赛事 FAQ 指定的 **1.2.3**。认证跳转已改为保留原生文档并等待客户端会话刷新；16 次独立冷启动、普通账号隔离、两轮完整核心流程及认证后 6 次原生动作调用通过。[认证修复与回归](docs/codex-auth-navigation-fix.md)。
+CLI、SDK 和构建 runtime 使用 **1.2.3-ces.11**，对应 `acdev vm fetch` 下载的 `20261209-1` 镜像。认证跳转保留原生文档并等待客户端会话刷新。此前的 1.2.3 验收涵盖 16 次独立冷启动、普通账号隔离、两轮完整核心流程及认证后 6 次原生动作调用。[认证修复与回归](docs/codex-auth-navigation-fix.md)
 
 历史完整包95afbd3已安装验证四条核心流程、12次原生动作、六个规划用例和31张界面截图；真实总管在额外VM3官方组件诊断环境完成六种动作、8次业务调用。历史包、当前源码开发验证及正式评测分别记录，见[交付清单](docs/codex-delivery-checklist.md)。总管跨进程纯界面读取按官方FAQ使用Actions；本轮结果不代替主办方对最后main的独立构建与验收。
 
@@ -66,7 +66,7 @@ bun install
 
 ### 从源码构建完整 Linux 包
 
-需要 Node.js 26、Bun 1.4.5、acdev 1.2.3、curl 和 tar，构建时联网，目标系统首次运行不现场安装依赖。干净检出后执行：
+需要 Node.js 26、Bun 1.4.5、acdev 1.2.3-ces.11、curl 和 tar。构建时联网，依赖随成品一起打包。干净检出后执行以下命令。
 
 ```sh
 git submodule update --init --recursive
@@ -89,7 +89,7 @@ acdev build
 
 已有 `.work/upstream` 时改用 `node scripts/sync-upstream.mjs`，不要删除其中的调试改动。同步后依赖声明如有变化，重新安装工作副本依赖再构建。Windows 前端构建入口为 `scripts/build-upstream.ps1`，不承担 Python/Linux 原生服务构建。
 
-CI 使用上述完整构建顺序。`scripts/install-acdev-ci.mjs` 保留官方安装器的校验，仅为已遇到的 1.2.3 运行时文件名差异作兼容；安装器快照改变会停止，不能跳过校验继续安装。干净 Linux 检出已完成实际构建；云端运行结果以仓库 Actions 为准。
+CI 使用上述构建顺序。`scripts/install-acdev-ci.mjs` 固定 1.2.3-ces.11 安装器的 SHA-256，由官方安装器校验 SDK 和运行时归档。
 
 ## 服务
 

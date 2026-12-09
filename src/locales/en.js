@@ -1,4 +1,5 @@
 export default {
-  intro: 'Edit index.html and src/main.js; acdev dev reloads the page.',
-  status: 'Language {language} · {time}',
+  starting: 'Starting Norish…',
+  startupTimeout: 'Norish is taking longer than expected to start.',
+  retry: 'Retry',
 }

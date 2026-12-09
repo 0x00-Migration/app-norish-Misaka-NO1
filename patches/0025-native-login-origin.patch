@@ -1,0 +1,78 @@
+diff --git a/apps/web/proxy.ts b/apps/web/proxy.ts
+--- a/apps/web/proxy.ts
++++ b/apps/web/proxy.ts
+@@ -1,6 +1,7 @@
+ import type { NextRequest } from "next/server";
+ import { NextResponse } from "next/server";
+ import { DESTINATION_HEADER, loginPath } from "@/lib/auth/login-redirect";
++import { isNativeAuthRuntime } from "@/lib/native-auth-navigation";
+ import { serverPackage } from "@/lib/server-package";
+ 
+ import { SERVER_CONFIG } from "@norish/config/env-config-server";
+@@ -36,6 +37,11 @@
+ 
+ /** The public origin, from the X-Forwarded headers when a trusted reverse proxy sets them. */
+ function loginOrigin(request: NextRequest): string {
++  // The native runtime can forward the request over localhost while its webview stays on acde.local.
++  if (isNativeAuthRuntime(SERVER_CONFIG.AUTH_URL)) {
++    return SERVER_CONFIG.AUTH_URL;
++  }
++
+   const h = request.headers;
+   const proto = h.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "");
+   const host = h.get("x-forwarded-host") ?? h.get("host");
+diff --git a/apps/web/__tests__/proxy.test.ts b/apps/web/__tests__/proxy.test.ts
+--- a/apps/web/__tests__/proxy.test.ts
++++ b/apps/web/__tests__/proxy.test.ts
+@@ -6,6 +6,8 @@
+ import { config, proxy } from "@/proxy";
+ import { describe, expect, it } from "vitest";
+ 
++import { SERVER_CONFIG } from "@norish/config/env-config-server";
++
+ const proxied = new RegExp(`^${config.matcher[0]}$`);
+ 
+ function request(path: string, headers: Record<string, string> = {}) {
+@@ -25,6 +27,27 @@
+     );
+   });
+ 
++  it("keeps the login redirect in the native webview when acdev forwards through localhost", () => {
++    const { AUTH_URL, TRUSTED_ORIGINS } = SERVER_CONFIG;
++    // The embedded webview is served on this virtual origin by the native runtime.
++    // eslint-disable-next-line sonarjs/no-clear-text-protocols
++    const nativeOrigin = "http://acde.local";
++
++    try {
++      SERVER_CONFIG.AUTH_URL = nativeOrigin;
++      SERVER_CONFIG.TRUSTED_ORIGINS = [nativeOrigin, "http://localhost"];
++
++      const response = proxy(request("/groceries", { "x-forwarded-host": "localhost" }));
++      const location = new URL(response.headers.get("location")!);
++
++      expect(location.origin).toBe(nativeOrigin);
++      expect(location.pathname).toBe("/login");
++      expect(location.searchParams.get("callbackUrl")).toBe("/groceries");
++    } finally {
++      Object.assign(SERVER_CONFIG, { AUTH_URL, TRUSTED_ORIGINS });
++    }
++  });
++
+   it("lets a request with a session cookie through, forwarding where it was going", () => {
+     const response = proxy(
+       request("/groceries?store=1", { cookie: "better-auth.session_token=anything" })
+diff --git a/apps/web/features/auth/__tests__/email-password-form.test.tsx b/apps/web/features/auth/__tests__/email-password-form.test.tsx
+--- a/apps/web/features/auth/__tests__/email-password-form.test.tsx
++++ b/apps/web/features/auth/__tests__/email-password-form.test.tsx
+@@ -7,7 +7,10 @@
+ vi.mock("next-intl", () => ({
+   useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}`,
+ }));
+-vi.mock("@norish/shared/lib/auth/client", () => ({ signIn: { email: signInEmail } }));
++vi.mock("@norish/shared/lib/auth/client", () => ({
++  signIn: { email: signInEmail },
++  useSession: () => ({ refetch: vi.fn() }),
++}));
+ 
+ const SIGN_IN = "auth.emailPassword.signIn";
+ 
