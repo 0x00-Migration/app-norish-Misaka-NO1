@@ -10,8 +10,5 @@
   "devDependencies": {
     "@acde/api": "file:./.acde-sdk"
   },
-  "packageManager": "bun@1.4.5",
-  "dependencies": {
-    "pg": "8.23.1"
-  }
+  "packageManager": "bun@1.4.5"
 }

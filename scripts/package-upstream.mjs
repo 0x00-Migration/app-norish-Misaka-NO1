@@ -12,6 +12,8 @@ mkdirSync(target, { recursive: true });
 const manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
 manifest.workspaces = { ...manifest.workspaces, packages: ['apps/web', 'packages/*'] };
 delete manifest.devDependencies;
+// The acdev launcher opens its setup connection with the same driver as Norish.
+manifest.dependencies = { ...manifest.dependencies, pg: 'catalog:' };
 prepareProductionOverrides(root, target, manifest);
 writeFileSync(join(target, 'package.json'), JSON.stringify(manifest, null, 2));
 cpSync(join(source, 'pnpm-workspace.yaml'), join(target, 'pnpm-workspace.yaml'));

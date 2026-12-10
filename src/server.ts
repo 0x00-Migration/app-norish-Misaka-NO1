@@ -2,11 +2,11 @@ import { execFile, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createConnection } from 'node:net';
 import { promisify } from 'node:util';
-import { Client } from 'pg';
 import { nixLdLibraryPath, resolvePersistentDataRoot, shouldReexecForNixLd } from './nixld-sandbox';
 import { parserApiFetch } from './parser-transport';
 import { socketIsAlive, socketRelay } from './socket-relay';
@@ -95,6 +95,8 @@ async function waitForFile(path: string) {
 }
 
 async function connectPostgres(host: string) {
+  const requireRuntime = createRequire(join(runtimeRoot, 'norish/package.json'));
+  const { Client } = requireRuntime('pg');
   const deadline = Date.now() + 30_000;
   while (!stopping && Date.now() < deadline) {
     const client = new Client({ host, user: 'norish', database: 'postgres', connectionTimeoutMillis: 1000 });
