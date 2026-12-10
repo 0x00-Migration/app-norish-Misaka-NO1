@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, cpSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { delimiter, join, resolve } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 if (process.platform !== 'linux' || process.arch !== 'x64') {
@@ -47,7 +47,7 @@ function buildEnvironment() {
   return {
     ...process.env, PATH: path, SKIP_PARSER_API_INSTALL: '1', NEXT_TELEMETRY_DISABLED: '1',
     NORISH_USE_SOURCE_ARCHIVE: '1',
-    NORISH_NATIVE_CACHE: resolve(root, '../.tools/native-downloads'),
+    NORISH_NATIVE_CACHE: join(work, 'acdev-native-downloads'),
     NORISH_IMPORT_WORK: join(work, 'acdev-import-services'),
     GIT_CEILING_DIRECTORIES: work,
   };
@@ -109,6 +109,8 @@ try {
   throw new Error(`已有 acdev 构建，或上一次被中断。请在确认没有构建进程后删除 ${lock} 再重试。`);
 }
 try {
+  // acdev check can create node_modules without installing the backend's dependencies.
+  run('bun', ['install', '--frozen-lockfile', '--ignore-scripts']);
   const fingerprint = buildFingerprint();
   if (!existsSync(stamp) || readFileSync(stamp, 'utf8') !== fingerprint || !existsSync(join(runtime, 'target.json'))) {
     prepareRuntime(fingerprint);
