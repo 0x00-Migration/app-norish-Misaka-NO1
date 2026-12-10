@@ -10,7 +10,6 @@ if (process.platform !== 'linux' || process.arch !== 'x64') {
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const work = join(root, '.work');
-const upstream = join(root, 'upstream');
 const runtime = join(root, 'runtime');
 const stamp = join(work, 'acdev-runtime.sha256');
 const directories = ['patches', 'src', 'scripts', 'third_party'];
@@ -47,15 +46,15 @@ function buildEnvironment() {
   }
   return {
     ...process.env, PATH: path, SKIP_PARSER_API_INSTALL: '1', NEXT_TELEMETRY_DISABLED: '1',
-    NORISH_UPSTREAM_DIR: upstream,
+    NORISH_USE_SOURCE_ARCHIVE: '1',
     NORISH_NATIVE_CACHE: resolve(root, '../.tools/native-downloads'),
     NORISH_IMPORT_WORK: join(work, 'acdev-import-services'),
     GIT_CEILING_DIRECTORIES: work,
   };
 }
 
-function buildFingerprint(revision) {
-  const digest = createHash('sha256').update(revision);
+function buildFingerprint() {
+  const digest = createHash('sha256');
   function addFile(relative) {
     const bytes = readFileSync(join(root, relative));
     digest.update(JSON.stringify([relative, createHash('sha256').update(bytes).digest('hex')]));
@@ -110,11 +109,7 @@ try {
   throw new Error(`已有 acdev 构建，或上一次被中断。请在确认没有构建进程后删除 ${lock} 再重试。`);
 }
 try {
-  if (!existsSync(join(upstream, '.git'))) {
-    run('git', ['submodule', 'update', '--init', '--depth', '1', '--', 'upstream']);
-  }
-  const revision = execFileSync('git', ['-C', upstream, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  const fingerprint = buildFingerprint(revision);
+  const fingerprint = buildFingerprint();
   if (!existsSync(stamp) || readFileSync(stamp, 'utf8') !== fingerprint || !existsSync(join(runtime, 'target.json'))) {
     prepareRuntime(fingerprint);
   }

@@ -53,7 +53,7 @@ CLI、SDK 和构建 runtime 使用 **1.2.3-ces.11**，对应 `acdev vm fetch` �
 acdev build
 ```
 
-首次构建需要联网，并使用系统的 Bun、Git、curl 和 tar。构建脚本会初始化固定的上游子模块，从固定提交应用迁移补丁，准备所需的 Node.js 26 与 Bun 1.4.5，生成前端和后端，并将 PostgreSQL、Valkey、Python、Obscura、FFmpeg 与许可证打进 `.acde/`。官方 Dopame 镜像已提供启动构建脚本的基础工具。应用启动时直接使用随包依赖。
+仓库已包含固定版本的 Norish 源码归档和 OpenSSL 兼容包。首次构建需要联网自动获取其余依赖，并使用系统的 Bun、Git、curl 和 tar。构建脚本会校验源码归档并应用迁移补丁，准备所需的 Node.js 26 与 Bun 1.4.5，生成前端和后端，并将 PostgreSQL、Valkey、Python、Obscura、FFmpeg 与许可证打进 `.acde/`。官方 Dopame 镜像已提供启动构建脚本的基础工具。应用启动时直接使用随包依赖。
 
 CI 在干净检出中调用同一条 `acdev build`，再运行适配测试并校验导出的 Linux 归档。若已有手工调试用的 `.work/upstream`，可继续使用 `scripts/sync-upstream.mjs`；自动构建使用独立的临时源码目录。Windows 宿主可通过 `acdev vm run` 在 Linux 客户机中执行上述构建。
 
