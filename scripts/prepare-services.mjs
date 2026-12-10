@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cache = process.env.NORISH_NATIVE_CACHE || resolve(root, '../.tools/native-downloads');
 const work = join(root, '.work/services');
 const postgres = join(cache, 'postgres17.tgz');
-const valkey = join(cache, 'valkey9.tar.gz');
+const valkey = join(root, 'third_party/archives/valkey-9.2.1-jammy-x86_64.tar.gz');
 const openssl = join(cache, 'libssl3.deb');
 const postgresCopyright = join(cache, 'PostgreSQL-COPYRIGHT');
 function verify(file, algorithm, expected, encoding) {
@@ -28,8 +28,6 @@ function fetchVerified(file, url, algorithm, expected, encoding) {
 }
 fetchVerified(postgres, 'https://registry.npmjs.org/@embedded-postgres/linux-x64/-/linux-x64-17.12.0-beta.19.tgz',
   'sha512', '8N6O9R9fadbb8Fnab2DUwhjVr4zKck8+Z1kTuEKiMdPvlzySv1vVNZLCttsv3ErkIkDwvHq0eWBNi9kAmfrPcw==', 'base64');
-fetchVerified(valkey, 'https://download.valkey.io/releases/valkey-9.2.1-jammy-x86_64.tar.gz',
-  'sha256', '5be088e5480e65d0824a6d9a95cf027aae56a4d6c115c19e00bc42bfbe602397', 'hex');
 // Preserve the exact Ubuntu release bytes: its rolling pool pruned this version,
 // and the official snapshot intermittently returns 500/503 on clean CI runners.
 const bundledOpenSSL = join(root, 'third_party/archives/libssl3_3.0.2-0ubuntu1.30_amd64.deb');
