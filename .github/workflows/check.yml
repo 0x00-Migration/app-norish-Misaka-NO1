@@ -34,8 +34,8 @@ jobs:
           node scripts/install-acdev-ci.mjs
           echo "$HOME/.acdev/bin" >> "$GITHUB_PATH"
       - run: acdev --version
-      - run: acdev check --platform linux
       - run: acdev build
+      - run: acdev check --platform linux
       - run: node --test scripts/valkey-socket.test.mjs scripts/parser-transport.test.ts scripts/kitchen-planning.test.ts scripts/nixld-sandbox.test.ts scripts/socket-relay.test.ts scripts/native-auth-navigation.test.ts
       - run: node scripts/export-linux.mjs
       - name: Verify exported package

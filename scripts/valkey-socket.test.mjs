@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseValkeyUrl } from '../.work/upstream/packages/shared-server/src/valkey/url.ts';
+import { parseValkeyUrl } from '../.acde/backend/runtime/norish/packages/shared-server/src/valkey/url.js';
 
 test('private Unix socket is passed as an ioredis path', () => {
   assert.deepEqual(parseValkeyUrl('valkey+unix:///run/user/1000/acde/v.sock'), {
