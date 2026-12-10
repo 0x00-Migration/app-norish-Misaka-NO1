@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 // Run on the Linux build machine, never on an end user's first app launch.
 if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('导入服务须在 Linux x86_64 构建；不要在目标机器上现场安装。');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const cache = resolve(root, '../.tools/native-downloads');
-const work = join(root, '.work/import-services');
+const cache = process.env.NORISH_NATIVE_CACHE || resolve(root, '../.tools/native-downloads');
+const work = process.env.NORISH_IMPORT_WORK || join(root, '.work/import-services');
 const runtime = join(root, 'runtime');
 const pythonVersion = '3.15.0';
 const uvVersion = '0.13.9';

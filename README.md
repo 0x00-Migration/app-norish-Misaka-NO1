@@ -45,51 +45,17 @@ CLI、SDK 和构建 runtime 使用 **1.2.3-ces.11**，对应 `acdev vm fetch` �
 | 服务退出 | `src/server.ts` 让上游先清理HTTP、队列和连接，再由退出处理停止随包数据库，修复关窗时连接池未处理异常；保留异常日志和退出时限。 |
 | 厨房规划 | `src/` 中新增四个本地工具，输入与验证步骤见下文，不改动上游业务记录。 |
 
-## 开发
+## 从源码构建与验收
 
-需要 Bun 1.4.5 和官方 acdev 及其配套运行时。工具安装和项目检查的实际结果见开发进度文档。
-
-Windows 开发工具可安装在工作区父目录的 .tools 中，scripts/dev.ps1 会将该目录加入当前进程的 PATH。
-
-下面的 acdev 命令要求先准备完整 runtime。Windows 上的原生服务来自 Linux 构建产物，最终应用包以 Linux x86_64 构建为准；新检出不能直接跳过服务准备运行 dev。
-
-```powershell
-git submodule update --init --recursive
-bun install
-./scripts/dev.ps1 doctor
-./scripts/dev.ps1 check
-./scripts/dev.ps1 build
-./scripts/dev.ps1 dev
-```
-
-安装 Dopame 桌面包后，可运行 ./scripts/dev.ps1 dev -Desktop。
-
-### 从源码构建完整 Linux 包
-
-需要 Node.js 26、Bun 1.4.5、acdev 1.2.3-ces.11、curl 和 tar。构建时联网，依赖随成品一起打包。干净检出后执行以下命令。
+在 Linux x86_64 或官方 Dopame OS 虚拟机中，安装配套的 `acdev 1.2.3-ces.11`，从干净的仓库检出运行这一条命令。
 
 ```sh
-git submodule update --init --recursive
-bun install --frozen-lockfile
-node scripts/prepare-upstream.mjs
-cd .work/upstream
-SKIP_PARSER_API_INSTALL=1 bun install --ignore-scripts
-cd apps/web
-SKIP_ENV_VALIDATION=1 NODE_ENV=production DATABASE_URL=postgresql://build:build@localhost:5432/build NEXT_TELEMETRY_DISABLED=1 node --import tsx node_modules/next/dist/bin/next build --webpack
-cd ../../../..
-node scripts/prepare-services.mjs
-node scripts/prepare-media.mjs
-node scripts/package-upstream.mjs
-node scripts/prepare-import-services.mjs
-node scripts/prepare-notices.mjs
-node scripts/finalize-linux-runtime.mjs
-acdev check --platform linux
 acdev build
 ```
 
-已有 `.work/upstream` 时改用 `node scripts/sync-upstream.mjs`，不要删除其中的调试改动。同步后依赖声明如有变化，重新安装工作副本依赖再构建。Windows 前端构建入口为 `scripts/build-upstream.ps1`，不承担 Python/Linux 原生服务构建。
+首次构建需要联网，并使用系统的 Bun、Git、curl 和 tar。构建脚本会初始化固定的上游子模块，从固定提交应用迁移补丁，准备所需的 Node.js 26 与 Bun 1.4.5，生成前端和后端，并将 PostgreSQL、Valkey、Python、Obscura、FFmpeg 与许可证打进 `.acde/`。官方 Dopame 镜像已提供启动构建脚本的基础工具。应用启动时直接使用随包依赖。
 
-CI 使用上述构建顺序。`scripts/install-acdev-ci.mjs` 固定 1.2.3-ces.11 安装器的 SHA-256，由官方安装器校验 SDK 和运行时归档。
+CI 在干净检出中调用同一条 `acdev build`，再运行适配测试并校验导出的 Linux 归档。若已有手工调试用的 `.work/upstream`，可继续使用 `scripts/sync-upstream.mjs`；自动构建使用独立的临时源码目录。Windows 宿主可通过 `acdev vm run` 在 Linux 客户机中执行上述构建。
 
 ## 服务
 

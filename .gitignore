@@ -3,6 +3,7 @@ node_modules/
 
 .work/
 runtime/
+/dist/
 
 # Private diagnostic traces can contain generated test credentials.
 docs/gemini/evidence/failure-*/

@@ -10,7 +10,7 @@
   // copied into the package at build time.
   "icon": "accessories-dictionary",
   "entry": "native-start.html",
-  "framework": "none",
+  "framework": "script",
   "multiple": true,
   "size": [1100, 640],
   "backend": {

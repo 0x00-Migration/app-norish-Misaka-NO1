@@ -7,7 +7,7 @@ import { gunzipSync } from 'node:zlib';
 
 if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('媒体工具须在 Linux x86_64 构建。');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const cache = resolve(root, '../.tools/native-downloads');
+const cache = process.env.NORISH_NATIVE_CACHE || resolve(root, '../.tools/native-downloads');
 const target = join(root, 'runtime/media');
 mkdirSync(cache, { recursive: true });
 mkdirSync(join(target, 'bin'), { recursive: true });

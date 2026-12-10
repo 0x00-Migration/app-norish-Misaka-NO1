@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { extractDebData } from './extract-deb-data.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const cache = resolve(root, '../.tools/native-downloads');
+const cache = process.env.NORISH_NATIVE_CACHE || resolve(root, '../.tools/native-downloads');
 const work = join(root, '.work/services');
 const postgres = join(cache, 'postgres17.tgz');
 const valkey = join(cache, 'valkey9.tar.gz');
